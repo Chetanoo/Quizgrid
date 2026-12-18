@@ -14,8 +14,12 @@ You need Node 22.22.2 or newer.
 
 ```bash
 npm install
+npm run db:setup   # creates the tables and loads the questions
 npm run dev
 ```
+
+Before `db:setup`, copy `api/.env.example` to `api/.env` and add the address of a Postgres
+database. Run `db:setup` again after every change in `api/migrations` or `api/src/content`.
 
 The app opens on http://localhost:5173, the API on http://localhost:3000.
 
