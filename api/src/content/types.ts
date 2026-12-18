@@ -1,0 +1,26 @@
+export interface OptionContent {
+  text: string;
+  isCorrect?: true;
+}
+
+export interface QuestionContent {
+  /** Stable name of the question. Never change it: it connects the text to the saved answers. */
+  key: string;
+  text: string;
+  code?: string;
+  explanation: string;
+  options: OptionContent[];
+}
+
+export interface SectionContent {
+  name: string;
+  /** Name of a color in the design, not a hex value: the frontend decides how it looks. */
+  color: string;
+  questions: QuestionContent[];
+}
+
+export interface TopicContent {
+  slug: string;
+  name: string;
+  sections: SectionContent[];
+}
