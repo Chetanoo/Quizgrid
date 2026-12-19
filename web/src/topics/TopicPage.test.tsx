@@ -2,7 +2,7 @@ import type { StartTestRequest } from '@quizgrid/shared';
 import { cleanup, screen } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { expect, test } from 'vitest';
-import { makeTest, server } from '../test/fake-api.ts';
+import { makeExam, makeTest, server } from '../test/fake-api.ts';
 import { renderApp } from '../test/render-app.tsx';
 
 test('from the home page to the first question', async () => {
@@ -23,6 +23,23 @@ test('from the home page to the first question', async () => {
   expect(await screen.findByRole('heading', { name: 'What does useState return?' })).toBeVisible();
   expect(address()).toBe('/tests/test-1?q=1');
   expect(bodies).toEqual([{ topicId: 1, sectionId: 1, source: 'fresh', mode: 'practice' }]);
+});
+
+test('starts an exam when this mode is selected', async () => {
+  const bodies: StartTestRequest[] = [];
+  server.use(
+    http.post<never, StartTestRequest>('/api/tests', async ({ request }) => {
+      bodies.push(await request.json());
+      return HttpResponse.json(makeExam(), { status: 201 });
+    }),
+  );
+  const { user } = renderApp('/topics/react');
+
+  await user.click(await screen.findByRole('radio', { name: /Exam/ }));
+  await user.click(screen.getByRole('button', { name: /Start exam.*Junior, 15 questions/ }));
+
+  expect(await screen.findByRole('button', { name: 'Finish exam' })).toBeInTheDocument();
+  expect(bodies).toMatchObject([{ mode: 'exam' }]);
 });
 
 test('the selection is in the address, so it survives a refresh', async () => {

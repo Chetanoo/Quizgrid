@@ -11,6 +11,16 @@
   text-align: right;
 }
 
+.hint {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* On a phone there is only space for the button. */
+.title[data-with-action='true'] {
+  display: none;
+}
+
 .columns {
   display: grid;
   gap: 16px;
@@ -99,6 +109,10 @@
 }
 
 @media (min-width: 900px) {
+  .title[data-with-action='true'] {
+    display: block;
+  }
+
   .columns {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     align-items: start;

@@ -1,5 +1,6 @@
 import type {
   AnswerRequest,
+  FinishTestRequest,
   SectionSummary,
   TestQuestion,
   TestResponse,
@@ -42,8 +43,10 @@ function makeQuestion(position: number, text: string): TestQuestion {
       text: `${name} ${position}`,
     })),
     chosenOptionId: null,
-    correctOptionId: first + 1,
-    explanation: `Because of \`reason ${position}\`.`,
+    solution: {
+      correctOptionId: first + 1,
+      explanation: `Because of \`reason ${position}\`.`,
+    },
   };
 }
 
@@ -61,6 +64,12 @@ export function makeTest(change: Partial<TestResponse> = {}): TestResponse {
     result: null,
     ...change,
   };
+}
+
+/** A running exam: the same questions without their solutions */
+export function makeExam(): TestResponse {
+  const test = makeTest({ mode: 'exam' });
+  return { ...test, questions: test.questions.map((item) => ({ ...item, solution: null })) };
 }
 
 /** Remembers one test, like the database does. */
@@ -85,10 +94,23 @@ export function serveTest(test: TestResponse) {
         return new HttpResponse(null, { status: 204 });
       },
     ),
-    http.post('/api/tests/:testId/finish', () => {
-      requests.push('finish');
+    http.post<never, FinishTestRequest>('/api/tests/:testId/finish', async ({ request }) => {
+      const { answers } = await request.json();
+      requests.push(['finish', ...answers.map((a) => `${a.questionId}: ${a.optionId}`)].join(' '));
+      // An exam gets its answers and its solutions now.
+      const solved = makeTest().questions;
+      test = {
+        ...test,
+        questions: test.questions.map((question, index) => ({
+          ...question,
+          chosenOptionId:
+            answers.find(({ questionId }) => questionId === question.id)?.optionId ??
+            question.chosenOptionId,
+          solution: question.solution ?? solved[index]!.solution,
+        })),
+      };
       const correct = test.questions.filter(
-        ({ chosenOptionId, correctOptionId }) => chosenOptionId === correctOptionId,
+        ({ chosenOptionId, solution }) => chosenOptionId === solution?.correctOptionId,
       ).length;
       const total = test.questions.length;
       const { name, color } = junior;

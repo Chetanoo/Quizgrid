@@ -1,4 +1,10 @@
-import type { QuestionSource, TestMode, TestQuestion } from '@quizgrid/shared';
+import type {
+  FinishTestRequest,
+  QuestionSource,
+  Solution,
+  TestMode,
+  TestQuestion,
+} from '@quizgrid/shared';
 import type { Queryable } from '../db/db.ts';
 
 // Only SQL lives here. Decisions are made in quiz.service.ts.
@@ -99,15 +105,18 @@ export async function findTest(db: Queryable, testId: string, userId: number) {
   return test ?? null;
 }
 
-export async function listTestQuestions(db: Queryable, testId: string): Promise<TestQuestion[]> {
+/** In the database, a question always has its solution. The service decides who may see it. */
+export type SolvedQuestion = TestQuestion & { solution: Solution };
+
+export async function listTestQuestions(db: Queryable, testId: string): Promise<SolvedQuestion[]> {
   // Options are shuffled by a hash of the test id and the option id. The order looks random,
   // but it is always the same inside one test, so we don't have to save it.
-  return db.query<TestQuestion>(
-    `select q.id, tq.position, q.text, q.code, q.explanation,
+  return db.query<SolvedQuestion>(
+    `select q.id, tq.position, q.text, q.code,
             json_build_object('name', s.name, 'color', s.color, 'position', s.position) as section,
             tq.option_id as "chosenOptionId",
-            (select o.id from options o
-             where o.question_id = q.id and o.is_correct) as "correctOptionId",
+            (select json_build_object('correctOptionId', o.id, 'explanation', q.explanation)
+             from options o where o.question_id = q.id and o.is_correct) as solution,
             (select json_agg(json_build_object('id', o.id, 'text', o.text)
                              order by md5(tq.test_id::text || o.id::text))
              from options o where o.question_id = q.id) as options
@@ -166,11 +175,33 @@ export async function saveFirstAnswer(
   return rows.length > 0;
 }
 
-/** A second call changes nothing, so the first finishing time stays. */
-export async function markFinished(db: Queryable, testId: string, userId: number) {
-  await db.query(
-    `update tests set finished_at = now()
-     where id = $1 and user_id = $2 and finished_at is null`,
-    [testId, userId],
+/** Returns false if the test was finished before. Then the first finishing time stays. */
+export async function markFinished(db: Queryable, testId: string): Promise<boolean> {
+  const rows = await db.query(
+    'update tests set finished_at = now() where id = $1 and finished_at is null returning id',
+    [testId],
   );
+  return rows.length > 0;
+}
+
+/**
+ * Saves all answers of an exam with one query and returns how many were saved.
+ * An answer is skipped if its question is not in the test, or its option is from another question.
+ */
+export async function saveExamAnswers(
+  db: Queryable,
+  testId: string,
+  answers: FinishTestRequest['answers'],
+): Promise<number> {
+  // unnest turns the two lists into a table with two columns.
+  const rows = await db.query(
+    `update test_questions tq
+     set option_id = o.id, answered_at = now()
+     from unnest($2::int[], $3::int[]) as answer (question_id, option_id)
+     join options o on o.id = answer.option_id and o.question_id = answer.question_id
+     where tq.test_id = $1 and tq.question_id = answer.question_id
+     returning tq.question_id`,
+    [testId, answers.map(({ questionId }) => questionId), answers.map(({ optionId }) => optionId)],
+  );
+  return rows.length;
 }

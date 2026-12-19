@@ -1,10 +1,9 @@
 import type { TestQuestion, TestResponse } from '@quizgrid/shared';
 import { BackLink } from '../components/BackLink.tsx';
-import { ButtonLink } from '../components/Button.tsx';
 import { Explanation } from './Explanation.tsx';
 import { correctLetter } from './questions.ts';
 import { QuestionScreen } from './QuestionScreen.tsx';
-import styles from './QuestionScreen.module.css';
+import { StepLinks } from './StepLinks.tsx';
 
 interface Props {
   test: TestResponse;
@@ -13,8 +12,6 @@ interface Props {
 
 /** One question of a finished test. */
 export function ReviewScreen({ test, question }: Props) {
-  const { position } = question;
-
   return (
     <QuestionScreen
       test={test}
@@ -28,18 +25,7 @@ export function ReviewScreen({ test, question }: Props) {
         {...(question.chosenOptionId === null && { note: 'You did not answer this question.' })}
       />
 
-      <div className={styles.steps}>
-        {position > 1 && (
-          <ButtonLink to={`?q=${position - 1}`} replace variant="secondary">
-            Previous
-          </ButtonLink>
-        )}
-        {position < test.questions.length && (
-          <ButtonLink to={`?q=${position + 1}`} replace>
-            Next
-          </ButtonLink>
-        )}
-      </div>
+      <StepLinks position={question.position} total={test.questions.length} />
     </QuestionScreen>
   );
 }

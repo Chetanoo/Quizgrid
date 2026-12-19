@@ -1,11 +1,12 @@
 import type { TestQuestion, TestResponse } from '@quizgrid/shared';
-import { onlineManager } from '@tanstack/react-query';
-import { useState, useSyncExternalStore } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
+import { useOnline } from '../api/use-online.ts';
 import { BackLink } from '../components/BackLink.tsx';
 import { Button, ButtonLink } from '../components/Button.tsx';
 import { Explanation } from './Explanation.tsx';
-import { correctLetter, findNextOpen, getStatus } from './questions.ts';
+import { LeaveTestDialog } from './LeaveTestDialog.tsx';
+import { correctLetter, countOpen, findNextOpen, getStatus } from './questions.ts';
 import { QuestionScreen } from './QuestionScreen.tsx';
 import styles from './QuestionScreen.module.css';
 import { useAnswerQuestion, useFailedAnswers, useFinishTest } from './quiz.api.ts';
@@ -20,10 +21,7 @@ export function PracticeScreen({ test, question }: Props) {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const answer = useAnswerQuestion(test.id);
   const failedIds = useFailedAnswers(test.id);
-  const online = useSyncExternalStore(
-    (onChange) => onlineManager.subscribe(onChange),
-    () => onlineManager.isOnline(),
-  );
+  const online = useOnline();
 
   const status = getStatus(question, false);
   const notSaved = test.questions.filter(
@@ -75,6 +73,12 @@ export function PracticeScreen({ test, question }: Props) {
             : () => answer.mutate({ questionId: question.id, optionId: selectedId })
         }
       />
+
+      <LeaveTestDialog
+        title="Leave this test?"
+        text="Your answers are saved, but you will not see the results of this test."
+        hasAnswers={countOpen(test.questions) < test.questions.length}
+      />
     </QuestionScreen>
   );
 }
@@ -90,7 +94,7 @@ function Steps({ test, question, onCheck }: StepsProps) {
 
   const answered = question.chosenOptionId !== null;
   const nextOpen = findNextOpen(test.questions, question.position);
-  const openCount = test.questions.filter(({ chosenOptionId }) => chosenOptionId === null).length;
+  const openCount = countOpen(test.questions);
   const isLast = question.position === test.questions.length;
 
   return (
@@ -106,7 +110,7 @@ function Steps({ test, question, onCheck }: StepsProps) {
         <Button
           variant={openCount === 0 ? 'primary' : 'secondary'}
           disabled={finish.isPending}
-          onClick={() => finish.mutate()}
+          onClick={() => finish.mutate({ answers: [] })}
         >
           {finish.isPending
             ? 'Finishing…'

@@ -1,4 +1,9 @@
-import type { AnswerRequest, StartTestRequest, TestResponse } from '@quizgrid/shared';
+import type {
+  AnswerRequest,
+  FinishTestRequest,
+  StartTestRequest,
+  TestResponse,
+} from '@quizgrid/shared';
 import {
   useMutation,
   useMutationState,
@@ -9,6 +14,7 @@ import {
 import { useNavigate } from 'react-router';
 import { request } from '../api/client.ts';
 import { shouldRetry } from '../api/query-client.ts';
+import { useExamAnswersStore } from './exam-answers.ts';
 
 // Everything the quiz screens load and save. The components don't know about HTTP.
 
@@ -111,13 +117,16 @@ export function useFinishTest(testId: string) {
   const navigate = useNavigate();
   return useMutation({
     scope: testScope(testId),
-    mutationFn: () => request<TestResponse>('POST', `/tests/${testId}/finish`),
+    mutationFn: (body: FinishTestRequest) =>
+      request<TestResponse>('POST', `/tests/${testId}/finish`, body),
     retry: shouldRetry, // safe to repeat as well: finishing twice gives the same result
     onSuccess: async (test) => {
       // First the result, then the address: a running test without ?q= would open a question.
       // flushSync shows both changes at once.
       queryClient.setQueryData(testKey(testId), test);
       await navigate(`/tests/${testId}`, { replace: true, flushSync: true });
+      // Only now: until the server has the answers, this device keeps the only copy.
+      useExamAnswersStore.getState().clear(testId);
     },
   });
 }

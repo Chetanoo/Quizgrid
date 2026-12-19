@@ -18,6 +18,12 @@
   }
 }
 
+.square[data-status='answered'] {
+  border-color: var(--muted);
+  background: var(--muted);
+  color: var(--background);
+}
+
 .square[data-status='correct'] {
   border-color: var(--correct);
   background: var(--correct-background);

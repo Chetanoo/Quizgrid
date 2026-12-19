@@ -1,5 +1,6 @@
 import { Navigate, useParams, useSearchParams } from 'react-router';
 import { LoadingPage } from '../components/LoadingPage.tsx';
+import { ExamScreen } from './ExamScreen.tsx';
 import { PracticeScreen } from './PracticeScreen.tsx';
 import { useTest } from './quiz.api.ts';
 import { ResultsScreen } from './ResultsScreen.tsx';
@@ -33,6 +34,8 @@ export function TestPage() {
     const firstOpen = test.questions.find(({ chosenOptionId }) => chosenOptionId === null);
     return <Navigate to={`?q=${firstOpen?.position ?? 1}`} replace />;
   }
+
+  if (test.mode === 'exam') return <ExamScreen test={test} question={question} />;
 
   // The key starts every question fresh, so the selected option does not move to the next one.
   return <PracticeScreen key={question.id} test={test} question={question} />;

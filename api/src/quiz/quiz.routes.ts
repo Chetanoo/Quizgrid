@@ -12,12 +12,15 @@ const startTestBody = z.object({
   topicId: id,
   sectionId: id.nullable(),
   source: z.enum(['all', 'fresh', 'mistakes']),
-  mode: z.literal('practice'), // exam mode comes next
+  mode: z.enum(['practice', 'exam']),
 });
 
 const testParams = z.object({ testId: z.uuid() });
 const answerParams = testParams.extend({ questionId: idInAddress });
 const answerBody = z.object({ optionId: id });
+const finishBody = z.object({
+  answers: z.array(z.object({ questionId: id, optionId: id })).max(100),
+});
 
 export function quizRoutes(db: Db): Router {
   const router = Router();
@@ -41,7 +44,8 @@ export function quizRoutes(db: Db): Router {
 
   router.post('/:testId/finish', async (req, res) => {
     const { testId } = testParams.parse(req.params);
-    res.json(await finishTest(db, res.locals.userId, testId));
+    const body = finishBody.parse(req.body);
+    res.json(await finishTest(db, res.locals.userId, testId, body));
   });
 
   router.post('/:testId/retry', async (req, res) => {

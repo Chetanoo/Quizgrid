@@ -16,7 +16,7 @@ export function Explanation({ title, tone, question, note }: Props) {
         {title}
       </h2>
       <p>
-        <RichText text={question.explanation} />
+        <RichText text={question.solution?.explanation ?? ''} />
       </p>
       {note && <p className={styles.note}>{note}</p>}
     </section>

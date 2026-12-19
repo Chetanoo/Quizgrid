@@ -28,12 +28,6 @@
   outline-offset: 2px;
 }
 
-.card:has(:disabled) {
-  border-color: transparent;
-  color: var(--muted);
-  cursor: default;
-}
-
 /* Invisible, but still there for the keyboard and for screen readers. */
 .input {
   position: absolute;

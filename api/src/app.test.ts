@@ -1,4 +1,11 @@
-import type { ErrorResponse, TestQuestion, TestResponse, TopicResponse } from '@quizgrid/shared';
+import type {
+  ErrorResponse,
+  FinishTestRequest,
+  TestMode,
+  TestQuestion,
+  TestResponse,
+  TopicResponse,
+} from '@quizgrid/shared';
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 import { createApp } from './app.ts';
@@ -43,16 +50,14 @@ async function getSection(name: string) {
   return section;
 }
 
-async function start(section: string | null, source = 'all') {
+async function start(section: string | null, source = 'all', mode: TestMode = 'practice') {
   const topic = await getTopic();
   const sectionId = section === null ? null : (await getSection(section)).id;
-  return request(app)
-    .post('/api/tests')
-    .send({ topicId: topic.id, sectionId, source, mode: 'practice' });
+  return request(app).post('/api/tests').send({ topicId: topic.id, sectionId, source, mode });
 }
 
-async function startOk(section: string | null, source = 'all') {
-  const response = await start(section, source);
+async function startOk(section: string | null, source = 'all', mode: TestMode = 'practice') {
+  const response = await start(section, source, mode);
   expect(response.status).toBe(201);
   return response.body as TestResponse;
 }
@@ -66,14 +71,18 @@ async function reload(testId: string) {
   return response.body as TestResponse;
 }
 
-async function finish(testId: string) {
-  const response = await request(app).post(`/api/tests/${testId}/finish`).expect(200);
+function sendFinish(testId: string, answers: FinishTestRequest['answers'] = []) {
+  return request(app).post(`/api/tests/${testId}/finish`).send({ answers });
+}
+
+async function finish(testId: string, answers?: FinishTestRequest['answers']) {
+  const response = await sendFinish(testId, answers).expect(200);
   return response.body as TestResponse;
 }
 
-const right = (question: TestQuestion) => question.correctOptionId;
+const right = (question: TestQuestion) => question.solution!.correctOptionId;
 const wrong = (question: TestQuestion) =>
-  question.options.find((option) => option.id !== question.correctOptionId)!.id;
+  question.options.find((option) => option.id !== right(question))!.id;
 
 const errorCode = (response: { body: unknown }) => (response.body as ErrorResponse).error.code;
 
@@ -131,8 +140,8 @@ describe('start', () => {
 
     for (const question of questions) {
       expect(question.options).toHaveLength(4);
-      expect(question.options.map((option) => option.id)).toContain(question.correctOptionId);
-      expect(question.explanation).not.toBe('');
+      expect(question.options.map((option) => option.id)).toContain(right(question));
+      expect(question.solution!.explanation).not.toBe('');
       expect(question.chosenOptionId).toBeNull();
     }
   });
@@ -151,7 +160,7 @@ describe('start', () => {
   });
 
   test.each([
-    ['exam mode, which does not exist yet', { mode: 'exam' }],
+    ['an unknown mode', { mode: 'quick' }],
     ['an unknown source', { source: 'easy' }],
     ['a missing topic', { topicId: undefined }],
   ])('refuses %s', async (_name, change) => {
@@ -271,6 +280,95 @@ describe('finish', () => {
   });
 });
 
+describe('exam', () => {
+  const startExam = () => startOk('Junior', 'all', 'exam');
+
+  /** An exam doesn't tell the solutions, so the tests look into the database. */
+  async function findOptions(question: TestQuestion) {
+    const rows = await db.query<{ id: number; is_correct: boolean }>(
+      'select id, is_correct from options where question_id = $1',
+      [question.id],
+    );
+    return {
+      right: rows.find((row) => row.is_correct)!.id,
+      wrong: rows.find((row) => !row.is_correct)!.id,
+    };
+  }
+
+  test('a running exam does not give away the solutions', async () => {
+    const exam = await startExam();
+
+    for (const { questions } of [exam, await reload(exam.id)]) {
+      expect(questions).toHaveLength(15);
+      expect(questions.every((question) => question.solution === null)).toBe(true);
+    }
+    expect(JSON.stringify(exam)).not.toMatch(/correct|explanation/i);
+  });
+
+  test('finish saves all answers and shows the solutions', async () => {
+    const exam = await startExam();
+    const [first, second] = exam.questions;
+    const answers = [
+      { questionId: first!.id, optionId: (await findOptions(first!)).right },
+      { questionId: second!.id, optionId: (await findOptions(second!)).wrong },
+    ];
+
+    const finished = await finish(exam.id, answers);
+
+    expect(finished.result).toMatchObject({ correct: 1, total: 15 });
+    expect(finished.questions.map((question) => question.chosenOptionId).slice(0, 3)).toEqual([
+      answers[0]!.optionId,
+      answers[1]!.optionId,
+      null,
+    ]);
+    expect(finished.questions.every((question) => question.solution !== null)).toBe(true);
+    expect(await getSection('Junior')).toMatchObject({ fresh: 13, mistakes: 1 });
+  });
+
+  test('only the first finish counts', async () => {
+    const exam = await startExam();
+    const question = exam.questions[0]!;
+    const options = await findOptions(question);
+
+    const first = await finish(exam.id, [{ questionId: question.id, optionId: options.wrong }]);
+    const second = await finish(exam.id, [{ questionId: question.id, optionId: options.right }]);
+
+    expect(first.result!.correct).toBe(0);
+    expect(second).toEqual(first);
+  });
+
+  test('with one wrong answer in the list nothing is saved, and the exam goes on', async () => {
+    const exam = await startExam();
+    const [first, second] = exam.questions;
+    const good = { questionId: first!.id, optionId: first!.options[0]!.id };
+    const mixedUp = { questionId: second!.id, optionId: first!.options[0]!.id };
+    const other = (await startOk('Mid', 'all', 'exam')).questions[0]!;
+    const notInTest = { questionId: other.id, optionId: other.options[0]!.id };
+
+    await sendFinish(exam.id, [good, mixedUp]).expect(400);
+    await sendFinish(exam.id, [good, notInTest]).expect(400);
+    await sendFinish(exam.id, [good, good]).expect(400);
+
+    const running = await reload(exam.id);
+    expect(running.result).toBeNull();
+    expect(running.questions[0]!.chosenOptionId).toBeNull();
+  });
+
+  test('single answers are only for practice, and a list is only for exams', async () => {
+    const exam = await startExam();
+    const practice = await startOk('Junior');
+    const question = exam.questions[0]!;
+    const optionId = question.options[0]!.id;
+
+    expect(errorCode(await answer(exam.id, question.id, optionId).expect(409))).toBe(
+      'not_practice',
+    );
+    const response = await sendFinish(practice.id, [{ questionId: question.id, optionId }]);
+    expect(response.status).toBe(409);
+    expect((await reload(practice.id)).result).toBeNull();
+  });
+});
+
 describe('retry', () => {
   test('starts a new test with the wrong and the skipped questions', async () => {
     const quiz = await startOk('Junior');
@@ -353,7 +451,7 @@ describe('other users', () => {
 
     await request(app).get(`/api/tests/${quiz.id}`).expect(404);
     await answer(quiz.id, question.id, right(question)).expect(404);
-    await request(app).post(`/api/tests/${quiz.id}/finish`).expect(404);
+    await sendFinish(quiz.id).expect(404);
     await request(app).post(`/api/tests/${quiz.id}/retry`).expect(404);
 
     const [row] = await db.query<{ finished_at: unknown }>('select finished_at from tests');

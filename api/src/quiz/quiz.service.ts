@@ -1,4 +1,9 @@
-import type { StartTestRequest, TestQuestion, TestResponse, TestResult } from '@quizgrid/shared';
+import type {
+  FinishTestRequest,
+  StartTestRequest,
+  TestResponse,
+  TestResult,
+} from '@quizgrid/shared';
 import type { Db } from '../db/db.ts';
 import { HttpError } from '../http/errors.ts';
 import * as repository from './quiz.repository.ts';
@@ -41,12 +46,17 @@ export async function getTest(db: Db, userId: number, testId: string): Promise<T
   const test = await getOwnTest(db, userId, testId);
   const questions = await repository.listTestQuestions(db, testId);
 
+  // The browser shows everything it gets, so a running exam must not send the solutions at all.
+  const hideSolutions = test.mode === 'exam' && !test.finished;
+
   return {
     id: test.id,
     mode: test.mode,
     topic: { slug: test.topic_slug, name: test.topic_name },
     section: test.section,
-    questions,
+    questions: hideSolutions
+      ? questions.map((question) => ({ ...question, solution: null }))
+      : questions,
     result: test.finished ? calculateResult(questions) : null,
   };
 }
@@ -86,8 +96,30 @@ export async function answerQuestion(
   }
 }
 
-export async function finishTest(db: Db, userId: number, testId: string): Promise<TestResponse> {
-  await repository.markFinished(db, testId, userId);
+/** Finishes a test. An exam brings all its answers now, practice has saved them already. */
+export async function finishTest(
+  db: Db,
+  userId: number,
+  testId: string,
+  { answers }: FinishTestRequest,
+): Promise<TestResponse> {
+  const test = await getOwnTest(db, userId, testId);
+  if (test.mode === 'practice' && answers.length > 0) {
+    throw new HttpError(409, 'not_exam', 'Practice answers are saved one by one');
+  }
+
+  await db.transaction(async (tx) => {
+    // Only the first request gets through. A second one changes nothing and gets the same result.
+    const isFirst = await repository.markFinished(tx, testId);
+    if (!isFirst) return;
+
+    const saved = await repository.saveExamAnswers(tx, testId, answers);
+    if (saved !== answers.length) {
+      // The error also undoes markFinished, so the exam is still running.
+      throw new HttpError(400, 'wrong_answers', 'Some answers do not fit this test');
+    }
+  });
+
   return getTest(db, userId, testId);
 }
 
@@ -128,7 +160,7 @@ async function getOwnTest(db: Db, userId: number, testId: string) {
 
 /** The score is calculated each time and never saved, so it can't disagree with the answers. */
 export function calculateResult(
-  questions: Pick<TestQuestion, 'section' | 'chosenOptionId' | 'correctOptionId'>[],
+  questions: Pick<repository.SolvedQuestion, 'section' | 'chosenOptionId' | 'solution'>[],
 ): TestResult {
   const sections = new Map<string, TestResult['sections'][number]>();
   let correct = 0;
@@ -141,7 +173,7 @@ export function calculateResult(
     sections.set(name, section);
 
     section.total += 1;
-    if (question.chosenOptionId === question.correctOptionId) {
+    if (question.chosenOptionId === question.solution.correctOptionId) {
       section.correct += 1;
       correct += 1;
     }
