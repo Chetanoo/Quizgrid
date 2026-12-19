@@ -54,7 +54,7 @@ export function ExamScreen({ test, question }: Props) {
 
       <LeaveTestDialog
         title="Leave the exam?"
-        text="Your answers are not sent yet, so this exam will not count."
+        text="Your answers stay on this device. You can continue later, until you start a new test."
         hasAnswers={openCount < questions.length}
       />
       {isAsking && (

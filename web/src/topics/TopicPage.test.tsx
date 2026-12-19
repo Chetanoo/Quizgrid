@@ -1,8 +1,9 @@
-import type { StartTestRequest } from '@quizgrid/shared';
+import type { StartTestRequest, TopicResponse } from '@quizgrid/shared';
 import { cleanup, screen } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { expect, test } from 'vitest';
-import { makeExam, makeTest, server } from '../test/fake-api.ts';
+import { describe, expect, test } from 'vitest';
+import { useExamAnswersStore } from '../quiz/exam-answers.ts';
+import { makeExam, makeTest, server, serveTest, topic } from '../test/fake-api.ts';
 import { renderApp } from '../test/render-app.tsx';
 
 test('from the home page to the first question', async () => {
@@ -92,4 +93,49 @@ test('after a failed load, the user can try again', async () => {
   await user.click(button);
 
   expect(await screen.findByRole('heading', { name: 'React' })).toBeInTheDocument();
+});
+
+describe('continue', () => {
+  const serveUnfinished = (unfinishedTest: TopicResponse['unfinishedTest']) =>
+    server.use(
+      http.get('/api/topics/react', () => HttpResponse.json({ ...topic, unfinishedTest })),
+    );
+  const section = { name: 'Junior', color: 'blue' };
+
+  test('a practice goes on at the first open question', async () => {
+    const quiz = makeTest();
+    quiz.questions[0]!.chosenOptionId = 12;
+    serveTest(quiz);
+    serveUnfinished({ id: 'test-1', mode: 'practice', section, answered: 1, total: 3 });
+    const { user, address } = renderApp('/topics/react');
+
+    await user.click(
+      await screen.findByRole('link', { name: /Unfinished practice.*Junior, 1 of 3 answered/ }),
+    );
+
+    expect(await screen.findByRole('heading', { name: 'What is a key?' })).toBeInTheDocument();
+    expect(address()).toBe('/tests/test-1?q=2');
+  });
+
+  test('an exam uses the answers on this device', async () => {
+    useExamAnswersStore.getState().select('test-1', 1, 12);
+    useExamAnswersStore.getState().select('test-1', 2, 21);
+    serveTest(makeExam());
+    serveUnfinished({ id: 'test-1', mode: 'exam', section: null, answered: 0, total: 3 });
+    const { user } = renderApp('/topics/react');
+
+    await user.click(
+      await screen.findByRole('link', { name: /Unfinished exam.*Mix, 2 of 3 answered/ }),
+    );
+
+    expect(await screen.findByRole('heading', { name: 'What is a ref?' })).toBeInTheDocument();
+  });
+
+  test('a test without answers is not offered', async () => {
+    serveUnfinished({ id: 'test-1', mode: 'exam', section, answered: 0, total: 3 });
+    renderApp('/topics/react');
+
+    expect(await screen.findByRole('button', { name: /Start/ })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Unfinished/ })).not.toBeInTheDocument();
+  });
 });

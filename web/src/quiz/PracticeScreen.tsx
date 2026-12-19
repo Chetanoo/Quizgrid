@@ -76,7 +76,7 @@ export function PracticeScreen({ test, question }: Props) {
 
       <LeaveTestDialog
         title="Leave this test?"
-        text="Your answers are saved, but you will not see the results of this test."
+        text="Your answers are saved. You can continue later, until you start a new test."
         hasAnswers={countOpen(test.questions) < test.questions.length}
       />
     </QuestionScreen>

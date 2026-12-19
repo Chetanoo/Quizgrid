@@ -4,9 +4,9 @@ import { Dialog } from '../components/Dialog.tsx';
 
 interface Props {
   title: string;
-  /** What the user loses */
+  /** What happens to the answers */
   text: string;
-  /** Without answers there is nothing to lose, so nobody has to be asked. */
+  /** Without answers there is nothing to continue, so nobody has to be asked. */
   hasAnswers: boolean;
 }
 

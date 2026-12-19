@@ -1,0 +1,39 @@
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  background: var(--accent-background);
+  text-decoration: none;
+}
+
+.title {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.progress {
+  color: var(--muted);
+}
+
+.action {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .card:hover .action {
+    filter: brightness(1.08);
+  }
+}

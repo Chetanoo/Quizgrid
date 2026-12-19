@@ -19,6 +19,18 @@ export interface TopicResponse {
   sections: SectionSummary[];
   /** How many questions a test has at most */
   testLength: { section: number; mix: number };
+  /** The newest test of this user, if it is not finished */
+  unfinishedTest: UnfinishedTest | null;
+}
+
+export interface UnfinishedTest {
+  id: string;
+  mode: TestMode;
+  /** null = a mix of all sections */
+  section: { name: string; color: string } | null;
+  /** Always 0 for an exam: its answers are only on the device of the user */
+  answered: number;
+  total: number;
 }
 
 export interface SectionSummary {

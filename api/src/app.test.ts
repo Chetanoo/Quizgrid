@@ -369,6 +369,59 @@ describe('exam', () => {
   });
 });
 
+describe('unfinished test', () => {
+  const getUnfinished = async () => (await getTopic()).unfinishedTest;
+
+  test('there is none at first', async () => {
+    expect(await getUnfinished()).toBeNull();
+  });
+
+  test('shows the progress of a running practice', async () => {
+    const quiz = await startOk('Mid');
+    const question = quiz.questions[0]!;
+    await answer(quiz.id, question.id, wrong(question));
+
+    expect(await getUnfinished()).toEqual({
+      id: quiz.id,
+      mode: 'practice',
+      section: { name: 'Mid', color: 'teal' },
+      answered: 1,
+      total: 15,
+    });
+  });
+
+  test('works for an exam with a mix', async () => {
+    const exam = await startOk(null, 'all', 'exam');
+
+    expect(await getUnfinished()).toEqual({
+      id: exam.id,
+      mode: 'exam',
+      section: null,
+      answered: 0,
+      total: 20,
+    });
+  });
+
+  test('a finished test is gone, and an older one does not come back', async () => {
+    await startOk('Junior');
+    const newest = await startOk('Mid');
+    expect(await getUnfinished()).toMatchObject({ id: newest.id });
+
+    await finish(newest.id);
+
+    expect(await getUnfinished()).toBeNull();
+  });
+
+  test('is not shown to another user', async () => {
+    await startOk('Junior');
+    await db.query(
+      "update tests set user_id = (select id from users where name = 'Somebody else')",
+    );
+
+    expect(await getUnfinished()).toBeNull();
+  });
+});
+
 describe('retry', () => {
   test('starts a new test with the wrong and the skipped questions', async () => {
     const quiz = await startOk('Junior');

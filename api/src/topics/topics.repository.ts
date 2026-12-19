@@ -1,4 +1,4 @@
-import type { SectionSummary } from '@quizgrid/shared';
+import type { SectionSummary, UnfinishedTest } from '@quizgrid/shared';
 import type { Queryable } from '../db/db.ts';
 
 export async function findTopic(db: Queryable, slug: string) {
@@ -27,4 +27,31 @@ export function listSections(
      order by s.position`,
     [topicId, userId],
   );
+}
+
+/**
+ * Looks only at the newest test. Starting a new one means that the user gave up the old one,
+ * so old unfinished tests never come back.
+ */
+export async function findUnfinishedTest(db: Queryable, topicId: number, userId: number) {
+  const [test] = await db.query<UnfinishedTest>(
+    `select t.id, t.mode,
+            case when s.id is not null
+              then json_build_object('name', s.name, 'color', s.color)
+            end                         as section,
+            count(tq.option_id)::int    as answered, -- count(column) skips null
+            count(*)::int               as total
+     from (
+       select * from tests
+       where topic_id = $1 and user_id = $2
+       order by started_at desc
+       limit 1
+     ) t
+     join test_questions tq on tq.test_id = t.id
+     left join sections s   on s.id = t.section_id
+     where t.finished_at is null
+     group by t.id, t.mode, s.id`,
+    [topicId, userId],
+  );
+  return test ?? null;
 }
