@@ -13,12 +13,19 @@ interface Props {
   onClick?: () => void;
 }
 
-const labels = { correct: 'correct', incorrect: 'incorrect', open: 'not answered' };
+const labels = {
+  open: 'not answered',
+  answered: 'answered',
+  correct: 'correct',
+  incorrect: 'incorrect',
+};
+const icons = { open: null, answered: null, correct: 'check', incorrect: 'cross' } as const;
 
 /** A numbered square that opens a question. */
 export function QuestionSquare({ question, finished, isCurrent, replace, onClick }: Props) {
   const { position, chosenOptionId } = question;
   const status = getStatus(question, finished);
+  const icon = icons[status];
   const label = finished && chosenOptionId === null ? 'not answered' : labels[status];
 
   return (
@@ -32,7 +39,7 @@ export function QuestionSquare({ question, finished, isCurrent, replace, onClick
       aria-current={isCurrent ? 'true' : undefined}
     >
       {position}
-      {status !== 'open' && <Icon name={status === 'correct' ? 'check' : 'cross'} size={11} />}
+      {icon && <Icon name={icon} size={11} />}
     </Link>
   );
 }

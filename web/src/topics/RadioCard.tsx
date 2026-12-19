@@ -6,22 +6,13 @@ interface Props {
   group: string;
   checked: boolean;
   onSelect: () => void;
-  disabled?: boolean;
   className?: string | undefined;
   color?: string;
   children: ReactNode;
 }
 
 /** A real radio button that looks like a card, so the arrow keys work for free. */
-export function RadioCard({
-  group,
-  checked,
-  onSelect,
-  disabled = false,
-  className = '',
-  color,
-  children,
-}: Props) {
+export function RadioCard({ group, checked, onSelect, className = '', color, children }: Props) {
   return (
     <label className={`${styles.card} ${className}`} data-color={color}>
       <input
@@ -30,7 +21,6 @@ export function RadioCard({
         className={styles.input}
         checked={checked}
         onChange={onSelect}
-        disabled={disabled}
       />
       {children}
     </label>

@@ -72,8 +72,19 @@ export interface TestQuestion {
   options: { id: number; text: string }[];
   /** null = not answered */
   chosenOptionId: number | null;
+  /** null while an exam is running, so nobody can look it up in the browser */
+  solution: Solution | null;
+}
+
+export interface Solution {
   correctOptionId: number;
   explanation: string;
+}
+
+/** POST /api/tests/:testId/finish */
+export interface FinishTestRequest {
+  /** Only for exams. Practice answers are saved one by one. */
+  answers: { questionId: number; optionId: number }[];
 }
 
 export interface TestResult {

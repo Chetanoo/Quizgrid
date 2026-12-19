@@ -39,11 +39,16 @@
   background: var(--line);
 }
 
+.bar[data-status='answered'] {
+  background: var(--muted);
+}
+
 .bar[data-current='true'] {
   height: 16px;
 }
 
-.bar[data-current='true'][data-status='open'] {
+.bar[data-current='true'][data-status='open'],
+.bar[data-current='true'][data-status='answered'] {
   background: #ffffff;
 }
 

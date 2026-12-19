@@ -19,11 +19,11 @@ export function TopicPage() {
   if (!topic) return <LoadingPage error={error} onRetry={() => void refetch()} />;
 
   const settings = readSettings(params, topic);
-  const { section, source } = settings;
+  const { section, source, mode } = settings;
   const { name, counts, testLength } = describeChoice(topic, settings);
   const all = sumSections(topic.sections);
 
-  function change(key: 'section' | 'source', value: string) {
+  function change(key: 'section' | 'source' | 'mode', value: string) {
     setParams(
       (current) => {
         current.set(key, value);
@@ -81,13 +81,21 @@ export function TopicPage() {
         <fieldset>
           <legend className={styles.legend}>Mode</legend>
           <div className={styles.two}>
-            <RadioCard group="mode" checked onSelect={() => undefined}>
+            <RadioCard
+              group="mode"
+              checked={mode === 'practice'}
+              onSelect={() => change('mode', 'practice')}
+            >
               <span className={styles.name}>Practice</span>
               <span className={styles.hint}>Answers as you go</span>
             </RadioCard>
-            <RadioCard group="mode" checked={false} onSelect={() => undefined} disabled>
+            <RadioCard
+              group="mode"
+              checked={mode === 'exam'}
+              onSelect={() => change('mode', 'exam')}
+            >
               <span className={styles.name}>Exam</span>
-              <span className={styles.hint}>Coming soon</span>
+              <span className={styles.hint}>Results at the end</span>
             </RadioCard>
           </div>
         </fieldset>
@@ -102,11 +110,11 @@ export function TopicPage() {
                 topicId: topic.id,
                 sectionId: section?.id ?? null,
                 source,
-                mode: 'practice',
+                mode,
               })
             }
           >
-            <span>{startTest.isPending ? 'Starting…' : 'Start practice'}</span>
+            <span>{startTest.isPending ? 'Starting…' : `Start ${mode}`}</span>
             <span className={styles.hint}>
               {name}, {questionCount}
             </span>

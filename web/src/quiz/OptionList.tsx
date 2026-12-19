@@ -53,7 +53,7 @@ function getLook(question: TestQuestion, optionId: number, revealed: boolean): L
   if (!revealed) return { name: 'open' };
 
   const chosen = optionId === question.chosenOptionId;
-  if (optionId === question.correctOptionId) {
+  if (optionId === question.solution?.correctOptionId) {
     const label = chosen ? 'Your answer, correct' : 'Correct answer';
     return { name: 'correct', icon: 'check', label };
   }

@@ -1,10 +1,20 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, vi } from 'vitest';
+import { useExamAnswersStore } from '../quiz/exam-answers.ts';
 import { server } from './fake-api.ts';
 
 // jsdom has no layout, so it can't scroll.
 window.scrollTo = vi.fn();
+
+// jsdom doesn't know modal dialogs either.
+HTMLDialogElement.prototype.showModal = function () {
+  this.open = true;
+};
+HTMLDialogElement.prototype.close = function () {
+  this.open = false;
+  this.dispatchEvent(new Event('close'));
+};
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 
@@ -12,6 +22,7 @@ beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 afterEach(() => {
   cleanup();
   server.resetHandlers();
+  useExamAnswersStore.setState({ byTest: {} });
 });
 
 afterAll(() => server.close());

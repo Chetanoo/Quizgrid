@@ -1,8 +1,9 @@
+import type { TestResponse } from '@quizgrid/shared';
 import type { UserEvent } from '@testing-library/user-event';
 import { screen, waitFor, within } from '@testing-library/react';
 import { delay, http, HttpResponse } from 'msw';
-import { expect, test } from 'vitest';
-import { makeTest, server, serveTest } from '../test/fake-api.ts';
+import { describe, expect, test } from 'vitest';
+import { makeExam, makeTest, server, serveTest } from '../test/fake-api.ts';
 import { renderApp } from '../test/render-app.tsx';
 
 const option = (name: string) => screen.findByRole('button', { name: new RegExp(name) });
@@ -184,4 +185,71 @@ test('retry starts a new test with the incorrect questions', async () => {
 
   expect(await link('Skip for now')).toBeInTheDocument();
   expect(address()).toBe('/tests/test-2?q=1');
+});
+
+describe('leaving a running test', () => {
+  // Comes from the topic page, so there is a page to go back to.
+  async function openTest(quiz: TestResponse) {
+    serveTest(quiz);
+    server.use(http.post('/api/tests', () => HttpResponse.json(quiz, { status: 201 })));
+    const app = renderApp('/topics/react');
+    await app.user.click(await screen.findByRole('button', { name: /^Start/ }));
+    await option('right one 1');
+    return app;
+  }
+
+  test('asks first, and Stay keeps the test as it was', async () => {
+    const { user, address } = await openTest(makeTest());
+    await answerWith(user, 'right one 1');
+
+    await user.click(await link('Leave'));
+    expect(await screen.findByRole('dialog', { name: 'Leave this test?' })).toBeInTheDocument();
+    await user.click(await button('Stay'));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(address()).toBe('/tests/test-1?q=1');
+    expect(screen.getByText('Your answer, correct')).toBeInTheDocument();
+  });
+
+  test('the Back button or a swipe asks as well', async () => {
+    const { user, address, goBack } = await openTest(makeTest());
+    await answerWith(user, 'right one 1');
+
+    await goBack();
+    expect(await screen.findByRole('dialog', { name: 'Leave this test?' })).toBeInTheDocument();
+    expect(address()).toBe('/tests/test-1?q=1');
+    await user.click(await button('Leave'));
+
+    expect(await heading('React')).toBeInTheDocument();
+    expect(address()).toBe('/topics/react');
+  });
+
+  test('an exam asks too', async () => {
+    const { user } = await openTest(makeExam());
+    await user.click(await option('right one 1'));
+
+    await user.click(await link('Leave'));
+
+    expect(await screen.findByRole('dialog', { name: 'Leave the exam?' })).toBeInTheDocument();
+  });
+
+  test('without answers it does not ask', async () => {
+    const { user } = await openTest(makeTest());
+
+    await user.click(await link('Leave'));
+
+    expect(await heading('React')).toBeInTheDocument();
+  });
+
+  test('after the results it does not ask', async () => {
+    const { user } = await openTest(makeTest());
+    await answerWith(user, 'right one 1');
+    await user.click(await link('Question 3, not answered'));
+    await user.click(await button('Finish with 2 unanswered'));
+    await heading('1 of 3 correct');
+
+    await user.click(await link('New test'));
+
+    expect(await heading('React')).toBeInTheDocument();
+  });
 });

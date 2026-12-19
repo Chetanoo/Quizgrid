@@ -13,13 +13,17 @@ export function readSettings(params: URLSearchParams, topic: TopicResponse) {
       ? null
       : (topic.sections.find(({ id }) => String(id) === wanted) ?? topic.sections[0] ?? null);
 
-  return { section, source: sources.find((source) => source === params.get('source')) ?? 'all' };
+  return {
+    section,
+    source: sources.find((source) => source === params.get('source')) ?? 'all',
+    mode: params.get('mode') === 'exam' ? ('exam' as const) : ('practice' as const),
+  };
 }
 
 /** The numbers for one section, or for all of them when it is a mix. */
 export function describeChoice(
   topic: TopicResponse,
-  { section, source }: ReturnType<typeof readSettings>,
+  { section, source }: Pick<ReturnType<typeof readSettings>, 'section' | 'source'>,
 ) {
   const counts = section ?? sumSections(topic.sections);
   const available = { all: counts.total, fresh: counts.fresh, mistakes: counts.mistakes }[source];

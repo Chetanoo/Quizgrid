@@ -11,6 +11,8 @@ interface Props {
   question: TestQuestion;
   title: string;
   back: ReactNode;
+  /** A button in the top right corner */
+  action?: ReactNode;
   /** Selected, but not checked yet */
   selectedId?: number | null;
   /** Without it, the options can't be clicked. */
@@ -25,6 +27,7 @@ export function QuestionScreen({
   question,
   title,
   back,
+  action,
   selectedId = null,
   onSelect,
   children,
@@ -35,7 +38,10 @@ export function QuestionScreen({
     <Page title={`Question ${question.position}`}>
       <header className={styles.top}>
         {back}
-        <span className={styles.title}>{title}</span>
+        <span className={styles.title} data-with-action={Boolean(action)}>
+          {title}
+        </span>
+        {action}
       </header>
 
       <QuestionNav questions={test.questions} current={question.position} finished={finished} />

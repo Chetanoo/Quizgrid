@@ -2,15 +2,17 @@ import type { TestQuestion } from '@quizgrid/shared';
 
 // Small questions about questions. No React here, so they are easy to test.
 
-export type QuestionStatus = 'correct' | 'incorrect' | 'open';
+/** "answered" is for a running exam: nobody knows yet if the answer is correct. */
+export type QuestionStatus = 'open' | 'answered' | 'correct' | 'incorrect';
 
 /** A skipped question is open while the test runs, and incorrect when it is finished. */
 export function getStatus(
-  question: Pick<TestQuestion, 'chosenOptionId' | 'correctOptionId'>,
+  { chosenOptionId, solution }: Pick<TestQuestion, 'chosenOptionId' | 'solution'>,
   finished: boolean,
 ): QuestionStatus {
-  if (question.chosenOptionId === null) return finished ? 'incorrect' : 'open';
-  return question.chosenOptionId === question.correctOptionId ? 'correct' : 'incorrect';
+  if (chosenOptionId === null) return finished ? 'incorrect' : 'open';
+  if (!solution) return 'answered';
+  return chosenOptionId === solution.correctOptionId ? 'correct' : 'incorrect';
 }
 
 /** The next question without an answer. After the last one, it continues from the start. */
@@ -21,11 +23,15 @@ export function findNextOpen(questions: TestQuestion[], position: number): TestQ
   return open.find((question) => question.position > position) ?? open[0] ?? null;
 }
 
+export function countOpen(questions: TestQuestion[]): number {
+  return questions.filter(({ chosenOptionId }) => chosenOptionId === null).length;
+}
+
 /** A, B, C or D, in the order on the screen. */
 export function optionLetter(index: number): string {
   return String.fromCharCode(65 + index);
 }
 
-export function correctLetter(question: TestQuestion): string {
-  return optionLetter(question.options.findIndex(({ id }) => id === question.correctOptionId));
+export function correctLetter({ options, solution }: TestQuestion): string {
+  return optionLetter(options.findIndex(({ id }) => id === solution?.correctOptionId));
 }
