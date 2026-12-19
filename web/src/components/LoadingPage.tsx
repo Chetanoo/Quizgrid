@@ -29,9 +29,10 @@ export function LoadingPage({ error, onRetry }: Props) {
 
   return (
     <Page title="Loading">
-      <p className={styles.state} role="status">
-        Loading…
-      </p>
+      <div className={styles.loading} role="status">
+        <p>Loading…</p>
+        <p className={styles.slow}>The server is waking up. This can take a minute.</p>
+      </div>
     </Page>
   );
 }

@@ -1,0 +1,21 @@
+# Tells Render how to build and run Quizgrid. Render reads it again after every merge to master.
+services:
+  - type: web
+    name: quizgrid
+    runtime: node
+    plan: free
+    region: ohio # the same city as the database
+    branch: master
+    autoDeployTrigger: checksPass # only when GitHub Actions is green
+    # --include=dev, because NODE_ENV=production would leave out TypeScript and Vite.
+    # If a migration fails, the build fails, and the old version stays online.
+    buildCommand: npm ci --include=dev && npm run build && npm run db:setup
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PROXIES
+        value: '3'
+      - key: DATABASE_URL
+        sync: false # a secret: Render asks for it once, and it never goes to GitHub
