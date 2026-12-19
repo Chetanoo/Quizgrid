@@ -13,11 +13,14 @@ import { react } from './content/react.ts';
 import type { Db } from './db/db.ts';
 import { seedTopic } from './db/seed.ts';
 import { createTestDb } from './db/test-db.ts';
+import { resetPassword } from './session/session.service.ts';
 
 // These tests send real requests through all layers, down to a real Postgres.
 
 let db: Db;
 let app: ReturnType<typeof createApp>;
+/** Sends requests like one browser: it remembers the login cookie. */
+let me: ReturnType<typeof request.agent>;
 
 beforeAll(async () => {
   db = await createTestDb();
@@ -26,10 +29,12 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  await db.run(`
-    truncate users restart identity cascade;
-    insert into users (name) values ('Me'), ('Somebody else');
-  `);
+  await db.run('truncate users restart identity cascade');
+  const password = await resetPassword(db, 'Me');
+  await resetPassword(db, 'Somebody else');
+
+  me = request.agent(app);
+  await me.post('/api/session').send({ password }).expect(204);
 });
 
 afterAll(async () => {
@@ -39,7 +44,7 @@ afterAll(async () => {
 // --- Helpers: each one is a step that the user does in the app.
 
 async function getTopic() {
-  const response = await request(app).get('/api/topics/react').expect(200);
+  const response = await me.get('/api/topics/react').expect(200);
   return response.body as TopicResponse;
 }
 
@@ -53,7 +58,7 @@ async function getSection(name: string) {
 async function start(section: string | null, source = 'all', mode: TestMode = 'practice') {
   const topic = await getTopic();
   const sectionId = section === null ? null : (await getSection(section)).id;
-  return request(app).post('/api/tests').send({ topicId: topic.id, sectionId, source, mode });
+  return me.post('/api/tests').send({ topicId: topic.id, sectionId, source, mode });
 }
 
 async function startOk(section: string | null, source = 'all', mode: TestMode = 'practice') {
@@ -63,16 +68,16 @@ async function startOk(section: string | null, source = 'all', mode: TestMode = 
 }
 
 function answer(testId: string, questionId: number, optionId: number) {
-  return request(app).put(`/api/tests/${testId}/answers/${questionId}`).send({ optionId });
+  return me.put(`/api/tests/${testId}/answers/${questionId}`).send({ optionId });
 }
 
 async function reload(testId: string) {
-  const response = await request(app).get(`/api/tests/${testId}`).expect(200);
+  const response = await me.get(`/api/tests/${testId}`).expect(200);
   return response.body as TestResponse;
 }
 
 function sendFinish(testId: string, answers: FinishTestRequest['answers'] = []) {
-  return request(app).post(`/api/tests/${testId}/finish`).send({ answers });
+  return me.post(`/api/tests/${testId}/finish`).send({ answers });
 }
 
 async function finish(testId: string, answers?: FinishTestRequest['answers']) {
@@ -113,7 +118,7 @@ describe('topic', () => {
   });
 
   test('an unknown topic gives 404', async () => {
-    await request(app).get('/api/topics/cooking').expect(404);
+    await me.get('/api/topics/cooking').expect(404);
   });
 });
 
@@ -167,21 +172,21 @@ describe('start', () => {
     const topic = await getTopic();
     const body = { topicId: topic.id, sectionId: null, source: 'all', mode: 'practice', ...change };
 
-    const response = await request(app).post('/api/tests').send(body);
+    const response = await me.post('/api/tests').send(body);
 
     expect(response.status).toBe(400);
   });
 
   test('refuses a section that does not exist', async () => {
     const topic = await getTopic();
-    await request(app)
+    await me
       .post('/api/tests')
       .send({ topicId: topic.id, sectionId: 9999, source: 'all', mode: 'practice' })
       .expect(404);
   });
 
   test('refuses a body that is not JSON', async () => {
-    const response = await request(app)
+    const response = await me
       .post('/api/tests')
       .set('Content-Type', 'application/json')
       .send('{ oops');
@@ -430,7 +435,7 @@ describe('retry', () => {
     await answer(quiz.id, second!.id, wrong(second!));
     await finish(quiz.id);
 
-    const response = await request(app).post(`/api/tests/${quiz.id}/retry`).expect(201);
+    const response = await me.post(`/api/tests/${quiz.id}/retry`).expect(201);
 
     const retry = response.body as TestResponse;
     const ids = (questions: TestQuestion[]) => questions.map(({ id }) => id).toSorted();
@@ -442,7 +447,7 @@ describe('retry', () => {
 
   test('refuses a test that is still running', async () => {
     const quiz = await startOk('Junior');
-    await request(app).post(`/api/tests/${quiz.id}/retry`).expect(409);
+    await me.post(`/api/tests/${quiz.id}/retry`).expect(409);
   });
 
   test('refuses a test without mistakes', async () => {
@@ -450,7 +455,7 @@ describe('retry', () => {
     for (const question of quiz.questions) await answer(quiz.id, question.id, right(question));
     await finish(quiz.id);
 
-    const response = await request(app).post(`/api/tests/${quiz.id}/retry`);
+    const response = await me.post(`/api/tests/${quiz.id}/retry`);
 
     expect(response.status).toBe(409);
     expect(errorCode(response)).toBe('no_questions');
@@ -502,10 +507,10 @@ describe('other users', () => {
       "update tests set user_id = (select id from users where name = 'Somebody else')",
     );
 
-    await request(app).get(`/api/tests/${quiz.id}`).expect(404);
+    await me.get(`/api/tests/${quiz.id}`).expect(404);
     await answer(quiz.id, question.id, right(question)).expect(404);
     await sendFinish(quiz.id).expect(404);
-    await request(app).post(`/api/tests/${quiz.id}/retry`).expect(404);
+    await me.post(`/api/tests/${quiz.id}/retry`).expect(404);
 
     const [row] = await db.query<{ finished_at: unknown }>('select finished_at from tests');
     expect(row?.finished_at).toBeNull();

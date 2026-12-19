@@ -2,12 +2,15 @@ import { Outlet, ScrollRestoration, type RouteObject } from 'react-router';
 import { MessagePage } from './components/MessagePage.tsx';
 import { HomePage } from './home/HomePage.tsx';
 import { TestPage } from './quiz/TestPage.tsx';
+import { RequireLogin } from './session/RequireLogin.tsx';
 import { TopicPage } from './topics/TopicPage.tsx';
 
 function Layout() {
   return (
     <>
-      <Outlet />
+      <RequireLogin>
+        <Outlet />
+      </RequireLogin>
       {/* A new page starts at the top, and Back returns to the old position. */}
       <ScrollRestoration />
     </>

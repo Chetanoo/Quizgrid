@@ -4,6 +4,7 @@ import type { Db } from './db/db.ts';
 import { currentUser } from './http/current-user.ts';
 import { handleErrors, HttpError } from './http/errors.ts';
 import { quizRoutes } from './quiz/quiz.routes.ts';
+import { sessionRoutes } from './session/session.routes.ts';
 import { topicRoutes } from './topics/topics.routes.ts';
 
 // Builds the app without starting it, so tests can use it without opening a port.
@@ -17,6 +18,8 @@ export function createApp(db: Db) {
     const body: HealthResponse = { status: 'ok' };
     res.json(body);
   });
+
+  app.use('/api/session', sessionRoutes(db));
 
   // Everything below needs a user.
   app.use('/api', currentUser(db));

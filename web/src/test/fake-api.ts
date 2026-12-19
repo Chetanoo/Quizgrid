@@ -123,4 +123,7 @@ export function serveTest(test: TestResponse) {
   return requests;
 }
 
-export const server = setupServer(http.get('/api/topics/react', () => HttpResponse.json(topic)));
+export const server = setupServer(
+  http.get('/api/session', () => HttpResponse.json({ name: 'Anna' })),
+  http.get('/api/topics/react', () => HttpResponse.json(topic)),
+);

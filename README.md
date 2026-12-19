@@ -14,12 +14,15 @@ You need Node 22.22.2 or newer.
 
 ```bash
 npm install
-npm run db:setup   # creates the tables and loads the questions
+npm run db:setup             # creates the tables and loads the questions
+npm run user:password Anna   # creates a user and shows the password once
 npm run dev
 ```
 
 Before `db:setup`, copy `api/.env.example` to `api/.env` and add the address of a Postgres
 database. Run `db:setup` again after every change in `api/migrations` or `api/src/content`.
+
+Run `user:password` again for a new password. It logs the user out on all devices.
 
 The app opens on http://localhost:5173, the API on http://localhost:3000.
 
