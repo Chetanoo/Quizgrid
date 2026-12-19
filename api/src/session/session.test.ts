@@ -118,6 +118,17 @@ describe('login', () => {
     expect(response.status).toBe(429);
     expect((response.body as ErrorResponse).error.code).toBe('too_many_attempts');
   });
+
+  test('behind a proxy, each visitor has their own attempts', async () => {
+    app = createApp(db, { proxies: 1 });
+    const attempt = (address: string) =>
+      logIn(request.agent(app), 'wrong').set('X-Forwarded-For', address);
+
+    for (let count = 1; count <= 10; count += 1) await attempt('203.0.113.1').expect(401);
+
+    await attempt('203.0.113.1').expect(429);
+    await attempt('203.0.113.2').expect(401);
+  });
 });
 
 describe('session', () => {

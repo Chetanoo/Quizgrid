@@ -26,6 +26,19 @@ Run `user:password` again for a new password. It logs the user out on all device
 
 The app opens on http://localhost:5173, the API on http://localhost:3000.
 
+## Online
+
+`render.yaml` describes the service on [Render](https://render.com). Every merge to `master` builds
+and starts a new version, and the build also runs `db:setup` on the online database.
+
+To create a user there, put the address of the online database into `api/.env.online`:
+
+```
+DATABASE_URL=...
+```
+
+Then run `npm run user:password:online Anna`. Git ignores the file.
+
 ## Check it
 
 ```bash
