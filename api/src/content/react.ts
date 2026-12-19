@@ -7,6 +7,7 @@ export const react: TopicContent = {
   sections: [
     {
       name: 'Junior',
+      description: 'Components, state, lists, first effects',
       color: 'blue',
       questions: [
         {
@@ -247,6 +248,7 @@ export const react: TopicContent = {
     },
     {
       name: 'Mid',
+      description: 'Hooks, context, forms, testing',
       color: 'teal',
       questions: [
         {
@@ -503,6 +505,7 @@ export const react: TopicContent = {
     },
     {
       name: 'Senior',
+      description: 'Rendering, server, concurrency',
       color: 'sand',
       questions: [
         {
@@ -766,6 +769,7 @@ export const react: TopicContent = {
     },
     {
       name: 'Architecture',
+      description: 'State, structure, security',
       color: 'orange',
       questions: [
         {
@@ -1015,6 +1019,7 @@ export const react: TopicContent = {
     },
     {
       name: 'Performance',
+      description: 'Vitals, bundle, re-renders',
       color: 'silver',
       questions: [
         {

@@ -1,0 +1,14 @@
+.squares {
+  display: grid;
+  gap: var(--square-gap, 4px);
+}
+
+.square {
+  aspect-ratio: 1;
+  border: 2px solid var(--square-color, var(--accent));
+  border-radius: 24%;
+}
+
+.square[data-filled='true'] {
+  background: var(--square-color, var(--accent));
+}

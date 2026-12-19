@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import type { Db } from '../db/db.ts';
-import { answerQuestion, finishTest, getTest, startTest } from './quiz.service.ts';
+import { answerQuestion, finishTest, getTest, retryIncorrect, startTest } from './quiz.service.ts';
 
 // Reads and checks the request, calls the service, sends the reply.
 
@@ -42,6 +42,11 @@ export function quizRoutes(db: Db): Router {
   router.post('/:testId/finish', async (req, res) => {
     const { testId } = testParams.parse(req.params);
     res.json(await finishTest(db, res.locals.userId, testId));
+  });
+
+  router.post('/:testId/retry', async (req, res) => {
+    const { testId } = testParams.parse(req.params);
+    res.status(201).json(await retryIncorrect(db, res.locals.userId, testId));
   });
 
   return router;

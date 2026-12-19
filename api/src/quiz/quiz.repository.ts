@@ -76,6 +76,8 @@ export interface TestRow {
   id: string;
   mode: TestMode;
   finished: boolean;
+  topic_id: number;
+  section: { id: number; name: string } | null;
   topic_slug: string;
   topic_name: string;
 }
@@ -84,9 +86,13 @@ export interface TestRow {
 export async function findTest(db: Queryable, testId: string, userId: number) {
   const [test] = await db.query<TestRow>(
     `select t.id, t.mode, t.finished_at is not null as finished,
-            tp.slug as topic_slug, tp.name as topic_name
+            t.topic_id, tp.slug as topic_slug, tp.name as topic_name,
+            case when s.id is not null
+              then json_build_object('id', s.id, 'name', s.name)
+            end as section
      from tests t
-     join topics tp on tp.id = t.topic_id
+     join topics tp       on tp.id = t.topic_id
+     left join sections s on s.id = t.section_id
      where t.id = $1 and t.user_id = $2`,
     [testId, userId],
   );
@@ -96,9 +102,9 @@ export async function findTest(db: Queryable, testId: string, userId: number) {
 export async function listTestQuestions(db: Queryable, testId: string): Promise<TestQuestion[]> {
   // Options are shuffled by a hash of the test id and the option id. The order looks random,
   // but it is always the same inside one test, so we don't have to save it.
-  const rows = await db.query<Omit<TestQuestion, 'section'> & { section: string; color: string }>(
+  return db.query<TestQuestion>(
     `select q.id, tq.position, q.text, q.code, q.explanation,
-            s.name as section, s.color,
+            json_build_object('name', s.name, 'color', s.color, 'position', s.position) as section,
             tq.option_id as "chosenOptionId",
             (select o.id from options o
              where o.question_id = q.id and o.is_correct) as "correctOptionId",
@@ -112,10 +118,22 @@ export async function listTestQuestions(db: Queryable, testId: string): Promise<
      order by tq.position`,
     [testId],
   );
-  return rows.map(({ section, color, ...question }) => ({
-    ...question,
-    section: { name: section, color },
-  }));
+}
+
+/** Questions with a wrong answer or no answer, in a new random order. */
+export async function listIncorrectQuestions(db: Queryable, testId: string): Promise<number[]> {
+  const rows = await db.query<{ id: number }>(
+    `select q.id
+     from test_questions tq
+     join questions q    on q.id = tq.question_id
+     left join options o on o.id = tq.option_id
+     where tq.test_id = $1
+       and q.retired_at is null
+       and o.is_correct is not true -- also matches null: no answer
+     order by random()`,
+    [testId],
+  );
+  return rows.map((row) => row.id);
 }
 
 export async function findAnswer(db: Queryable, testId: string, questionId: number) {

@@ -5,8 +5,7 @@ import * as repository from './quiz.repository.ts';
 
 // The rules of the quiz. This file knows nothing about Express and contains no SQL.
 
-const SECTION_TEST_LENGTH = 15;
-const MIX_TEST_LENGTH = 20;
+export const TEST_LENGTH = { section: 15, mix: 20 };
 
 export async function startTest(
   db: Db,
@@ -26,7 +25,7 @@ export async function startTest(
       topicId,
       sectionId,
       source,
-      limit: sectionId === null ? MIX_TEST_LENGTH : SECTION_TEST_LENGTH,
+      limit: sectionId === null ? TEST_LENGTH.mix : TEST_LENGTH.section,
     });
     if (questionIds.length === 0) {
       throw new HttpError(409, 'no_questions', 'There are no questions for this choice');
@@ -46,6 +45,7 @@ export async function getTest(db: Db, userId: number, testId: string): Promise<T
     id: test.id,
     mode: test.mode,
     topic: { slug: test.topic_slug, name: test.topic_name },
+    section: test.section,
     questions,
     result: test.finished ? calculateResult(questions) : null,
   };
@@ -91,6 +91,35 @@ export async function finishTest(db: Db, userId: number, testId: string): Promis
   return getTest(db, userId, testId);
 }
 
+/** Starts a new practice test with the questions that went wrong in a finished one. */
+export async function retryIncorrect(
+  db: Db,
+  userId: number,
+  testId: string,
+): Promise<TestResponse> {
+  const test = await getOwnTest(db, userId, testId);
+  if (!test.finished) {
+    throw new HttpError(409, 'test_running', 'Finish this test first');
+  }
+
+  const newTestId = await db.transaction(async (tx) => {
+    const questionIds = await repository.listIncorrectQuestions(tx, testId);
+    if (questionIds.length === 0) {
+      throw new HttpError(409, 'no_questions', 'There is nothing to retry in this test');
+    }
+
+    return repository.insertTest(tx, {
+      userId,
+      topicId: test.topic_id,
+      sectionId: test.section?.id ?? null,
+      mode: 'practice',
+      questionIds,
+    });
+  });
+
+  return getTest(db, userId, newTestId);
+}
+
 async function getOwnTest(db: Db, userId: number, testId: string) {
   const test = await repository.findTest(db, testId, userId);
   if (!test) throw new HttpError(404, 'test_not_found', 'This test does not exist');
@@ -104,7 +133,9 @@ export function calculateResult(
   const sections = new Map<string, TestResult['sections'][number]>();
   let correct = 0;
 
-  for (const question of questions) {
+  // Sorted, so the result always shows Junior first, wherever the questions were in the test.
+  const sorted = questions.toSorted((a, b) => a.section.position - b.section.position);
+  for (const question of sorted) {
     const { name, color } = question.section;
     const section = sections.get(name) ?? { name, color, correct: 0, total: 0 };
     sections.set(name, section);

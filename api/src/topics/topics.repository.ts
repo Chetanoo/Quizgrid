@@ -15,7 +15,7 @@ export function listSections(
   userId: number,
 ): Promise<SectionSummary[]> {
   return db.query<SectionSummary>(
-    `select s.id, s.name, s.color,
+    `select s.id, s.name, s.description, s.color,
             count(q.id)::int                                          as total,
             count(q.id) filter (where la.question_id is null)::int    as fresh,
             count(q.id) filter (where la.is_correct = false)::int     as mistakes

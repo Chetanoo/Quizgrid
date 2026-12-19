@@ -14,6 +14,8 @@ export interface QuestionContent {
 
 export interface SectionContent {
   name: string;
+  /** A few words about what is inside. */
+  description: string;
   /** Name of a color in the design, not a hex value: the frontend decides how it looks. */
   color: string;
   questions: QuestionContent[];

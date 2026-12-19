@@ -1,0 +1,19 @@
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-top: 12vh;
+}
+
+/* Fast loading shows nothing, so the page does not flicker. */
+.state[role='status'] {
+  color: var(--muted);
+  animation: appear 0s 0.4s both;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
