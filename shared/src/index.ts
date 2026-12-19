@@ -11,6 +11,16 @@ export interface ErrorResponse {
   error: { code: string; message: string };
 }
 
+/** POST /api/session. The reply has no body, only a cookie. */
+export interface LoginRequest {
+  password: string;
+}
+
+/** GET /api/session */
+export interface SessionResponse {
+  name: string;
+}
+
 /** GET /api/topics/:slug */
 export interface TopicResponse {
   id: number;

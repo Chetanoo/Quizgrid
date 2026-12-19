@@ -1,5 +1,4 @@
 .title {
-  padding-top: 28px;
   font-size: 40px;
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -66,7 +65,7 @@
 
 @media (min-width: 900px) {
   .title {
-    padding: 36px 0 16px;
+    padding-bottom: 16px;
     font-size: 60px;
   }
 

@@ -1,5 +1,7 @@
 import type { RequestHandler } from 'express';
 import type { Db } from '../db/db.ts';
+import { readToken, setToken } from '../session/cookie.ts';
+import { checkToken } from '../session/session.service.ts';
 import { HttpError } from './errors.ts';
 
 declare global {
@@ -12,16 +14,15 @@ declare global {
   }
 }
 
-/**
- * Finds out who is asking and stores the id in res.locals.userId.
- * TEMPORARY: everyone is the first user until login exists. Don't put the app online before that.
- */
+/** Finds out who is asking and stores the id in res.locals.userId. Nobody else gets through. */
 export function currentUser(db: Db): RequestHandler {
-  return async (_req, res, next) => {
-    const [user] = await db.query<{ id: number }>('select id from users order by id limit 1');
-    if (!user) throw new HttpError(401, 'no_user', 'There is no user yet. Run: npm run db:setup');
+  return async (req, res, next) => {
+    const token = readToken(req);
+    const session = token && (await checkToken(db, token));
+    if (!session) throw new HttpError(401, 'not_logged_in', 'Please log in');
 
-    res.locals.userId = user.id;
+    if (session.extended) setToken(res, token); // the cookie gets 30 new days as well
+    res.locals.userId = session.userId;
     next();
   };
 }

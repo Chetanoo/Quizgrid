@@ -2,6 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, vi } from 'vitest';
 import { useExamAnswersStore } from '../quiz/exam-answers.ts';
+import { setNeedsLogin } from '../session/login-state.ts';
 import { server } from './fake-api.ts';
 
 // jsdom has no layout, so it can't scroll.
@@ -23,6 +24,7 @@ afterEach(() => {
   cleanup();
   server.resetHandlers();
   useExamAnswersStore.setState({ byTest: {} });
+  setNeedsLogin(false);
 });
 
 afterAll(() => server.close());

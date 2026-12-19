@@ -10,9 +10,6 @@ try {
   const applied = await migrate(db);
   console.log(applied.length > 0 ? `Applied: ${applied.join(', ')}` : 'Tables are up to date');
 
-  // Login will replace this. Until then, the app needs one user.
-  await db.query("insert into users (name) select 'Owner' where not exists (select 1 from users)");
-
   await seedTopic(db, react);
   const [total] = await db.query<{ count: number }>(
     'select count(*)::int as count from questions where retired_at is null',
