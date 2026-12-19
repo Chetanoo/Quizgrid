@@ -4,7 +4,7 @@ services:
     name: quizgrid
     runtime: node
     plan: free
-    region: virginia # the same city as the database
+    region: ohio # the same city as the database
     branch: master
     autoDeployTrigger: checksPass # only when GitHub Actions is green
     # --include=dev, because NODE_ENV=production would leave out TypeScript and Vite.
