@@ -19,6 +19,7 @@ export const topic: TopicResponse = {
   slug: 'react',
   name: 'React',
   testLength: { section: 15, mix: 20 },
+  unfinishedTest: null,
   sections: [
     makeSection({ id: 1, name: 'Junior', color: 'blue', fresh: 5, mistakes: 2 }),
     makeSection({ id: 2, name: 'Mid', color: 'teal', fresh: 0, mistakes: 0 }),

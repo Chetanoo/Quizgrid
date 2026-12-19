@@ -3,6 +3,7 @@ import { BackLink } from '../components/BackLink.tsx';
 import { LoadingPage } from '../components/LoadingPage.tsx';
 import { Page } from '../components/Page.tsx';
 import { useStartTest } from '../quiz/quiz.api.ts';
+import { ContinueCard } from './ContinueCard.tsx';
 import { sumSections } from './progress.ts';
 import { RadioCard } from './RadioCard.tsx';
 import { SectionPicker } from './SectionPicker.tsx';
@@ -53,6 +54,8 @@ export function TopicPage() {
           You have answered {all.total - all.fresh} of {all.total} questions.
         </p>
       </header>
+
+      {topic.unfinishedTest && <ContinueCard test={topic.unfinishedTest} />}
 
       <SectionPicker
         sections={topic.sections}

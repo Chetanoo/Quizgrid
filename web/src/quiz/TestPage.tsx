@@ -1,5 +1,6 @@
 import { Navigate, useParams, useSearchParams } from 'react-router';
 import { LoadingPage } from '../components/LoadingPage.tsx';
+import { useExamAnswers } from './exam-answers.ts';
 import { ExamScreen } from './ExamScreen.tsx';
 import { PracticeScreen } from './PracticeScreen.tsx';
 import { useTest } from './quiz.api.ts';
@@ -16,6 +17,7 @@ export function TestPage() {
   const { testId = '' } = useParams();
   const [params] = useSearchParams();
   const { data: test, error, refetch } = useTest(testId);
+  const examAnswers = useExamAnswers(testId);
 
   if (!test) return <LoadingPage error={error} onRetry={() => void refetch()} />;
 
@@ -31,7 +33,9 @@ export function TestPage() {
   }
 
   if (!question) {
-    const firstOpen = test.questions.find(({ chosenOptionId }) => chosenOptionId === null);
+    const firstOpen = test.questions.find(
+      ({ id, chosenOptionId }) => chosenOptionId === null && !(id in examAnswers),
+    );
     return <Navigate to={`?q=${firstOpen?.position ?? 1}`} replace />;
   }
 
