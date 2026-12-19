@@ -1,0 +1,105 @@
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  line-height: 1.45;
+  text-align: left;
+}
+
+.option[aria-disabled='true'] {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .option[data-look='open']:hover {
+    border-color: var(--muted);
+  }
+}
+
+.option[aria-pressed='true'] {
+  border-color: var(--text);
+  background: var(--raised);
+}
+
+.option[aria-pressed='true'] .marker {
+  background: var(--text);
+  color: var(--background);
+}
+
+.marker {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--marker);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.option[data-look='quiet'] {
+  color: var(--muted);
+}
+
+.option[data-look='correct'] {
+  border-color: var(--correct);
+  background: var(--correct-background);
+  color: var(--correct-text);
+}
+
+.option[data-look='correct'] .marker {
+  background: var(--correct);
+  color: var(--background);
+}
+
+.option[data-look='correct'] .label {
+  color: var(--correct);
+}
+
+.option[data-look='incorrect'] {
+  border-color: var(--incorrect);
+  background: var(--incorrect-background);
+  color: var(--incorrect-text);
+}
+
+.option[data-look='incorrect'] .marker {
+  background: var(--incorrect);
+  color: var(--background);
+}
+
+.option[data-look='incorrect'] .label {
+  color: var(--incorrect);
+}
+
+@media (min-width: 900px) {
+  .option {
+    padding: 17px 16px;
+  }
+}

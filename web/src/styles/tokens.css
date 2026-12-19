@@ -1,0 +1,54 @@
+/* All colors of the app live here. Components only use the names. */
+:root {
+  --font: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', sans-serif;
+  --font-code: 'Atkinson Hyperlegible Mono Variable', Consolas, monospace;
+
+  --background: #13191d;
+  --surface: #1d2529;
+  --raised: #2a343a;
+  --code-background: #0c1114;
+  --line: #445157;
+  --marker: #344147;
+  --text: #dce3e5;
+  --muted: #a0aeb3;
+  --focus: #ffffff;
+
+  --correct: #7fcb9e;
+  --correct-background: #1c322a;
+  --correct-text: #dcefe4;
+  --incorrect: #e8958d;
+  --incorrect-background: #38282b;
+  --incorrect-text: #f6e0dd;
+}
+
+/* The API sends the name of a section color. <div data-color="teal"> sets its three shades. */
+[data-color='blue'] {
+  --accent: #8dbbe4;
+  --accent-background: #2c3841;
+  --accent-selected: #455b6c;
+}
+[data-color='teal'] {
+  --accent: #6fc6c1;
+  --accent-background: #283a3d;
+  --accent-selected: #3b5f60;
+}
+[data-color='sand'] {
+  --accent: #ddc485;
+  --accent-background: #363a35;
+  --accent-selected: #625e4a;
+}
+[data-color='orange'] {
+  --accent: #e0a579;
+  --accent-background: #363633;
+  --accent-selected: #635346;
+}
+[data-color='silver'] {
+  --accent: #bccad1;
+  --accent-background: #323a3f;
+  --accent-selected: #566065;
+}
+[data-color='mix'] {
+  --accent: var(--text);
+  --accent-background: var(--raised);
+  --accent-selected: #4a575e;
+}

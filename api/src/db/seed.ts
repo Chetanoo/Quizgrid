@@ -19,11 +19,14 @@ export async function seedTopic(db: Db, topic: TopicContent): Promise<void> {
     for (const [index, section] of topic.sections.entries()) {
       const sectionId = await insertAndGetId(
         tx,
-        `insert into sections (topic_id, name, position, color) values ($1, $2, $3, $4)
+        `insert into sections (topic_id, name, description, position, color)
+         values ($1, $2, $3, $4, $5)
          on conflict (topic_id, name) do update
-           set position = excluded.position, color = excluded.color
+           set description = excluded.description,
+               position    = excluded.position,
+               color       = excluded.color
          returning id`,
-        [topicId, section.name, index + 1, section.color],
+        [topicId, section.name, section.description, index + 1, section.color],
       );
 
       for (const question of section.questions) {

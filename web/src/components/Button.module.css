@@ -1,0 +1,35 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 8px 24px;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button[data-variant='primary'] {
+  background: var(--text);
+  color: var(--background);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.button[data-variant='secondary'] {
+  background: var(--raised);
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    filter: brightness(1.12);
+  }
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+  filter: none;
+}

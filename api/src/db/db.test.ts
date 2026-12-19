@@ -29,6 +29,7 @@ function sampleTopic(): TopicContent {
     sections: [
       {
         name: 'Basics',
+        description: 'The first steps',
         color: 'blue',
         questions: [
           { key: 'q1', text: 'First?', explanation: 'Because.', options: options() },

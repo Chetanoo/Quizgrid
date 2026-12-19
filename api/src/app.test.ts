@@ -249,6 +249,15 @@ describe('finish', () => {
     });
   });
 
+  test('lists the sections of a mix in their usual order', async () => {
+    const quiz = await startOk(null);
+    const { result } = await finish(quiz.id);
+
+    const usual = (await getTopic()).sections.map((section) => section.name);
+    const shown = result!.sections.map((section) => section.name);
+    expect(shown).toEqual(usual.filter((name) => shown.includes(name)));
+  });
+
   test('a double click gives the same result and keeps the first time', async () => {
     const quiz = await startOk('Junior');
     const finishedAt = () => db.query('select finished_at from tests where id = $1', [quiz.id]);
@@ -259,6 +268,41 @@ describe('finish', () => {
 
     expect(second).toEqual(first);
     expect(await finishedAt()).toEqual(time);
+  });
+});
+
+describe('retry', () => {
+  test('starts a new test with the wrong and the skipped questions', async () => {
+    const quiz = await startOk('Junior');
+    const [first, second, ...skipped] = quiz.questions;
+    await answer(quiz.id, first!.id, right(first!));
+    await answer(quiz.id, second!.id, wrong(second!));
+    await finish(quiz.id);
+
+    const response = await request(app).post(`/api/tests/${quiz.id}/retry`).expect(201);
+
+    const retry = response.body as TestResponse;
+    const ids = (questions: TestQuestion[]) => questions.map(({ id }) => id).toSorted();
+    expect(retry.id).not.toBe(quiz.id);
+    expect(retry.section?.name).toBe('Junior');
+    expect(retry.questions.every((question) => question.chosenOptionId === null)).toBe(true);
+    expect(ids(retry.questions)).toEqual(ids([second!, ...skipped]));
+  });
+
+  test('refuses a test that is still running', async () => {
+    const quiz = await startOk('Junior');
+    await request(app).post(`/api/tests/${quiz.id}/retry`).expect(409);
+  });
+
+  test('refuses a test without mistakes', async () => {
+    const quiz = await startOk('Junior');
+    for (const question of quiz.questions) await answer(quiz.id, question.id, right(question));
+    await finish(quiz.id);
+
+    const response = await request(app).post(`/api/tests/${quiz.id}/retry`);
+
+    expect(response.status).toBe(409);
+    expect(errorCode(response)).toBe('no_questions');
   });
 });
 
@@ -310,6 +354,7 @@ describe('other users', () => {
     await request(app).get(`/api/tests/${quiz.id}`).expect(404);
     await answer(quiz.id, question.id, right(question)).expect(404);
     await request(app).post(`/api/tests/${quiz.id}/finish`).expect(404);
+    await request(app).post(`/api/tests/${quiz.id}/retry`).expect(404);
 
     const [row] = await db.query<{ finished_at: unknown }>('select finished_at from tests');
     expect(row?.finished_at).toBeNull();

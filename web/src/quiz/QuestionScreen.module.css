@@ -1,0 +1,137 @@
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  color: var(--muted);
+  font-weight: 600;
+  text-align: right;
+}
+
+.columns {
+  display: grid;
+  gap: 16px;
+}
+
+/* On the phone, the question uses the full width of the screen. */
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  margin: 0 -16px;
+  padding: 20px 16px 22px;
+  background: var(--accent-background);
+}
+
+.section {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.text {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+.text:focus {
+  outline: none;
+}
+
+.code {
+  margin: 0;
+  padding: 14px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: var(--code-background);
+  font-family: var(--font-code);
+  font-size: 13.5px;
+  line-height: 1.6;
+  scrollbar-width: thin;
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.answers > [role='status']:empty {
+  display: none;
+}
+
+.notice {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--incorrect-background);
+  color: var(--incorrect-text);
+  font-size: 16px;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.steps > * {
+  flex: 1 1 auto;
+}
+
+.steps .notice {
+  flex-basis: 100%;
+}
+
+/* Long options push "Check answer" below the screen of a phone, so it stays at the bottom edge.
+   After the answer it moves below the explanation, and a double tap can't skip the explanation. */
+.steps[data-sticky='true'] {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -16px;
+  padding: 12px 16px;
+  background: var(--background);
+}
+
+@media (min-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .question {
+    gap: 24px;
+    margin: 0;
+    padding: 28px;
+    border-radius: 16px;
+  }
+
+  .text {
+    font-size: 27px;
+  }
+
+  .code {
+    padding: 20px;
+    font-size: 16px;
+  }
+
+  .steps {
+    justify-content: flex-end;
+  }
+
+  .steps > *:not(.notice) {
+    flex: none;
+  }
+
+  .steps[data-sticky='true'] {
+    position: static;
+    margin: 0;
+    padding: 0;
+  }
+}

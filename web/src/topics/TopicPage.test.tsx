@@ -1,0 +1,78 @@
+import type { StartTestRequest } from '@quizgrid/shared';
+import { cleanup, screen } from '@testing-library/react';
+import { http, HttpResponse } from 'msw';
+import { expect, test } from 'vitest';
+import { makeTest, server } from '../test/fake-api.ts';
+import { renderApp } from '../test/render-app.tsx';
+
+test('from the home page to the first question', async () => {
+  const bodies: StartTestRequest[] = [];
+  server.use(
+    http.post<never, StartTestRequest>('/api/tests', async ({ request }) => {
+      bodies.push(await request.json());
+      return HttpResponse.json(makeTest(), { status: 201 });
+    }),
+  );
+  const { user, address } = renderApp('/');
+  expect(await screen.findByText('25 of 30 questions answered')).toBeInTheDocument();
+
+  await user.click(screen.getByRole('link', { name: /React/ }));
+  await user.click(await screen.findByRole('radio', { name: /Fresh/ }));
+  await user.click(screen.getByRole('button', { name: /Start practice.*Junior, 5 questions/ }));
+
+  expect(await screen.findByRole('heading', { name: 'What does useState return?' })).toBeVisible();
+  expect(address()).toBe('/tests/test-1?q=1');
+  expect(bodies).toEqual([{ topicId: 1, sectionId: 1, source: 'fresh', mode: 'practice' }]);
+});
+
+test('the selection is in the address, so it survives a refresh', async () => {
+  const { user, address } = renderApp('/topics/react');
+  await user.click(await screen.findByRole('radio', { name: /Mix/ }));
+  expect(address()).toBe('/topics/react?section=mix');
+
+  cleanup();
+  renderApp(address());
+
+  expect(await screen.findByRole('radio', { name: /Mix/ })).toBeChecked();
+  expect(screen.getByRole('button', { name: /Start practice.*Mix, 20 questions/ })).toBeEnabled();
+});
+
+test('an unknown selection in the address falls back to the first section', async () => {
+  renderApp('/topics/react?section=999&source=easy');
+
+  expect(
+    await screen.findByRole('button', { name: /Start practice.*Junior, 15 questions/ }),
+  ).toBeEnabled();
+});
+
+test('without matching questions there is an explanation instead of a start button', async () => {
+  renderApp('/topics/react?section=2&source=mistakes');
+
+  expect(await screen.findByText(/No mistakes to retry in Mid/)).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: /Start/ })).not.toBeInTheDocument();
+});
+
+test('an unknown topic says so', async () => {
+  server.use(
+    http.get('/api/topics/cooking', () =>
+      HttpResponse.json(
+        { error: { code: 'topic_not_found', message: 'This topic does not exist' } },
+        { status: 404 },
+      ),
+    ),
+  );
+  renderApp('/topics/cooking');
+
+  expect(await screen.findByText('This topic does not exist')).toBeInTheDocument();
+});
+
+test('after a failed load, the user can try again', async () => {
+  server.use(http.get('/api/topics/react', () => HttpResponse.error()));
+  const { user } = renderApp('/topics/react');
+  const button = await screen.findByRole('button', { name: 'Try again' });
+
+  server.resetHandlers();
+  await user.click(button);
+
+  expect(await screen.findByRole('heading', { name: 'React' })).toBeInTheDocument();
+});

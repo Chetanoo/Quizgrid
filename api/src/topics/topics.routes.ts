@@ -2,6 +2,7 @@ import type { TopicResponse } from '@quizgrid/shared';
 import { Router } from 'express';
 import type { Db } from '../db/db.ts';
 import { HttpError } from '../http/errors.ts';
+import { TEST_LENGTH } from '../quiz/quiz.service.ts';
 import { findTopic, listSections } from './topics.repository.ts';
 
 export function topicRoutes(db: Db): Router {
@@ -12,7 +13,7 @@ export function topicRoutes(db: Db): Router {
     if (!topic) throw new HttpError(404, 'topic_not_found', 'This topic does not exist');
 
     const sections = await listSections(db, topic.id, res.locals.userId);
-    const body: TopicResponse = { ...topic, sections };
+    const body: TopicResponse = { ...topic, sections, testLength: TEST_LENGTH };
     res.json(body);
   });
 

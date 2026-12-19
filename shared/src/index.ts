@@ -17,11 +17,15 @@ export interface TopicResponse {
   slug: string;
   name: string;
   sections: SectionSummary[];
+  /** How many questions a test has at most */
+  testLength: { section: number; mix: number };
 }
 
 export interface SectionSummary {
   id: number;
   name: string;
+  /** A few words about what is inside */
+  description: string;
   color: string;
   total: number;
   /** Never answered by this user. */
@@ -47,11 +51,13 @@ export interface AnswerRequest {
   optionId: number;
 }
 
-/** Reply of POST /api/tests, GET /api/tests/:testId and POST /api/tests/:testId/finish */
+/** Reply of POST /api/tests, POST /api/tests/:testId/retry, GET /api/tests/:testId and POST /api/tests/:testId/finish */
 export interface TestResponse {
   id: string;
   mode: TestMode;
   topic: { slug: string; name: string };
+  /** null = a mix of all sections */
+  section: { id: number; name: string } | null;
   questions: TestQuestion[];
   /** null while the test is running */
   result: TestResult | null;
@@ -60,7 +66,7 @@ export interface TestResponse {
 export interface TestQuestion {
   id: number;
   position: number;
-  section: { name: string; color: string };
+  section: { name: string; color: string; position: number };
   text: string;
   code: string | null;
   options: { id: number; text: string }[];
