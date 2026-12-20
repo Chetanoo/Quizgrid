@@ -6,6 +6,8 @@ export interface OptionContent {
 export interface QuestionContent {
   /** Stable name of the question. Never change it: it connects the text to the saved answers. */
   key: string;
+  /** The heading in the guide of this section that explains the question. A test checks it. */
+  guideHeading?: string;
   text: string;
   code?: string;
   explanation: string;

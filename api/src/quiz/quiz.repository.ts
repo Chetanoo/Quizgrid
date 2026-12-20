@@ -115,7 +115,10 @@ export async function listTestQuestions(db: Queryable, testId: string): Promise<
     `select q.id, tq.position, q.text, q.code,
             json_build_object('name', s.name, 'color', s.color, 'position', s.position) as section,
             tq.option_id as "chosenOptionId",
-            (select json_build_object('correctOptionId', o.id, 'explanation', q.explanation)
+            (select json_build_object('correctOptionId', o.id, 'explanation', q.explanation,
+              'guide', case when q.guide_heading is not null
+                then json_build_object('sectionId', s.id, 'heading', q.guide_heading)
+              end)
              from options o where o.question_id = q.id and o.is_correct) as solution,
             (select json_agg(json_build_object('id', o.id, 'text', o.text)
                              order by md5(tq.test_id::text || o.id::text))

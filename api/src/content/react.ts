@@ -14,6 +14,7 @@ export const react: TopicContent = {
       questions: [
         {
           key: 'react-j1',
+          guideHeading: 'JSX',
           text: 'What is JSX, and what does it become at build time?',
           explanation:
             'The build tool turns JSX into `jsx()` calls. They return React elements, which are plain objects that describe the UI. No DOM node exists until React commits, so it is neither an HTML string nor a `document.createElement` call.',
@@ -29,6 +30,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j2',
+          guideHeading: 'Props and state',
           text: 'Props and state: who owns each, and which one can a component change?',
           explanation:
             'Props come from the parent and are read-only. State belongs to the component, which changes it through the setter. To change a prop’s value, a child calls a function the parent passed down, and the parent updates its own state.',
@@ -44,6 +46,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j3',
+          guideHeading: 'State is a snapshot',
           text: '`count` is 0. One click handler calls `setCount(count + 1)` three times. What does the next render show, and why?',
           explanation:
             'Inside this render `count` is always 0, so each call says “set it to 1”. React does not ignore the repeated calls. It processes all three, and each one gives 1.',
@@ -56,6 +59,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j4',
+          guideHeading: 'State is a snapshot',
           text: 'One click handler calls `setCount(count + 1)` three times. How do you change it so the count goes up by 3?',
           explanation:
             'An updater function receives the latest queued value, so three calls give 1, 2, 3. A timeout doesn’t help, because each callback still closes over the old `count` of 0. `setCount` returns nothing to await. Calling `setCount(count + 3)` once also works.',
@@ -68,6 +72,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j5',
+          guideHeading: 'State is a snapshot',
           text: "You call `setName('Ann')` and log `name` on the next line. Why does it print the old value?",
           explanation:
             'State is a snapshot. The setter asks for a new render and never changes the variable you already have. Waiting doesn’t help either: this function keeps the old value forever. If you need the new value now, store it in a local variable first.',
@@ -85,6 +90,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j6',
+          guideHeading: 'Never mutate state',
           text: '`user.age = 31; setUser(user);` changes nothing on screen. What is wrong, and how do you fix it?',
           explanation:
             'React compares the old and new state with `Object.is`. The reference is the same, so React can skip the render. A new object fixes it. React doesn’t freeze your state: the mutation worked, but React never learned about it.',
@@ -100,6 +106,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j7',
+          guideHeading: 'Keys in lists',
           text: 'Why do list items need a `key`, and what makes a good one?',
           explanation:
             'With stable keys React can match old rows to new ones and keep their state and DOM. `Math.random()` is unique, but it changes on every render, so every row is recreated. A key must be unique only among its siblings.',
@@ -117,6 +124,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j8',
+          guideHeading: 'Keys in lists',
           text: 'A list uses the array index as `key`. You delete the first row, and the text typed in the inputs lands on the wrong rows. Why?',
           explanation:
             'Every remaining row moves up one index. React sees keys 0 to n-1 again, keeps those rows with their state, and removes the last one. The keys are still unique, so there is no duplicate. They just point to different data. Use an id from the data.',
@@ -134,6 +142,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j9',
+          guideHeading: 'Conditional rendering',
           text: '`{items.length && <List />}` prints a 0 when the list is empty. Why, and what is the fix?',
           explanation:
             'When the left side is falsy, `&&` returns it as it is. React prints nothing for `false`, `null` and `undefined`, but it prints `0`. A comparison gives a real boolean. A ternary with `null` works too.',
@@ -151,6 +160,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j10',
+          guideHeading: 'Event handlers',
           text: 'What is the difference between `onClick={save}` and `onClick={save()}`?',
           explanation:
             '`save()` runs while React renders, not on click. If it sets state, you get “Too many re-renders”. To pass an argument, wrap it: `onClick={() => save(id)}`. With `onClick={save}`, React does pass the event to `save`.',
@@ -168,6 +178,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j11',
+          guideHeading: 'Controlled and uncontrolled inputs',
           text: 'What makes an input controlled, and when would you leave it uncontrolled?',
           explanation:
             'A controlled input takes its `value` from state, and `onChange` updates that state. An uncontrolled input keeps the value in the DOM, and you read it with a ref or `FormData`. Live validation and formatting are reasons to control it.',
@@ -189,6 +200,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j12',
+          guideHeading: 'Sharing state',
           text: 'Two sibling components need the same value. Where should the state live?',
           explanation:
             'Lift the state up. The parent holds the value and passes it down with a callback for changes. Two synced copies can get out of step and cost an extra render. A global store works, but it is too much for two neighbours.',
@@ -201,6 +213,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j13',
+          guideHeading: 'What an effect is for',
           text: 'When does an effect run with no dependency array, with `[]`, and with `[id]`?',
           explanation:
             'No array means “run after every render”. An empty array means “after mount only”. `[id]` runs after mount too, which people often forget. Effects never run before the first render, because the DOM isn’t there yet.',
@@ -216,6 +229,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j14',
+          guideHeading: 'Cleanup',
           text: 'An effect starts `setInterval` and never clears it. What goes wrong, and what should the effect return?',
           explanation:
             'React knows nothing about your timer, so it can’t stop it for you. The cleanup function runs before the effect runs again and on unmount. Returning the timer id does nothing: React expects a function.',
@@ -233,6 +247,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-j15',
+          guideHeading: 'Strict Mode runs effects twice',
           text: 'In development your effect runs twice on mount. Is it a bug?',
           explanation:
             'This happens only in development. If the second run breaks something, the cleanup is missing or incomplete. Fix the cleanup. Don’t block the second run with a ref, because that hides the real problem.',
@@ -256,6 +271,7 @@ export const react: TopicContent = {
       questions: [
         {
           key: 'react-m1',
+          guideHeading: 'Rules of Hooks',
           text: 'Why can’t you call a hook inside a condition or a loop? Which React API is the exception?',
           explanation:
             'React doesn’t know your variable names. It knows “first hook, second hook, third hook”. If one is skipped, all later hooks read the wrong value. `use`, which reads a promise or a context, may be called in conditions and loops.',
@@ -271,6 +287,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m2',
+          guideHeading: 'Don’t store what you can compute',
           text: '`fullName` is kept in state, and an effect updates it when the first or last name changes. What is the better version?',
           explanation:
             'If you can compute a value from props or state, it isn’t state. The effect version renders once with the old name and then again with the new one. A ref would avoid the extra render, but it still leaves two copies to keep in sync.',
@@ -286,6 +303,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m3',
+          guideHeading: 'Race conditions in effects',
           text: 'An effect fetches results for `query`. The user types fast, and old results replace newer ones. How do you fix it?',
           explanation:
             'The cleanup runs before the effect runs for the next `query`, so it is the right place to cancel the old request. A debounce sends fewer requests, but two slow responses can still arrive in the wrong order. A query library solves this for you.',
@@ -301,6 +319,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m4',
+          guideHeading: 'Stale closures',
           text: 'An interval started in an effect with `[]` always logs the first value of `count`. Why? Name two fixes.',
           code: 'useEffect(() => {\n  const timer = setInterval(() => {\n    console.log(count);\n  }, 1000);\n  return () => clearInterval(timer);\n}, []);',
           explanation:
@@ -323,6 +342,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m5',
+          guideHeading: 'Refs',
           text: 'When do you use a ref instead of state? What happens on screen when a ref changes?',
           explanation:
             'A ref survives renders but never causes one. Use it for DOM nodes, timer ids and similar values. If the user should see the value, it must be state, no matter how often it changes.',
@@ -338,6 +358,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m6',
+          guideHeading: 'memo, useMemo and useCallback',
           text: 'What does `memo` compare, and why does passing `style={{ margin: 8 }}` defeat it?',
           explanation:
             'The comparison is shallow: one `Object.is` check per prop. Two objects with the same content are still two different objects. Move the style outside the component or memoize it.',
@@ -353,6 +374,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m7',
+          guideHeading: 'memo, useMemo and useCallback',
           text: 'What is the difference between `useMemo` and `useCallback`? When is neither worth it?',
           explanation:
             '`useCallback(fn, deps)` is the same as `useMemo(() => fn, deps)`. They help with slow calculations, props of `memo` components and effect dependencies. React may also drop a memoized value, so your code must work without it.',
@@ -374,6 +396,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m8',
+          guideHeading: 'Context',
           text: 'A context provider gets `value={{ user, setUser }}` inline. What re-renders, when, and how do you reduce it?',
           explanation:
             'The inline object is new on each render, so React sees a changed value and re-renders all readers. Context has no selectors: a component that needs only `setUser` re-renders too. That is why splitting data and setters helps.',
@@ -393,6 +416,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m9',
+          guideHeading: 'useReducer',
           text: 'When would you pick `useReducer` over several `useState` calls?',
           explanation:
             'A reducer puts all the update rules in one pure function that you can test without React. It is still local state, so it doesn’t share anything by itself. You need context or a store for that.',
@@ -410,6 +434,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m10',
+          guideHeading: 'Custom hooks',
           text: 'Two components call the same custom hook, `useCounter()`. Do they share the count?',
           explanation:
             'Calling a custom hook is like pasting its code into the component. Each component gets its own `useState`. To share the count, lift it up, or put it in context or a store.',
@@ -422,6 +447,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m11',
+          guideHeading: 'Reset state with a key',
           text: 'How do you reset all state inside `<ProfileForm>` when `userId` changes, without an effect?',
           explanation:
             'A different key means a different component to React, so it mounts a new one with fresh state, including all children. The initial value of `useState` is used only on the first render, so a changed `userId` would be ignored.',
@@ -434,6 +460,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m12',
+          guideHeading: 'Error boundaries',
           text: 'Which errors does an error boundary catch, and which does it miss?',
           explanation:
             'It also misses its own errors and errors during server rendering. For event handlers, use try/catch and put the error into state. One exception: an error thrown inside `startTransition` from `useTransition` reaches the boundary.',
@@ -451,6 +478,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m13',
+          guideHeading: 'lazy and Suspense',
           text: 'What do `lazy` and `Suspense` do together? What does the user see while the code loads?',
           explanation:
             'The nearest `Suspense` above shows its `fallback` until the code arrives. `lazy` knows nothing about scrolling: it starts when React first renders the component. If the download fails, an error boundary handles it, not `Suspense`.',
@@ -472,6 +500,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m14',
+          guideHeading: 'Forms with Actions',
           text: 'What does `useActionState` return, and which handwritten form code does it replace?',
           explanation:
             'It returns `[state, formAction, isPending]`. Your action gets the previous state and the `FormData`, and what it returns becomes the new state. Showing an optimistic value is the job of `useOptimistic`.',
@@ -489,6 +518,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-m15',
+          guideHeading: 'Testing components',
           text: 'How would you test a login form with React Testing Library? What would you avoid testing?',
           explanation:
             'Test what the user sees and does, and fake only the network. Tests tied to state or hook calls break when you refactor, even if the form still works. Big snapshots get updated without anyone reading them.',
@@ -514,6 +544,7 @@ export const react: TopicContent = {
       questions: [
         {
           key: 'react-s1',
+          guideHeading: 'From setState to pixels',
           text: 'Walk through what happens between a `setState` call and the pixels changing.',
           explanation:
             'Render calculates the new tree, commit changes the DOM, and `useLayoutEffect` runs before the browser paints. `useEffect` usually runs after the paint, but React may run it earlier after a click or a key press. A strong answer adds that only the render phase can be interrupted.',
@@ -529,6 +560,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s2',
+          guideHeading: 'When state is kept or lost',
           text: 'How does React decide whether to keep or destroy a component’s state between two renders?',
           explanation:
             'State belongs to a place in the tree. A different type or key at that place removes the whole subtree and its state. Changed props never reset state. This is also why a component defined inside another component loses its state: it has a new type on every render.',
@@ -544,6 +576,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s3',
+          guideHeading: 'useLayoutEffect',
           text: 'A tooltip is measured in `useEffect` and visibly jumps into place. Why, and what do you use instead?',
           explanation:
             '`useLayoutEffect` runs after the DOM changes and before the paint. You can measure and correct the position, and the user sees only the final result. It blocks painting, so use it only for this kind of work.',
@@ -559,6 +592,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s4',
+          guideHeading: 'Fiber',
           text: 'What is Fiber, and what did it make possible?',
           explanation:
             'Before React 16, rendering was one recursive call that could not stop. Fibers are linked records, so React can work in small units and pause between them. It all still happens on the main thread. Diffing existed before Fiber.',
@@ -574,6 +608,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s5',
+          guideHeading: 'Purity and concurrent rendering',
           text: 'Why must components be pure during render? What can break in concurrent rendering if they aren’t?',
           explanation:
             'A paused or restarted render calls your component again. If it sends an analytics event or changes a global array during render, that happens too many times. Side effects belong in event handlers and effects. React doesn’t use parallel threads for rendering.',
@@ -591,6 +626,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s6',
+          guideHeading: 'useTransition, useDeferredValue and debounce',
           text: 'Compare `useTransition`, `useDeferredValue` and a debounce. When do you use each?',
           explanation:
             'The first two lower the priority of a render, so typing stays smooth. They have no fixed delay, and they don’t reduce the number of requests. A debounce waits a fixed time and then does the work once.',
@@ -610,6 +646,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s7',
+          guideHeading: 'View Transitions',
           text: 'You wrap a panel in `<ViewTransition>`, but toggling it with a plain `setState` animates nothing. Why?',
           explanation:
             'React animates updates that are marked as not urgent. A plain `setState` is urgent, so it applies at once. `<ViewTransition>` became stable in [React 19.3](https://react.dev/blog/2026/09/09/react-19-3) and uses the browser’s View Transition API, so no library is needed.',
@@ -627,6 +664,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s8',
+          guideHeading: 'External stores and tearing',
           text: 'What is tearing, and how does `useSyncExternalStore` prevent it?',
           explanation:
             'React can pause a render, and an external store can change during that pause. Some components then read the old value and some the new one. React’s own state doesn’t have this problem. One trap: `getSnapshot` must return the same reference while the data is unchanged.',
@@ -644,6 +682,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s9',
+          guideHeading: 'Hydration mismatches',
           text: 'Name three common causes of a hydration mismatch and a fix for each.',
           explanation:
             'A mismatch means the first browser render differs from the server’s HTML. So the cause is always something that gives a different result in the two places. Since React 19.3, `use(browser())` skips the server for one component. For ids, use `useId`.',
@@ -665,6 +704,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s10',
+          guideHeading: 'Server Components and SSR',
           text: "Does `'use client'` mean the component never renders on the server? Explain how Server Components differ from SSR.",
           explanation:
             "`'use client'` marks the border where code starts going into the browser bundle. With SSR, those components still render once on the server for the first HTML, and then hydrate. Server Components run on the server or at build time, and they never hydrate.",
@@ -682,6 +722,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s11',
+          guideHeading: 'Passing props across the border',
           text: 'What can you pass from a Server Component to a Client Component, and what fails?',
           explanation:
             'Props cross the network, so React must be able to serialize them. An ordinary function such as `onClick` can’t be sent. JSX can, which is why you can pass a Server Component as `children` to a Client Component.',
@@ -699,6 +740,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s12',
+          guideHeading: 'Server Functions are public endpoints',
           text: 'A Server Function deletes an invoice by id. The button that calls it is hidden from non-admins. Is that safe?',
           explanation:
             "A `'use server'` function is a public endpoint. Hiding a button changes only the UI. The function must check who is calling, whether they may delete this invoice, and whether the argument is valid. Treat it like any API route.",
@@ -716,6 +758,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s13',
+          guideHeading: 'React Compiler',
           text: 'What does React Compiler do? Would you delete every `useMemo` and `useCallback` after turning it on?',
           explanation:
             'In new code you can rely on the compiler. In existing code, removing memoization can change what the compiler produces, so the [React team advises](https://react.dev/blog/2025/10/07/react-compiler-1) leaving it or testing carefully. `useMemo` stays useful for precise control, such as a value used in effect dependencies.',
@@ -735,6 +778,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s14',
+          guideHeading: 'useEffectEvent',
           text: 'What problem does `useEffectEvent` solve, and when is using it a mistake?',
           explanation:
             'Example: a chat effect reconnects when `roomId` changes, but only reads `theme` to show a message. Put the message into an effect event, and a theme change no longer reconnects. Using it only to silence the dependency lint rule hides bugs.',
@@ -752,6 +796,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-s15',
+          guideHeading: 'Activity',
           text: 'Compare `<Activity mode="hidden">`, conditional rendering and `display: none`. What happens to state, DOM and effects in each?',
           explanation:
             'Activity sits between the other two. The user comes back to the same typed text and selected options, but timers and subscriptions don’t run while it is hidden. React also renders hidden content at low priority, so you can prepare a screen in advance.',
@@ -779,6 +824,7 @@ export const react: TopicContent = {
       questions: [
         {
           key: 'react-a1',
+          guideHeading: 'Where state lives',
           text: 'Pick a home for each: search filters, a modal’s open flag, the current user, a list of orders from the API.',
           explanation:
             'Filters in the URL survive a refresh and can be shared. The modal flag matters only to its component. The user rarely changes and many components read it. Orders belong to the server, so they go in a query cache. One store for everything works, but you must then write caching and syncing yourself.',
@@ -791,6 +837,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a2',
+          guideHeading: 'Server data is a cache',
           text: 'Why is server data different from client state? What does a library like TanStack Query handle for you?',
           explanation:
             'You hold a copy that other users can make outdated at any moment. So the real problem is caching: when to refetch, how to share one request, what to refresh after a change. Being asynchronous is only a part of it.',
@@ -808,6 +855,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a3',
+          guideHeading: 'Context or a store',
           text: 'When is Context enough, and when do you need a store such as Zustand or Redux Toolkit?',
           explanation:
             'Every reader of a context re-renders on any change. A store lets a component subscribe to one slice, so only that component updates. The size of the value doesn’t matter. How often it changes, and how many components read it, does.',
@@ -823,6 +871,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a4',
+          guideHeading: 'Rendering strategies',
           text: 'Choose a rendering strategy for a marketing page, a logged-in dashboard, and a catalogue of 100,000 product pages.',
           explanation:
             'The marketing page is the same for everyone, so build it once. The dashboard is personal and needs no SEO. For 100,000 products a full build is too slow, so build the popular ones and create the rest on first visit. SSG for a dashboard fails, because the content is different for each user.',
@@ -835,6 +884,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a5',
+          guideHeading: 'Folder structure',
           text: 'How would you organise folders for an app with 10 developers? Compare grouping by file type and by feature.',
           explanation:
             'With grouping by type, one change touches `components`, `hooks`, `api` and `types`. That is fine for a small app. With 10 developers, feature folders give clear ownership and fewer conflicts. Keep the shared folder small, or it collects everything.',
@@ -852,6 +902,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a6',
+          guideHeading: 'Boundaries between features',
           text: 'How do you stop one feature from importing the internals of another?',
           explanation:
             'A rule needs a tool that enforces it. Code review misses things, above all before a deadline. Also agree on one direction for imports: `app` → `features` → `shared`.',
@@ -869,6 +920,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a7',
+          guideHeading: 'Component APIs',
           text: 'A `<Card>` has grown to 14 boolean props. How do you redesign its API?',
           explanation:
             'Pass the content as `children` or parts such as `<Card.Header>`. Replace conflicting booleans like `isPrimary` and `isDanger` with one `variant`, so an impossible mix can’t be written. An `options` object only moves the same problem.',
@@ -884,6 +936,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a8',
+          guideHeading: 'The data layer',
           text: 'Where do API calls live, and how do you protect the UI when the backend changes a response shape?',
           explanation:
             'Components use a hook and receive your model, never the raw response. When a field is renamed, you change one mapping. Validation, for example with Zod, fails at the border with a clear message. Optional chaining hides the problem and shows empty fields.',
@@ -899,6 +952,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a9',
+          guideHeading: 'Tokens in the browser',
           text: 'Where do you keep a session or auth token in the browser, and what are the trade-offs?',
           explanation:
             'Any script on the page can read `localStorage`, including an injected one. An `HttpOnly` cookie can’t be read, but the browser sends it automatically, so you need CSRF protection. XSS is still dangerous: the script can send requests as the user.',
@@ -916,6 +970,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a10',
+          guideHeading: 'XSS',
           text: 'How does React protect you from XSS, and where does that protection stop?',
           explanation:
             'A string in JSX is shown as text, never run as HTML. Escaping is not sanitizing: with `dangerouslySetInnerHTML` you must clean the HTML yourself, for example with DOMPurify. Add a Content Security Policy as a second layer.',
@@ -933,6 +988,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a11',
+          guideHeading: 'Micro-frontends',
           text: 'When do micro-frontends pay off, and what do they cost?',
           explanation:
             'They solve a problem of people and releases, not of speed. They often make the page heavier, because each part can bring its own dependencies. For one or two teams, a single app with strong module borders is the better choice.',
@@ -950,6 +1006,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a12',
+          guideHeading: 'Error boundaries in a large app',
           text: 'Where do you place error boundaries in a large app, and what does the user see when one triggers?',
           explanation:
             'The boundary’s position decides how much of the screen is lost. One at the root means a broken chart takes down everything. One around each component is noise. Send the error to your monitoring tool, and never show a stack to the user.',
@@ -967,6 +1024,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a13',
+          guideHeading: 'Test strategy',
           text: 'How do you split tests between unit, integration and end-to-end?',
           explanation:
             'Integration tests give the most confidence for their cost in a frontend app. End-to-end tests are slow and break more easily, so keep them for login, payment and similar flows. With everything mocked, tests can pass while the app is broken.',
@@ -984,6 +1042,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a14',
+          guideHeading: 'Migrating a legacy app',
           text: 'You inherit a 200,000-line app on Create React App with class components. How do you migrate it without stopping feature work?',
           explanation:
             'Small steps that you can release and undo. The tests protect you, and the new build helps everyone at once. Class components still work in React 19, so converting them has low value by itself. A full rewrite is the riskiest choice.',
@@ -1001,6 +1060,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-a15',
+          guideHeading: 'A frontend design question',
           text: 'Design the frontend of a live order dashboard: 50 updates a second, 5,000 rows, shareable filters.',
           explanation:
             'Batching turns 50 updates a second into a few renders. A store by id updates only the changed rows, and virtualization keeps the DOM small. A strong answer also covers failure: number the messages, reload the snapshot after a gap, and show when data is old.',
@@ -1030,6 +1090,7 @@ export const react: TopicContent = {
       questions: [
         {
           key: 'react-p1',
+          guideHeading: 'Core Web Vitals',
           text: 'Name the three Core Web Vitals, what each one measures, and its “good” threshold.',
           explanation:
             'A page passes when it meets all three at the 75th percentile of visits ([web.dev](https://web.dev/articles/vitals)). INP replaced FID in 2024, so naming FID shows old knowledge. TTFB, FCP and TBT are useful for finding causes, but they are not Core Web Vitals.',
@@ -1045,6 +1106,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p2',
+          guideHeading: 'Lab and field data',
           text: 'Lighthouse scores 95, but users complain the app is slow. How can both be true?',
           explanation:
             'Lighthouse is a lab test, and a normal run only loads the page. Nobody clicks, scrolls or works for an hour. Field data from real users shows those problems. Use the field to find the problem and the lab to reproduce it.',
@@ -1062,6 +1124,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p3',
+          guideHeading: 'Before you change code',
           text: 'Someone says “the page is slow”. What do you do before you change any code?',
           explanation:
             '“Slow” can mean loading, typing or scrolling, and each has a different fix. Without a starting number you can’t prove that you improved anything. Development builds are slower, and your laptop is faster than your users’ phones, so both mislead you.',
@@ -1079,6 +1142,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p4',
+          guideHeading: 'What triggers a re-render',
           text: 'What makes a component re-render? Is a prop change on its own one of the triggers?',
           explanation:
             'By default a child renders whenever its parent renders, even with identical props. That surprises many people. Props matter only with `memo` or React Compiler, which let a child skip the render when nothing changed.',
@@ -1096,6 +1160,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p5',
+          guideHeading: 'Fix re-renders without memo',
           text: 'Typing in a search box re-renders a heavy table next to it. Fix it without `memo`, in two different ways.',
           explanation:
             'In the first way, the state is below the shared parent, so the parent doesn’t render. In the second, the wrapper renders but receives the same table element, so React skips it. Debouncing a controlled input makes typing itself lag.',
@@ -1113,6 +1178,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p6',
+          guideHeading: 'Long lists',
           text: 'A list of 10,000 rows scrolls badly. What does virtualization do, and what does it break?',
           explanation:
             'About 30 rows are in the DOM instead of 10,000. The browser can’t find text in rows that don’t exist, and a screen reader needs extra attributes to know the full size. Pagination is a different solution, and often a simpler one.',
@@ -1130,6 +1196,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p7',
+          guideHeading: 'Bundle size',
           text: 'The JavaScript bundle is 1.8 MB. How do you find out what is in it, and what do you cut first?',
           explanation:
             'The analyzer shows real sizes. Usually libraries take the most space, not your own code. Remove duplicates, then load editors, charts and maps only when needed. Dev dependencies normally aren’t in the bundle, and the build already removes comments.',
@@ -1147,6 +1214,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p8',
+          guideHeading: 'Bundle size',
           text: 'Where do you put code-splitting points, and where do they hurt?',
           explanation:
             'Each split point adds a request and perhaps a spinner. That is worth it for a screen or an editor the user may never open. It is not worth it for a button or the hero section. Load the chunk early, for example on hover, to hide the wait.',
@@ -1164,6 +1232,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p9',
+          guideHeading: 'LCP: the hero image is slow',
           text: 'LCP is 4.5 seconds, and the LCP element is the hero image. What do you check, in order?',
           explanation:
             'Follow the image’s path from the server to the screen. Common finds: JavaScript adds the image late, or it has `loading="lazy"`, which makes LCP worse. Add `fetchPriority="high"`, and use AVIF or WebP with `srcset`.',
@@ -1179,6 +1248,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p10',
+          guideHeading: 'INP: a click responds late',
           text: 'INP is 480 ms when the user clicks a filter. How do you find the cause, and what are the fixes?',
           explanation:
             'INP has three parts: the wait before your handler starts, the handler and render, and the time to show the next frame. The recording shows which one is large. Often it is one huge render, so show the selected filter at once and update the list in a transition.',
@@ -1196,6 +1266,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p11',
+          guideHeading: 'CLS: the page jumps',
           text: 'What causes layout shift? How do you prevent it for images, fonts and late banners?',
           explanation:
             'The browser must know the size before the content arrives. Set `width` and `height` or `aspect-ratio` on images. A fallback font with similar size reduces the jump when the real one loads. Animations with `transform` don’t cause layout shift.',
@@ -1213,6 +1284,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p12',
+          guideHeading: 'Request waterfalls',
           text: 'What is a request waterfall in a React app, and how do you remove it?',
           explanation:
             'Three nested components with 300 ms requests take 900 ms, although the requests may not depend on each other. Start them together with a route loader or `Promise.all`. If one really needs the other’s result, do both on the server, where the delay between them is small.',
@@ -1230,6 +1302,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p13',
+          guideHeading: 'When memoization doesn’t help',
           text: 'When does memoization bring no gain, or make things worse?',
           explanation:
             'You pay for the comparison and then render anyway. The code is also harder to read, and a missing dependency gives you an old value. Measure first. With React Compiler you rarely write memoization by hand.',
@@ -1247,6 +1320,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p14',
+          guideHeading: 'Memory leaks',
           text: 'The app gets slower after an hour of use without a reload. What do you suspect, and how do you confirm it?',
           explanation:
             '“Slower over time” points to something that only grows. Take a heap snapshot, repeat one action ten times, take another, and compare. Objects that grew by ten are the leak. The usual fix is a missing effect cleanup or a limit on a cache.',
@@ -1264,6 +1338,7 @@ export const react: TopicContent = {
         },
         {
           key: 'react-p15',
+          guideHeading: 'Keep it fast',
           text: 'You fixed a slow page. How do you stop it from getting slow again?',
           explanation:
             'Speed is usually lost in many small steps that nobody notices. Automatic checks stop a bad change before release. Real-user data catches what the lab can’t see. Anything that depends on people remembering will be forgotten.',

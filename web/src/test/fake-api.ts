@@ -84,6 +84,8 @@ function makeQuestion(position: number, text: string): TestQuestion {
     solution: {
       correctOptionId: first + 1,
       explanation: `Because of \`reason ${position}\`.`,
+      // Only the first question has a link to the guide.
+      guide: position === 1 ? { sectionId: 1, heading: 'Keys in lists' } : null,
     },
   };
 }

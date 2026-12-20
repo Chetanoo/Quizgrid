@@ -7,6 +7,7 @@ import { server } from './fake-api.ts';
 
 // jsdom has no layout, so it can't scroll.
 window.scrollTo = vi.fn();
+Element.prototype.scrollIntoView = vi.fn();
 window.matchMedia = vi.fn().mockReturnValue({ matches: false });
 
 // jsdom doesn't know modal dialogs either.

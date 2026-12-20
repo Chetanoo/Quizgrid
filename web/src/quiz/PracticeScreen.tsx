@@ -39,12 +39,22 @@ export function PracticeScreen({ test, question }: Props) {
     >
       {/* Always in the page, so screen readers notice when the text appears. */}
       <div role="status">
-        {status === 'correct' && <Explanation title="Correct" tone="correct" question={question} />}
+        {status === 'correct' && (
+          <Explanation
+            title="Correct"
+            tone="correct"
+            question={question}
+            topicSlug={test.topic.slug}
+            newTab
+          />
+        )}
         {status === 'incorrect' && (
           <Explanation
             title={`Not quite. The answer is ${correctLetter(question)}.`}
             tone="incorrect"
             question={question}
+            topicSlug={test.topic.slug}
+            newTab
             note="Saved to Mistakes, so you can retry it later."
           />
         )}

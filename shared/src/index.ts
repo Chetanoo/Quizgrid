@@ -122,6 +122,8 @@ export interface TestQuestion {
 export interface Solution {
   correctOptionId: number;
   explanation: string;
+  /** Where the guide explains it. null = there is no guide yet */
+  guide: { sectionId: number; heading: string } | null;
 }
 
 /** POST /api/tests/:testId/finish */

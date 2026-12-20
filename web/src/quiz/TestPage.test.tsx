@@ -61,6 +61,35 @@ test('practice from the first answer to the review', async () => {
   expect(screen.queryByText('You skipped this question.')).not.toBeInTheDocument();
 });
 
+test('the explanation links to the guide, in a new tab while the test runs', async () => {
+  serveTest(makeTest());
+  const { user } = renderApp('/tests/test-1?q=1');
+  expect(screen.queryByRole('link', { name: /Read more/ })).not.toBeInTheDocument();
+
+  await answerWith(user, 'wrong one 1');
+  const guideLink = await link('Read more: Keys in lists');
+  expect(guideLink).toHaveAttribute('href', '/topics/react/guides/1#keys-in-lists');
+  expect(guideLink).toHaveAttribute('target', '_blank');
+
+  // No guide, no link
+  await user.click(await link('Next question'));
+  await answerWith(user, 'wrong one 2');
+  await heading(/Not quite/);
+  expect(screen.queryByRole('link', { name: /Read more/ })).not.toBeInTheDocument();
+});
+
+test('from the review to the guide and back', async () => {
+  serveTest(makeTest({ result: { correct: 0, total: 3, sections: [] } }));
+  const { user, address, goBack } = renderApp('/tests/test-1?q=1');
+
+  await user.click(await link('Read more: Keys in lists'));
+  expect(await heading('Keys in lists')).toBeInTheDocument();
+  expect(address()).toBe('/topics/react/guides/1');
+
+  await goBack();
+  expect(await heading('What does useState return?')).toBeInTheDocument();
+});
+
 test('selecting an option does not count until it is checked', async () => {
   const requests = serveTest(makeTest());
   const { user } = renderApp('/tests/test-1?q=1');

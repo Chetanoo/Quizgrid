@@ -22,7 +22,11 @@ export function ReviewScreen({ test, question }: Props) {
       back={<BackLink to={`/tests/${test.id}`}>Results</BackLink>}
       note={skipped ? 'You skipped this question.' : undefined}
     >
-      <Explanation title={`Why ${correctLetter(question)} is correct`} question={question} />
+      <Explanation
+        title={`Why ${correctLetter(question)} is correct`}
+        question={question}
+        topicSlug={test.topic.slug}
+      />
 
       <StepLinks position={question.position} total={test.questions.length} />
     </QuestionScreen>
