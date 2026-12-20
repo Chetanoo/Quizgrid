@@ -630,9 +630,9 @@ export const node: TopicContent = {
         {
           key: 'node-m15',
           guideHeading: 'Testing an API',
-          text: 'How do you test a route without starting a server on a port? Would you mock the database?',
+          text: 'How do you test a route without calling `listen()` yourself or picking a fixed port? Would you mock the database?',
           explanation:
-            'If `createApp()` only builds the app and another file calls `listen`, Supertest can send requests to it directly. A mocked database only repeats what you believe about your SQL, so a broken query still passes. A real Postgres in the test, for example PGlite or a container, finds those mistakes.',
+            'If `createApp()` only builds the app and another file calls `listen`, Supertest takes the app and opens a free port for each test by itself. A mocked database only repeats what you believe about your SQL, so a broken query still passes. A real Postgres in the test, for example PGlite or a container, finds those mistakes.',
           options: [
             {
               text: 'Call the handler with your own `req` and `res` objects; mock the database, because SQL needs no tests',
@@ -1264,13 +1264,13 @@ export const node: TopicContent = {
           guideHeading: 'Changing a database without downtime',
           text: 'You rename a database column while the old and the new version of the app run side by side. What are the steps?',
           explanation:
-            'During a deploy, both versions use the same database. A direct rename breaks the old one at once. So first add, then move, then remove. This is called **expand and contract**. It takes several small releases, but you can stop or go back after each step.',
+            'During a deploy, both versions use the same database. A direct rename breaks the old one at once. So first add, then move, then remove. This is called **expand and contract**. Copy the old rows only when no running version writes just the old column, or a change made during the copy is lost. It takes several small releases, but you can stop or go back after each step.',
           options: [
             {
               text: 'Add the new column, drop the old one in the same release, and let the old version read the new name',
             },
             {
-              text: 'Add the new column, write both, copy old rows, read the new one, and drop the old one in a later release',
+              text: 'Add the column, make every writer fill both, copy old rows, read the new one, drop the old one later',
               isCorrect: true,
             },
             {
@@ -1308,10 +1308,10 @@ export const node: TopicContent = {
           guideHeading: 'Receiving webhooks',
           text: 'Design a webhook receiver: the sender retries, events arrive out of order, and you must answer within 5 seconds.',
           explanation:
-            'Answer fast and work later. Verify the signature, because everybody can send requests to a public address. Store the event with its id under a unique rule, so a repeated one changes nothing, and reply with 200. A worker handles it. For the order, compare the time in the event, or ask the sender’s API for the current state.',
+            'Answer fast and work later. Verify the signature, because everybody can send requests to a public address. Store the event with its id under a unique rule, so a repeated one changes nothing, and reply with 200. A worker handles it. For the order, the worker applies an event only if its version of the object is newer than the stored one, or it asks the sender’s API for the current state. The time of arrival says nothing about the order of the changes.',
           options: [
             {
-              text: 'Check the signature, save the event by its unique id, answer 200, and process it later in a worker',
+              text: 'Check the signature, save the event by its unique id, answer 200; a worker applies only newer versions',
               isCorrect: true,
             },
             {
@@ -1382,7 +1382,7 @@ export const node: TopicContent = {
           guideHeading: 'Event loop lag',
           text: 'What is event loop lag, how do you measure it, and what does a high value tell you?',
           explanation:
-            'A timer for 20 ms that fires after 300 ms tells you that the thread was busy for 280 ms, and every request waited that long. `monitorEventLoopDelay` from `node:perf_hooks` measures it. Slow queries don’t cause lag, because waiting doesn’t block. Typical causes are big JSON, sync functions and bad regular expressions.',
+            'A timer for 20 ms that fires after 300 ms tells you that the thread was busy for 280 ms, and every request waited that long. `monitorEventLoopDelay` from `node:perf_hooks` measures it. Slow queries don’t cause lag, because waiting doesn’t block. Typical causes are big JSON, sync functions and bad regular expressions. Pauses of the garbage collector raise it too. Lag says that the loop was late, not why: a CPU profile shows the function.',
           options: [
             {
               text: 'How long a request waits for the database; a high value means that a query is missing an index',
@@ -1394,7 +1394,7 @@ export const node: TopicContent = {
               text: 'How many callbacks wait in the queue; a high value means that Node needs more threads in its pool',
             },
             {
-              text: 'How much later than planned callbacks run; a high value means that your own code blocks the thread',
+              text: 'How much later than planned callbacks run; a high value means a busy thread, often your own code',
               isCorrect: true,
             },
           ],

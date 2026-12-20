@@ -545,7 +545,7 @@ export const react: TopicContent = {
         {
           key: 'react-s1',
           guideHeading: 'From setState to pixels',
-          text: 'Walk through what happens between a `setState` call and the pixels changing.',
+          text: 'Walk through what usually happens between a `setState` call and the pixels changing.',
           explanation:
             'Render calculates the new tree, commit changes the DOM, and `useLayoutEffect` runs before the browser paints. `useEffect` usually runs after the paint, but React may run it earlier after a click or a key press. A strong answer adds that only the render phase can be interrupted.',
           options: [

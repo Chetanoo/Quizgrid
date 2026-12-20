@@ -247,7 +247,7 @@ export function createApp(db) {
 createApp(connect(process.env.DATABASE_URL)).listen(3000);
 ```
 
-A test can then send real requests without a fixed port:
+A test can then send real requests without `listen` and without a fixed port. Supertest opens a free port for each request by itself:
 
 ```js
 const response = await request(createApp(testDb)).get('/users/1');

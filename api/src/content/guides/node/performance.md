@@ -60,7 +60,7 @@ setInterval(() => {
 | Low  | High          | You are waiting for something: database, other services |
 | High | High          | Your own code blocks: JSON, sorting, `Sync` functions   |
 
-This one number tells you which half of the problem to look at.
+This one number tells you which half of the problem to look at. It says that the loop was late, not why: pauses of the garbage collector raise it too. A CPU profile shows the function, and `node --trace-gc` shows the pauses.
 
 ### Flame graphs
 
