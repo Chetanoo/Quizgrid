@@ -1,5 +1,6 @@
 import { Outlet, ScrollRestoration, type RouteObject } from 'react-router';
 import { MessagePage } from './components/MessagePage.tsx';
+import { GuidePage } from './guides/GuidePage.tsx';
 import { HomePage } from './home/HomePage.tsx';
 import { TestPage } from './quiz/TestPage.tsx';
 import { RequireLogin } from './session/RequireLogin.tsx';
@@ -24,6 +25,7 @@ export const routes: RouteObject[] = [
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/topics/:slug', element: <TopicPage /> },
+      { path: '/topics/:slug/guides/:sectionId', element: <GuidePage /> },
       { path: '/tests/:testId', element: <TestPage /> },
       { path: '*', element: <MessagePage title="Page not found" text="Check the address." /> },
     ],

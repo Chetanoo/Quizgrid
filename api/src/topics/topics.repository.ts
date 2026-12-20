@@ -1,4 +1,4 @@
-import type { SectionSummary, UnfinishedTest } from '@quizgrid/shared';
+import type { GuideSection, SectionSummary, UnfinishedTest } from '@quizgrid/shared';
 import type { Queryable } from '../db/db.ts';
 
 export async function findTopic(db: Queryable, slug: string) {
@@ -23,6 +23,7 @@ export async function listSections(
 ): Promise<Map<number, SectionSummary[]>> {
   const rows = await db.query<SectionSummary & { topic_id: number }>(
     `select s.topic_id, s.id, s.name, s.description, s.color,
+            s.guide is not null                                       as "hasGuide",
             count(q.id)::int                                          as total,
             count(q.id) filter (where la.question_id is null)::int    as fresh,
             count(q.id) filter (where la.is_correct = false)::int     as mistakes
@@ -38,6 +39,23 @@ export async function listSections(
   const byTopic = new Map<number, SectionSummary[]>(topicIds.map((id) => [id, []]));
   for (const { topic_id, ...section } of rows) byTopic.get(topic_id)?.push(section);
   return byTopic;
+}
+
+export function listGuides(db: Queryable, topicId: number) {
+  return db.query<GuideSection>(
+    `select id, name, color from sections
+     where topic_id = $1 and guide is not null
+     order by position`,
+    [topicId],
+  );
+}
+
+export async function findGuideText(db: Queryable, sectionId: number) {
+  const [section] = await db.query<{ guide: string | null }>(
+    'select guide from sections where id = $1',
+    [sectionId],
+  );
+  return section?.guide ?? null;
 }
 
 /**

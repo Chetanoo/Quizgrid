@@ -4,6 +4,10 @@
   letter-spacing: -0.02em;
 }
 
+.guide {
+  display: grid;
+}
+
 .row {
   display: grid;
   gap: 24px;
@@ -88,6 +92,10 @@
 @media (min-width: 900px) {
   .title {
     font-size: 60px;
+  }
+
+  .guide {
+    justify-content: start;
   }
 
   .row {

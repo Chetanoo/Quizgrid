@@ -1,9 +1,22 @@
-import type { TopicResponse, TopicSummary } from '@quizgrid/shared';
+import type { GuideResponse, TopicResponse, TopicSummary } from '@quizgrid/shared';
 import { Router } from 'express';
+import { z } from 'zod';
 import type { Db } from '../db/db.ts';
 import { HttpError } from '../http/errors.ts';
 import { TEST_LENGTH } from '../quiz/quiz.service.ts';
-import { findTopic, findUnfinishedTest, listSections, listTopics } from './topics.repository.ts';
+import {
+  findGuideText,
+  findTopic,
+  findUnfinishedTest,
+  listGuides,
+  listSections,
+  listTopics,
+} from './topics.repository.ts';
+
+const guideParams = z.object({
+  slug: z.string(),
+  sectionId: z.coerce.number().pipe(z.int32().positive()),
+});
 
 export function topicRoutes(db: Db): Router {
   const router = Router();
@@ -31,6 +44,25 @@ export function topicRoutes(db: Db): Router {
       sections: sections.get(topic.id) ?? [],
       testLength: TEST_LENGTH,
       unfinishedTest,
+    };
+    res.json(body);
+  });
+
+  router.get('/:slug/guides/:sectionId', async (req, res) => {
+    const { slug, sectionId } = guideParams.parse(req.params);
+    const topic = await findTopic(db, slug);
+    const sections = topic ? await listGuides(db, topic.id) : [];
+    const section = sections.find(({ id }) => id === sectionId);
+    const text = section && (await findGuideText(db, section.id));
+    if (!topic || !section || !text) {
+      throw new HttpError(404, 'guide_not_found', 'This guide does not exist');
+    }
+
+    const body: GuideResponse = {
+      topic: { slug: topic.slug, name: topic.name },
+      section,
+      text,
+      sections,
     };
     res.json(body);
   });

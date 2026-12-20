@@ -53,11 +53,28 @@ export interface SectionSummary {
   /** A few words about what is inside */
   description: string;
   color: string;
+  hasGuide: boolean;
   total: number;
   /** Never answered by this user. */
   fresh: number;
   /** The latest answer of this user was wrong. */
   mistakes: number;
+}
+
+/** GET /api/topics/:slug/guides/:sectionId */
+export interface GuideResponse {
+  topic: { slug: string; name: string };
+  section: GuideSection;
+  /** Markdown */
+  text: string;
+  /** All sections of this topic that have a guide */
+  sections: GuideSection[];
+}
+
+export interface GuideSection {
+  id: number;
+  name: string;
+  color: string;
 }
 
 export type TestMode = 'practice' | 'exam';
