@@ -1,7 +1,7 @@
 import type { TopicSummary } from '@quizgrid/shared';
 import { Link } from 'react-router';
-import { Squares } from '../components/Squares.tsx';
-import { countCorrect, progressSquares, sumSections } from '../topics/progress.ts';
+import { ProgressBars } from '../components/ProgressBars.tsx';
+import { countCorrect, progressBar, sumSections } from '../topics/progress.ts';
 import styles from './TopicCard.module.css';
 
 export function TopicCard({ topic }: { topic: TopicSummary }) {
@@ -15,11 +15,8 @@ export function TopicCard({ topic }: { topic: TopicSummary }) {
           {countCorrect(counts)} of {counts.total} questions correct
         </span>
       </span>
-      {/* All sections of a topic have the same length, so each row is one section. */}
-      <Squares
-        squares={topic.sections.flatMap(progressSquares)}
-        columns={Math.max(...topic.sections.map(({ total }) => total))}
-      />
+      {/* One bar per section, side by side. Bars have the same length for any number of questions. */}
+      <ProgressBars bars={topic.sections.map(progressBar)} layout="row" />
     </Link>
   );
 }

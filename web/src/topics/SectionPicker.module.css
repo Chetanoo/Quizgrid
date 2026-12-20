@@ -10,7 +10,7 @@
   gap: 8px;
 }
 
-/* Phone: name and number on the left, squares on the right. */
+/* Phone: name and number on the left, the bar on the right. */
 .section {
   display: grid;
   grid-template-columns: 1fr 76px;
@@ -37,9 +37,17 @@
   display: none;
 }
 
-.squares {
+.bars {
+  --bar-height: 12px;
+  --bar-gap: 3px;
   grid-column: 2;
   grid-row: 1 / span 2;
+}
+
+/* On the phone the column is too narrow for five bars side by side, so the mix stacks thin ones. */
+.bars > [data-layout='row'] {
+  --bar-height: 4px;
+  grid-auto-flow: row;
 }
 
 .correct {
@@ -78,11 +86,15 @@
     line-height: 1.4;
   }
 
-  .squares {
-    --square-gap: 5px;
-    width: 120px;
-    max-width: 100%;
+  .bars {
+    --bar-height: 14px;
+    --bar-gap: 4px;
     margin-top: auto;
+  }
+
+  .bars > [data-layout='row'] {
+    --bar-height: 14px;
+    grid-auto-flow: column;
   }
 
   .correct {
