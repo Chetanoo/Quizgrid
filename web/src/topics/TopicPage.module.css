@@ -4,10 +4,6 @@
   letter-spacing: -0.02em;
 }
 
-.muted {
-  color: var(--muted);
-}
-
 .row {
   display: grid;
   gap: 24px;

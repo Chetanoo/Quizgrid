@@ -1,7 +1,9 @@
 import styles from './Squares.module.css';
 
+export type SquareStatus = 'correct' | 'mistake' | 'fresh';
+
 export interface Square {
-  filled: boolean;
+  status: SquareStatus;
   /** Name of a section color. Without it, the square uses the color around it. */
   color?: string;
 }
@@ -18,7 +20,7 @@ export function Squares({ squares, columns }: { squares: Square[]; columns: numb
         <span
           key={index}
           className={styles.square}
-          data-filled={square.filled}
+          data-status={square.status}
           data-color={square.color}
         />
       ))}

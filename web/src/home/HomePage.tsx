@@ -3,7 +3,7 @@ import { LoadingPage } from '../components/LoadingPage.tsx';
 import { Page } from '../components/Page.tsx';
 import { Squares } from '../components/Squares.tsx';
 import { useSession } from '../session/session.api.ts';
-import { progressSquares, sumSections } from '../topics/progress.ts';
+import { countCorrect, progressSquares, sumSections } from '../topics/progress.ts';
 import { useTopic } from '../topics/topics.api.ts';
 import styles from './HomePage.module.css';
 import { UserBar } from './UserBar.tsx';
@@ -30,7 +30,7 @@ export function HomePage() {
           <span>
             <span className={styles.name}>React</span>
             <span className={styles.progress}>
-              {all.total - all.fresh} of {all.total} questions answered
+              {countCorrect(all)} of {all.total} questions correct
             </span>
           </span>
           <Squares squares={react.sections.flatMap(progressSquares)} columns={15} />

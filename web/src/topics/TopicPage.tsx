@@ -5,6 +5,7 @@ import { Page } from '../components/Page.tsx';
 import { useStartTest } from '../quiz/quiz.api.ts';
 import { ContinueCard } from './ContinueCard.tsx';
 import { sumSections } from './progress.ts';
+import { ProgressSummary } from './ProgressSummary.tsx';
 import { RadioCard } from './RadioCard.tsx';
 import { SectionPicker } from './SectionPicker.tsx';
 import { describeChoice, readSettings } from './settings.ts';
@@ -22,7 +23,6 @@ export function TopicPage() {
   const settings = readSettings(params, topic);
   const { section, source, mode } = settings;
   const { name, counts, testLength } = describeChoice(topic, settings);
-  const all = sumSections(topic.sections);
 
   function change(key: 'section' | 'source' | 'mode', value: string) {
     setParams(
@@ -50,9 +50,7 @@ export function TopicPage() {
       <header>
         <BackLink to="/">All topics</BackLink>
         <h1 className={styles.title}>{topic.name}</h1>
-        <p className={styles.muted}>
-          You have answered {all.total - all.fresh} of {all.total} questions.
-        </p>
+        <ProgressSummary counts={sumSections(topic.sections)} />
       </header>
 
       {topic.unfinishedTest && <ContinueCard test={topic.unfinishedTest} />}
