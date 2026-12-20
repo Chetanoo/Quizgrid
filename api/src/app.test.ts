@@ -11,6 +11,7 @@ import type {
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 import { createApp } from './app.ts';
+import { agents } from './content/agents.ts';
 import { databases } from './content/databases.ts';
 import { node } from './content/node.ts';
 import { react } from './content/react.ts';
@@ -32,6 +33,7 @@ beforeAll(async () => {
   await seedTopic(db, react);
   await seedTopic(db, withoutGuides(node));
   await seedTopic(db, databases);
+  await seedTopic(db, agents);
   app = createApp(db);
 });
 
@@ -141,8 +143,8 @@ describe('topic', () => {
 
     const { body } = (await me.get('/api/topics').expect(200)) as { body: TopicSummary[] };
 
-    expect(body.map(({ slug }) => slug)).toEqual(['react', 'node', 'databases']);
-    expect(body.map(({ sections }) => sections.length)).toEqual([5, 5, 5]);
+    expect(body.map(({ slug }) => slug)).toEqual(['react', 'node', 'databases', 'agents']);
+    expect(body.map(({ sections }) => sections.length)).toEqual([5, 5, 5, 5]);
     expect(body[0]!.sections[0]).toMatchObject({ name: 'Junior', fresh: 14, mistakes: 1 });
     expect(body[1]!.sections[0]).toMatchObject({ name: 'Junior', fresh: 15, mistakes: 0 });
   });
@@ -195,15 +197,15 @@ describe('start', () => {
     expect(quiz.result).toBeNull();
   });
 
-  test('a section with 16 questions gives all of them', async () => {
-    const topic = (await me.get('/api/topics/databases').expect(200)).body as TopicResponse;
+  test('a section with 20 questions gives all of them', async () => {
+    const topic = (await me.get('/api/topics/agents').expect(200)).body as TopicResponse;
 
     const response = await me
       .post('/api/tests')
       .send({ topicId: topic.id, sectionId: topic.sections[0]!.id, source: 'all', mode: 'exam' })
       .expect(201);
 
-    expect((response.body as TestResponse).questions).toHaveLength(16);
+    expect((response.body as TestResponse).questions).toHaveLength(20);
   });
 
   test('a mix gives 20 questions', async () => {
