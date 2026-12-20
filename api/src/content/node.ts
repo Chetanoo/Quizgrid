@@ -1,3 +1,4 @@
+import { readGuide } from './guides.ts';
 import type { TopicContent } from './types.ts';
 
 // Texts use inline Markdown: `code`, **bold** and [links](https://example.com).
@@ -9,9 +10,11 @@ export const node: TopicContent = {
       name: 'Junior',
       description: 'Runtime, modules, requests, HTTP',
       color: 'blue',
+      guide: readGuide('node/junior'),
       questions: [
         {
           key: 'node-j1',
+          guideHeading: 'One thread and the event loop',
           text: 'Node runs your JavaScript on one thread. How can it still handle many requests at the same time?',
           explanation:
             'Most of a request is waiting: for the database, a file or another service. Node hands that waiting to the system and runs other code meanwhile. When the result is there, the event loop runs your callback. Code that only computes is different: it blocks everyone.',
@@ -31,6 +34,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j2',
+          guideHeading: 'Blocking and non-blocking code',
           text: 'What is the difference between `fs.readFileSync` and `await fs.promises.readFile` inside a request handler?',
           explanation:
             'Both give you the same content. But `readFileSync` holds the only JavaScript thread until the file is read, so no other request moves. `await` pauses only this handler. The sync version is fine while the app starts, before requests arrive.',
@@ -52,6 +56,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j3',
+          guideHeading: 'The order of callbacks',
           text: 'A script logs `A`, starts `setTimeout` with 0 ms that logs `B`, adds a resolved promise that logs `C`, then logs `D`. What is the order, and why?',
           explanation:
             'First the script runs to its end: A and D. Then Node empties the queue of promise callbacks: C. Only after that does the event loop get to timers: B. A delay of 0 means “as soon as possible”, not “now”.',
@@ -69,6 +74,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j4',
+          guideHeading: 'ES modules and CommonJS',
           text: 'What is the difference between `import` and `require`, and how does Node decide which one a file may use?',
           explanation:
             '`import` belongs to ES modules, the standard of the language. `require` belongs to CommonJS, the older system of Node. `.mjs` is always an ES module and `.cjs` always CommonJS. For `.js`, the nearest `package.json` decides with `"type"`. Without it, Node looks at the syntax in the file.',
@@ -90,6 +96,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j5',
+          guideHeading: 'Dependencies',
           text: 'What belongs in `dependencies` and what in `devDependencies`? What goes wrong if you mix them up?',
           explanation:
             'On a server you often install without dev packages, for example with `npm ci --omit=dev`. If `express` is listed as a dev package, the app crashes there with “Cannot find module”, although it works on your computer. The other mistake only makes the install bigger and slower.',
@@ -111,6 +118,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j6',
+          guideHeading: 'The lock file',
           text: 'Why do you commit `package-lock.json`, and when do you run `npm ci` instead of `npm install`?',
           explanation:
             '`package.json` allows ranges such as `^5.0.0`, so two installs can give different versions. The lock file stores the exact ones. `npm ci` installs exactly those and fails if the two files don’t match. `npm install` may change the lock file, so use it when you add or update packages.',
@@ -132,6 +140,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j7',
+          guideHeading: 'Settings and secrets',
           text: 'Where do a database address and an API key belong, and how does the app read them?',
           explanation:
             'Secrets change between your computer and production, and everybody who sees the repository could copy them. Keep them in environment variables, which the app reads from `process.env`. Locally, a `.env` file that Git ignores is enough. A secret that was committed once must be replaced, because it stays in the history.',
@@ -153,6 +162,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j8',
+          guideHeading: 'Middleware',
           text: 'What is middleware in Express? What happens if it neither calls `next()` nor sends a response?',
           explanation:
             'Middleware gets `req`, `res` and `next`. It can change the request, end it with a response, or pass it on with `next()`. If it does neither, nobody ever answers, and the client sees a request that loads until a timeout. A missing `next()` is a classic cause of such hanging requests.',
@@ -174,6 +184,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j9',
+          guideHeading: 'Reading the request',
           text: 'A `POST` handler reads `req.body` and gets `undefined`, although the client sends JSON. What is missing?',
           explanation:
             'Express doesn’t read the body by itself. `express.json()` reads it, parses it and puts the result into `req.body`. It must be registered before the routes. It also looks at the header: without `Content-Type: application/json`, it skips the request.',
@@ -189,6 +200,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j10',
+          guideHeading: 'Reading the request',
           text: 'What is the difference between `req.params`, `req.query` and `req.body`?',
           explanation:
             "For `POST /users/42/notes?draft=true`, `req.params.id` is `'42'`, `req.query.draft` is `'true'`, and the note itself is in `req.body`. Values from the address are strings, never numbers or booleans. All three come from the client, so check them before you use them.",
@@ -210,6 +222,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j11',
+          guideHeading: 'Status codes',
           text: 'Pick a status code for each: created, invalid input, not logged in, not allowed, not found.',
           explanation:
             '401 is called “Unauthorized”, but it means “I don’t know who you are”. 403 means “I know who you are, and you may not do this”. 2xx is success, 4xx is a mistake of the client, 5xx is a mistake of the server. Some teams use 422 for invalid input, which is fine too.',
@@ -222,6 +235,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j12',
+          guideHeading: 'Methods and idempotency',
           text: 'What is the difference between `POST`, `PUT` and `PATCH`? Which of them can a client safely repeat?',
           explanation:
             'Sending the same `PUT` twice leaves the same result, so a client can repeat it after a timeout. That’s called **idempotent**. A repeated `POST` can create a second record. `PATCH` depends: “set the name to Ann” is safe to repeat, “add 1 to the counter” is not.',
@@ -243,6 +257,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j13',
+          guideHeading: 'Errors in async handlers',
           text: 'An async handler awaits a database query that fails. What happens in Express 5, and what happened in Express 4?',
           explanation:
             'Express 5 waits for the promise of the handler and sends an error to the error handler by itself. Express 4 ignored that promise. The client waited for an answer that never came, and in modern Node the unhandled rejection even stopped the process. That’s why old code has `try/catch` with `next(error)` everywhere.',
@@ -264,6 +279,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j14',
+          guideHeading: 'One response per request',
           text: 'A handler sends a 404 when the user is missing, and then Node logs “Cannot set headers after they are sent”. Why?',
           explanation:
             '`res.json()` sends the response, but it doesn’t end your function. The code below it runs and tries to send a second response. Write `return` after the first one, or use `else`. The headers go out first, so after that neither the status nor the headers can change.',
@@ -285,6 +301,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-j15',
+          guideHeading: 'CORS',
           text: 'A page on `localhost:5173` gets a CORS error from the API on `localhost:3000`. Who blocks the request, and how do you fix it?',
           explanation:
             'Another port is another **origin**. The browser protects the user: it doesn’t let a page read answers from other origins unless the API allows it with `Access-Control-Allow-Origin`. The server may even have done the work already. In `curl` there is no error, because only browsers check this.',
@@ -310,9 +327,11 @@ export const node: TopicContent = {
       name: 'Mid',
       description: 'Async, errors, streams, security',
       color: 'teal',
+      guide: readGuide('node/mid'),
       questions: [
         {
           key: 'node-m1',
+          guideHeading: 'Microtasks, timers and setImmediate',
           text: '`process.nextTick`, a promise callback, `setTimeout(fn, 0)` and `setImmediate`: which run first, and which order is not guaranteed?',
           explanation:
             'Node empties the queues of `nextTick` and promises before it goes on with the event loop. In a CommonJS file `nextTick` comes first. In an ES module the first promise callback can come before it. From the main script, a timer of 0 ms and `setImmediate` can swap, depending on how fast the process started. Inside a file callback, `setImmediate` is always first.',
@@ -334,6 +353,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m2',
+          guideHeading: 'Running many calls',
           text: 'You call an API for 1,000 users. What is wrong with `await` in a loop, what is wrong with one big `Promise.all`, and what do you do instead?',
           explanation:
             'In a loop, the second call starts after the first one ends: at 100 ms each, that’s 100 seconds. `Promise.all` starts all 1,000 at once, and the other side may block you or break. With a limit of 10, it takes about 10 seconds. Packages such as `p-limit` do this, or you work through the list in groups.',
@@ -355,6 +375,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m3',
+          guideHeading: 'Promise.all and Promise.allSettled',
           text: 'Five calls run together and one fails. What do you get from `Promise.all`, and what from `Promise.allSettled`?',
           explanation:
             '`Promise.all` rejects at the first error. The other calls are not cancelled: they go on, but you don’t see their results. `allSettled` never rejects. It waits for all and gives `{ status, value }` or `{ status, reason }` for each. Use `all` if you need everything, and `allSettled` if a part is still useful.',
@@ -376,6 +397,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m4',
+          guideHeading: 'Error handlers',
           text: 'How does Express recognise an error handler, and where do you register it?',
           explanation:
             'Express counts the parameters of the function. With four, `(error, req, res, next)`, it’s an error handler. If you leave out the unused `next`, it becomes normal middleware and never gets an error. It catches what happens before it, so it goes to the very end.',
@@ -393,6 +415,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m5',
+          guideHeading: 'Unhandled rejections',
           text: 'What does Node do after an unhandled promise rejection? Should you catch it globally and carry on?',
           explanation:
             'Since Node 15, an unhandled rejection stops the process with exit code 1. After an unexpected error, nobody knows what is half done: an open transaction, a lock, a broken variable. Log it, finish cleanly and let the host start a fresh process. The real fix is to handle the error where it happens.',
@@ -414,6 +437,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m6',
+          guideHeading: 'Order matters',
           text: 'The login check is registered after the routes. What happens, and what does that say about middleware order?',
           explanation:
             'Express goes through middleware and routes in the order of your code. A route that answers ends the trip, so a check below it never runs, and everything is open to everybody. Nothing warns you. That’s why a test that calls each route without a login is so useful.',
@@ -435,6 +459,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m7',
+          guideHeading: 'Validation',
           text: 'TypeScript says `req.body` is a `CreateUser`. Why do you still validate it, and what does the client get when it is wrong?',
           explanation:
             'Types are removed at build time. At runtime, `req.body` is whatever somebody sent: an empty object, a number, an extra `isAdmin: true`. A schema, for example with Zod, checks the real value and gives you the type as well. Invalid input is a mistake of the client, so it’s a 400 with a clear message, not a 500.',
@@ -456,6 +481,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m8',
+          guideHeading: 'Data for one request',
           text: 'Where do you put data that middleware finds, such as the current user, so that the handler can use it?',
           explanation:
             '`res.locals` lives exactly as long as one request, and Express made it for this. Many projects extend `req` instead, for example `req.user`, which works the same way. A global variable is dangerous: while one request waits for the database, another one overwrites it, and Ann sees the data of Ben.',
@@ -471,6 +497,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m9',
+          guideHeading: 'Why streams',
           text: 'You send a 2 GB file to a client. Compare `readFile` with a stream.',
           explanation:
             '`readFile` loads everything first. Ten clients would need 20 GB, and the client sees nothing until the file is read. A stream reads a small piece, sends it and reads the next one, so memory stays at a few hundred kilobytes. `res.sendFile` uses a stream for you.',
@@ -492,6 +519,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m10',
+          guideHeading: 'pipeline',
           text: 'Why is `pipeline` safer than `.pipe()`?',
           explanation:
             'If one stream fails, `.pipe()` leaves the others open. The client disconnects, the file stays open, and after a while the process has no file handles left. `pipeline` closes all streams after an error and reports it once. The version from `node:stream/promises` works with `await`.',
@@ -513,6 +541,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m11',
+          guideHeading: 'Sessions and cookies',
           text: 'How does a login with a session cookie work? Which cookie flags do you set, and what does each one stop?',
           explanation:
             'After the login, the server saves a session and sends its random id in a cookie. The browser sends it with every request, and the server looks it up. `HttpOnly` keeps it away from injected scripts, `Secure` from unencrypted connections, and `SameSite` from requests that other websites start (CSRF).',
@@ -534,6 +563,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m12',
+          guideHeading: 'Storing passwords',
           text: 'How do you store passwords that users choose, and why is SHA-256 the wrong tool?',
           explanation:
             'People choose passwords that can be guessed. With a stolen database, an attacker tries billions of guesses per second against SHA-256, because it’s made to be fast. argon2, scrypt and bcrypt are slow on purpose. A random **salt** for each user also makes equal passwords look different.',
@@ -555,6 +585,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m13',
+          guideHeading: 'SQL injection',
           text: 'What is SQL injection, and why does a `$1` placeholder prevent it when escaping by hand does not?',
           explanation:
             "With a text like `... where name = '${name}'`, a user can send `' or true --` and change the query. With `$1`, the database gets the query and the value separately, so the value can never become a command. By hand, one forgotten place or one unusual character is enough. Table and column names can’t be placeholders: choose them from a fixed list.",
@@ -576,6 +607,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m14',
+          guideHeading: 'Calling other services',
           text: 'Your API calls another service with `fetch`. What happens on a 500, what happens when it never answers, and how do you handle both?',
           explanation:
             '`fetch` rejects only if there is no response at all. A 404 or 500 is a normal response with `ok: false`. Without your own limit, a silent service can hold your request for minutes, and waiting requests pile up. `AbortSignal.timeout(3000)` ends it after 3 seconds with a `TimeoutError`.',
@@ -597,6 +629,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-m15',
+          guideHeading: 'Testing an API',
           text: 'How do you test a route without starting a server on a port? Would you mock the database?',
           explanation:
             'If `createApp()` only builds the app and another file calls `listen`, Supertest can send requests to it directly. A mocked database only repeats what you believe about your SQL, so a broken query still passes. A real Postgres in the test, for example PGlite or a container, finds those mistakes.',
@@ -622,9 +655,11 @@ export const node: TopicContent = {
       name: 'Senior',
       description: 'Event loop, memory, races, shutdown',
       color: 'sand',
+      guide: readGuide('node/senior'),
       questions: [
         {
           key: 'node-s1',
+          guideHeading: 'Phases of the event loop',
           text: 'Walk through the phases of the event loop. When do promise callbacks run between them?',
           explanation:
             'The main phases are timers, then poll (finished I/O, such as files and sockets), then check (`setImmediate`), then close callbacks. Promise callbacks are not a phase. Node empties their queue after every single callback. So a promise chain that never ends keeps the loop from ever reaching the next phase.',
@@ -646,6 +681,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s2',
+          guideHeading: 'The libuv thread pool',
           text: 'Which work goes to the libuv thread pool? What happens when ten slow `scrypt` hashes start at once?',
           explanation:
             'Files, `dns.lookup`, zlib and slow crypto functions use the pool. Network sockets don’t: the system handles them. The pool has 4 threads by default, so the hashes finish in groups of four. Reading a file has to wait in the same line. `UV_THREADPOOL_SIZE` changes the size.',
@@ -667,6 +703,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s3',
+          guideHeading: 'CPU-heavy work',
           text: 'One endpoint parses a 50 MB JSON body, and every other request slows down. Why, and what are your options?',
           explanation:
             '`JSON.parse` is plain JavaScript on the main thread, so nothing else runs until it’s done. `await` around it changes nothing, because there is nothing to wait for. First ask if the body must be that big. If yes, read it in pieces with a stream, or parse it in a worker thread.',
@@ -688,6 +725,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s4',
+          guideHeading: 'Workers, cluster and child processes',
           text: 'Worker threads, `cluster` and child processes: when do you use each?',
           explanation:
             'Worker threads live in one process and can share memory, so they suit heavy calculations. `cluster` starts several copies of your server that share a port. Today, many teams let containers do that job. A child process runs something separate, for example `ffmpeg` or a script in another language. None of them is needed for waiting on I/O.',
@@ -709,6 +747,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s5',
+          guideHeading: 'Backpressure',
           text: 'What is backpressure, and what does it mean when `write()` returns `false`?',
           explanation:
             'A fast source and a slow target: without a brake, the data collects in memory until the process dies. `write()` returning `false` is that brake. The data was still accepted, nothing is lost, but you should wait for the `drain` event before you write more. `pipeline` does this for you.',
@@ -730,6 +769,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s6',
+          guideHeading: 'AsyncLocalStorage',
           text: 'Every log line should carry the request id, but you don’t want to pass it through 20 functions. How?',
           explanation:
             '`AsyncLocalStorage` keeps a value for everything that starts inside its callback, also after `await`, in timers and in promises. Middleware starts it with the id, and the logger reads it. Two requests never see each other’s value. Tracing tools work the same way. Use it for logs and context, not to hide normal parameters.',
@@ -751,6 +791,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s7',
+          guideHeading: 'The error event',
           text: 'An `EventEmitter` emits `error` and nobody listens. What happens, and where does this surprise people in production?',
           explanation:
             '`error` is special: without a listener, Node throws it, and the process stops. Sockets, streams and database pools are all emitters. A typical case: the database closes an unused connection at night, the pool emits `error`, and the whole app goes down although no request was running.',
@@ -772,6 +813,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s8',
+          guideHeading: 'Graceful shutdown',
           text: 'The host sends `SIGTERM` during a deploy. What should the app do before it exits?',
           explanation:
             '`server.close()` stops new connections and lets running requests finish. After that, close the database pool, so that nothing is cut off in the middle. Add a limit, for example 10 seconds, because the host sends `SIGKILL` sooner or later, and nothing can catch that one.',
@@ -793,6 +835,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s9',
+          guideHeading: 'Memory leaks',
           text: 'Memory grows for hours until the process crashes with “heap out of memory”. How do you find the leak?',
           explanation:
             'One snapshot only shows what is big. The comparison shows what keeps growing, and the list of **retainers** shows who still holds it. The usual suspects are a `Map` used as a cache without a limit, listeners that are added on every request, and timers that are never cleared. More memory only moves the crash.',
@@ -814,6 +857,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s10',
+          guideHeading: 'Race conditions',
           text: 'Two requests check that a seat is free, and both book it. Why doesn’t the single thread prevent this, and what does?',
           explanation:
             'At every `await`, another request can run. Both read “free” before either of them writes. Only the database sees all requests, also from other copies of the app. So put the condition into the write: `update seats set user_id = $1 where id = $2 and user_id is null`, or use a unique constraint. Then exactly one wins.',
@@ -835,6 +879,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s11',
+          guideHeading: 'Idempotency keys',
           text: 'A client retries a payment after a timeout. How do you make sure the card is charged once?',
           explanation:
             'After a timeout, the client can’t know if the first request arrived. So it sends the same **idempotency key** with every attempt. The server stores the key with a unique rule, in the same transaction as the payment. If the key is known, it returns the first result. Disabling the button doesn’t help against a retry of the network.',
@@ -856,6 +901,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s12',
+          guideHeading: 'Cancelling work',
           text: 'The user closes the tab while a slow report is being built. How do you stop the work?',
           explanation:
             'Node doesn’t stop your handler by itself. `res` emits `close` when the connection ends, also before you are done. Connect it to an `AbortController` and pass its `signal` to `fetch`, streams and timers. In your own loops, check `signal.aborted`. A database query usually needs its own way to be cancelled.',
@@ -877,6 +923,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s13',
+          guideHeading: 'JWT and sessions',
           text: 'JWT or server-side sessions: how do you log a user out immediately in each?',
           explanation:
             'The server checks only the signature of a JWT and asks no database. That’s its advantage, and also the problem: it stays valid until it expires, even after a logout. So you use short lifetimes plus a refresh token you can delete, or a list of blocked tokens. With that list you ask a database again, as with sessions.',
@@ -898,6 +945,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s14',
+          guideHeading: 'ES modules in CommonJS',
           text: 'An old CommonJS service needs a package that ships only ES modules. What works today, and when does it still fail?',
           explanation:
             'For years, this was the error `ERR_REQUIRE_ESM`. Current Node versions can load ES modules with `require`. But `require` must return at once, so it can’t wait for a module that uses `await` at its top level. Then you get `ERR_REQUIRE_ASYNC_MODULE`. `await import()` works in both cases.',
@@ -919,6 +967,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-s15',
+          guideHeading: 'Hacked packages',
           text: 'One of your 900 npm packages gets hacked. How could it hurt you, and how do you lower the risk?',
           explanation:
             'A package runs with all rights of your app: it can read `process.env` and send your secrets away. Install scripts run even before your app starts, on your computer and in CI. Nothing makes this impossible. Fewer packages, a lock file with `npm ci`, updates with some delay and secrets with few rights all reduce the damage.',
@@ -944,9 +993,11 @@ export const node: TopicContent = {
       name: 'Architecture',
       description: 'Layers, queues, APIs, scaling',
       color: 'orange',
+      guide: readGuide('node/architecture'),
       questions: [
         {
           key: 'node-a1',
+          guideHeading: 'Layers',
           text: 'You split an API into routes, services and repositories. What does each layer know, and what must it not know?',
           explanation:
             'Routes read the request and send the reply. Services hold the rules, such as “only the first answer counts”. Repositories hold the SQL. So you can test a rule without HTTP, and change a query without touching the rules. In a tiny app, three layers can be too much.',
@@ -968,6 +1019,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a2',
+          guideHeading: 'Choosing a framework',
           text: 'Express, Fastify or NestJS: what would make you pick each one?',
           explanation:
             'Express is small and everybody knows it, but every team builds its own structure on top. Fastify is faster and checks input and output with schemas out of the box. NestJS brings modules, dependency injection and fixed rules, which helps many developers and is heavy for a small service. The slowest part is usually the database, so speed alone is rarely the reason.',
@@ -989,6 +1041,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a3',
+          guideHeading: 'Monolith and microservices',
           text: 'A team of six starts a new product. Monolith or microservices, and what would make you split it later?',
           explanation:
             'Between services, every call can fail, be slow or arrive twice, and one transaction can’t cover two databases. Six people pay that price every day for nothing. In a monolith with clear modules, you can cut out a part later. Good reasons are a part that needs a different scale, or teams that block each other’s releases.',
@@ -1010,6 +1063,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a4',
+          guideHeading: 'Queues and the outbox',
           text: 'An order is saved and a confirmation email must be sent, but the mail service is down. How do you design this?',
           explanation:
             'The customer shouldn’t wait for the mail service, and the order shouldn’t fail because of it. Save the order and the job “send email” in one transaction. This is called the **outbox** pattern. A worker sends the email and tries again later if it fails. It may be sent twice in rare cases, so the job needs an id.',
@@ -1031,6 +1085,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a5',
+          guideHeading: 'REST, GraphQL and tRPC',
           text: 'REST, GraphQL or tRPC: choose for your own React app, and for an API that other companies use.',
           explanation:
             'tRPC shares TypeScript types between server and client without a build step, which is great if one team owns both. Other companies use other languages, so they need something stable and well known: REST with an OpenAPI description. GraphQL pays off when many different clients need different data, and it makes caching and limits harder.',
@@ -1052,6 +1107,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a6',
+          guideHeading: 'Changing an API',
           text: 'A response field must be renamed, and old mobile apps still use it. How do you change the API?',
           explanation:
             'You can’t force people to update a mobile app. Adding a field breaks nobody, removing one does. So send both names, tell the clients, measure who still uses the old one, and remove it when nobody does. A new version such as `/v2` is the answer for big changes, because you have to run both for a long time.',
@@ -1073,6 +1129,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a7',
+          guideHeading: 'Pagination',
           text: 'Compare offset and cursor pagination for a feed that gets new items every second.',
           explanation:
             'With `offset 20`, new items push everything down, so page 2 repeats items from page 1. A high offset is also slow, because the database reads and drops all rows before it. A cursor says “20 items older than this one”: stable, and fast with an index. The price: you can’t jump to page 57.',
@@ -1094,6 +1151,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a8',
+          guideHeading: 'Authorization',
           text: 'A user changes the id in the URL and sees another person’s invoice. What is missing, and where do you put that check?',
           explanation:
             'The app knows **who** the user is, but doesn’t check **what** this user may see. The safest place is next to the data: `where id = $1 and user_id = $2`. Then no route can forget it. Answer with 404, so nobody learns which ids exist. Random ids make guessing harder, but they are not a permission.',
@@ -1115,6 +1173,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a9',
+          guideHeading: 'More than one copy',
           text: 'You go from one copy of the app to five behind a load balancer. What breaks if it lives in memory?',
           explanation:
             'Each copy has its own memory. A session saved in copy 1 doesn’t exist in copy 3, so the user is logged out at random. A rate limit of 10 becomes 50. A job planned with `setInterval` runs five times. Move such data to a shared place, for example Postgres or Redis, so that any copy can answer any request.',
@@ -1136,6 +1195,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a10',
+          guideHeading: 'Real-time updates',
           text: 'WebSockets, Server-Sent Events or polling: choose for a chat, a live price board, and a report that takes two minutes.',
           explanation:
             'In a chat, both sides send all the time, so WebSockets fit. A price board only receives. SSE is plain HTTP and reconnects by itself. For the report, start a job, return its id and let the client ask every few seconds. Polling is simple and works everywhere, so it’s a good first choice when a few seconds don’t matter.',
@@ -1157,6 +1217,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a11',
+          guideHeading: 'One error format',
           text: 'How do you give clients one error format, while the details go only to your logs?',
           explanation:
             "Services throw errors with a meaning, for example `HttpError(404, 'not_found')`. One error handler at the end turns them into the same JSON shape. Everything unknown becomes a 500 with a neutral text, because a stack trace or an SQL message helps attackers. Add a request id to both, so support can find the log.",
@@ -1178,6 +1239,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a12',
+          guideHeading: 'Logs, metrics and traces',
           text: 'A customer says “it was slow at 14:05”. Which logs, metrics and traces do you need to answer why?',
           explanation:
             'Metrics show the whole system over time: were all requests slow, or only this one? A trace shows one request from start to end: 40 ms in your code, 3 seconds in one query. Logs with the request id and the user explain what happened inside. None of them can be added after the fact.',
@@ -1199,6 +1261,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a13',
+          guideHeading: 'Changing a database without downtime',
           text: 'You rename a database column while the old and the new version of the app run side by side. What are the steps?',
           explanation:
             'During a deploy, both versions use the same database. A direct rename breaks the old one at once. So first add, then move, then remove. This is called **expand and contract**. It takes several small releases, but you can stop or go back after each step.',
@@ -1220,6 +1283,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a14',
+          guideHeading: 'TypeScript without a build step',
           text: 'Node can run `.ts` files directly. When would you drop the build step, and what do you give up?',
           explanation:
             "Node only removes the types and runs the rest. It never checks them, so `const n: number = 'text'` runs without a word, and you still need `tsc --noEmit` in CI. Syntax that creates code, such as `enum`, doesn’t work. It’s great for scripts and many services. Packages for others should still contain JavaScript.",
@@ -1241,6 +1305,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-a15',
+          guideHeading: 'Receiving webhooks',
           text: 'Design a webhook receiver: the sender retries, events arrive out of order, and you must answer within 5 seconds.',
           explanation:
             'Answer fast and work later. Verify the signature, because everybody can send requests to a public address. Store the event with its id under a unique rule, so a repeated one changes nothing, and reply with 200. A worker handles it. For the order, compare the time in the event, or ask the sender’s API for the current state.',
@@ -1266,9 +1331,11 @@ export const node: TopicContent = {
       name: 'Performance',
       description: 'Measuring, caching, load, profiling',
       color: 'silver',
+      guide: readGuide('node/performance'),
       questions: [
         {
           key: 'node-p1',
+          guideHeading: 'Percentiles',
           text: 'The average response time is 80 ms, but users complain. Which numbers do you look at instead?',
           explanation:
             'An average hides the slow ones: 95 requests of 20 ms and 5 of 1,200 ms give about 80 ms. **p95** says that 5% of the requests are slower than this value. One page makes many requests, so almost every user meets a slow one. Look at each endpoint separately, and at the errors too.',
@@ -1290,6 +1357,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p2',
+          guideHeading: 'Find where the time goes',
           text: 'An endpoint takes 2 seconds. How do you find out where the time goes before you change any code?',
           explanation:
             'Measure first, because the guess is usually wrong. A trace or a few timers split the 2 seconds into parts: waiting for the database, waiting for other services, your own code. If the time is spent waiting, look at the query with `explain analyze`. If the processor is busy, take a CPU profile.',
@@ -1311,6 +1379,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p3',
+          guideHeading: 'Event loop lag',
           text: 'What is event loop lag, how do you measure it, and what does a high value tell you?',
           explanation:
             'A timer for 20 ms that fires after 300 ms tells you that the thread was busy for 280 ms, and every request waited that long. `monitorEventLoopDelay` from `node:perf_hooks` measures it. Slow queries don’t cause lag, because waiting doesn’t block. Typical causes are big JSON, sync functions and bad regular expressions.',
@@ -1332,6 +1401,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p4',
+          guideHeading: 'The N+1 problem',
           text: 'A page shows 50 orders and runs 51 queries. What is this problem called, and how do you fix it?',
           explanation:
             'One query gets the list, and then a loop asks for the customer of each order. With 2 ms per query nobody notices it on a laptop. With 20 ms, it’s a second. Ask once with a `join`, or with `where id = any($1)` for all ids. ORMs hide this problem well, so log the number of queries per request.',
@@ -1353,6 +1423,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p5',
+          guideHeading: 'Connection pools',
           text: 'Why do you use a connection pool? What happens if every one of ten app copies sets its size to 100?',
           explanation:
             'Opening a connection costs several network round trips, so the pool keeps some open and lends them out. Postgres allows only 100 connections by default, and each one is a process that needs memory. More connections than the database can work on make everything slower. Ten per copy is often enough. For many copies, use a pooler such as PgBouncer.',
@@ -1374,6 +1445,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p6',
+          guideHeading: 'What to cache',
           text: 'What would you cache in an API, where would you keep it, and how does old data get out?',
           explanation:
             'Good candidates are read often, change rarely and are expensive to make. Memory is the fastest place, but each copy of the app has its own. Redis is shared. Give every entry a time limit, and delete it when the data changes. Always include the user in the key for personal data, or Ann sees Ben’s page.',
@@ -1395,6 +1467,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p7',
+          guideHeading: 'Cache stampede',
           text: 'A popular cache entry expires, and a second later the database is overloaded. Why, and how do you prevent it?',
           explanation:
             'This is a **cache stampede**. At one moment, 500 requests find nothing and all start the same expensive query. Let the first one do the work and keep its promise, so the others wait for the same result. It also helps to return the old value while a new one is made, and to spread the time limits a little.',
@@ -1416,6 +1489,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p8',
+          guideHeading: 'HTTP caching',
           text: 'How do `ETag` and `Cache-Control` save work for an API, and which responses must not be stored by a shared cache?',
           explanation:
             '`Cache-Control: max-age=60` means no request at all for a minute. An `ETag` is a fingerprint of the content. The client sends it back, and if nothing changed, the server answers 304 without a body. Express adds it by itself, but your handler still does all its work. Personal data needs `private` or `no-store`, or a CDN may show it to others.',
@@ -1437,6 +1511,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p9',
+          guideHeading: 'Flame graphs',
           text: 'You open a flame graph of a slow service. What does a wide block mean, and what do you do next?',
           explanation:
             'The width shows how much processor time a function used, together with everything it calls. The order from left to right is not time. Look for wide blocks that have nothing above them: there the work really happens. A flame graph doesn’t show waiting. If the service is slow but the graph is almost empty, look at the database instead.',
@@ -1458,6 +1533,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p10',
+          guideHeading: 'Load tests',
           text: 'How do you run a load test that tells you something true? Name three ways to fool yourself.',
           explanation:
             'A test with ten rows says nothing about a table with ten million. Use data and a mix of requests like in production. Run it long enough for caches, garbage collection and the pool to settle. Raise the load step by step until p95 breaks: that’s your limit. And check that the machine that sends the load is not the slow part.',
@@ -1479,6 +1555,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p11',
+          guideHeading: 'Overload',
           text: 'Ten times more requests arrive than the server can handle. What should it do, and what happens if it accepts them all?',
           explanation:
             'If it accepts everything, all requests wait in one growing line. After 30 seconds the clients have given up, but the server still works on their old requests and finishes nothing useful. It’s better to say no early, with 429 or 503 and `Retry-After`. Then the accepted requests stay fast. Clients should wait longer after each failed attempt.',
@@ -1500,6 +1577,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p12',
+          guideHeading: 'Compression',
           text: 'Should Node compress the responses, or the proxy in front of it? What does compression cost?',
           explanation:
             'Compression costs processor time, and in Node it uses threads that files and crypto need too. nginx or a CDN does it better and can keep the result. Text such as JSON and HTML gets much smaller. Images and videos are already packed, and for very small responses it isn’t worth it. For static files, do it once during the build.',
@@ -1521,6 +1599,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p13',
+          guideHeading: 'Large exports',
           text: 'A client needs an export of 500,000 rows. Why is `res.json(rows)` a bad idea, and what do you do instead?',
           explanation:
             'First all rows are in memory, then also one huge string, and `JSON.stringify` blocks the thread while it makes it. Read the rows with a database cursor and stream them, for example as CSV, with `pipeline`. For really big exports, create the file in a background job and send a link when it’s ready.',
@@ -1542,6 +1621,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p14',
+          guideHeading: 'Reusing connections',
           text: 'Your service makes 200 calls a second to another one, and each opens a new connection. What does that cost, and what fixes it?',
           explanation:
             'Every new HTTPS connection needs several round trips before the first byte of your request leaves, and processor time for encryption. With **keep-alive**, the connection stays open for the next call. Node’s `fetch` and current `http` do this by default. You lose it if you create a new agent for each call, or if you never read the response body.',
@@ -1563,6 +1643,7 @@ export const node: TopicContent = {
         },
         {
           key: 'node-p15',
+          guideHeading: 'Using all cores',
           text: 'The server has 8 cores, and Node keeps one busy. How do you use the others, and what will not get faster?',
           explanation:
             'Start one copy per core, with containers, a process manager or `cluster`. Then eight times more requests fit in. But one request still runs on one core, so a slow calculation takes just as long. For that, you need worker threads or better code. And if the database is the limit, more copies only push it harder.',

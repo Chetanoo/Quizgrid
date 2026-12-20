@@ -75,16 +75,22 @@
 .table table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 16px;
-  line-height: 1.45;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
 .table th,
 .table td {
-  min-width: 130px;
-  padding: 12px 14px;
+  min-width: 92px;
+  padding: 10px;
   text-align: left;
   vertical-align: top;
+}
+
+/* The background of code looks the same as the table, so only its padding would be visible. */
+.text .table code {
+  padding: 0;
+  background: none;
 }
 
 .table th {
@@ -115,4 +121,17 @@
 
 .question details > :last-child:not(summary) {
   padding-bottom: 16px;
+}
+
+@media (min-width: 900px) {
+  .table table {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .table th,
+  .table td {
+    min-width: 130px;
+    padding: 12px 14px;
+  }
 }
