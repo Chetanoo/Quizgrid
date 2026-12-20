@@ -1,6 +1,8 @@
 import { Link } from 'react-router';
+import { LoadingPage } from '../components/LoadingPage.tsx';
 import { Page } from '../components/Page.tsx';
 import { Squares } from '../components/Squares.tsx';
+import { useSession } from '../session/session.api.ts';
 import { progressSquares, sumSections } from '../topics/progress.ts';
 import { useTopic } from '../topics/topics.api.ts';
 import styles from './HomePage.module.css';
@@ -10,12 +12,17 @@ import { UserBar } from './UserBar.tsx';
 const laterTopics = ['Node and Express', 'Databases', 'AI agents', 'Products and architecture'];
 
 export function HomePage() {
-  const { data: react } = useTopic('react');
-  const all = react && sumSections(react.sections);
+  const { data: react, error, refetch } = useTopic('react');
+  const { data: session } = useSession();
+
+  // Also keeps this page hidden from visitors who still have to log in.
+  if (!react) return <LoadingPage error={error} onRetry={() => void refetch()} />;
+
+  const all = sumSections(react.sections);
 
   return (
     <Page title="Choose a topic">
-      <UserBar />
+      <UserBar name={session?.name} />
       <h1 className={styles.title}>What do you want to practice?</h1>
 
       <div className={styles.topics}>
@@ -23,10 +30,10 @@ export function HomePage() {
           <span>
             <span className={styles.name}>React</span>
             <span className={styles.progress}>
-              {all ? `${all.total - all.fresh} of ${all.total} questions answered` : '\u00a0'}
+              {all.total - all.fresh} of {all.total} questions answered
             </span>
           </span>
-          {react && <Squares squares={react.sections.flatMap(progressSquares)} columns={15} />}
+          <Squares squares={react.sections.flatMap(progressSquares)} columns={15} />
         </Link>
 
         <ul className={styles.later}>

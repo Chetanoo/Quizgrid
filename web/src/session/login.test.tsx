@@ -42,6 +42,21 @@ test('asks for the password and then shows the page that was opened', async () =
   expect(app.address()).toBe('/tests/test-1?q=2');
 });
 
+test('a visitor without a login never sees the home page, not even for a moment', async () => {
+  serveLoggedOut();
+  const titles: (string | null)[] = [];
+  const observer = new MutationObserver(() => {
+    titles.push(...screen.queryAllByRole('heading').map((heading) => heading.textContent));
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  renderApp('/');
+  await screen.findByLabelText('Password');
+  observer.disconnect();
+
+  expect(new Set(titles)).toEqual(new Set(['Quizgrid']));
+});
+
 test('a login that ends during an exam loses no answers', async () => {
   serveTest(makeExam());
   const app = renderApp('/tests/test-1?q=1');

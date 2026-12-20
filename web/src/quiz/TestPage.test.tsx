@@ -1,8 +1,8 @@
 import type { TestResponse } from '@quizgrid/shared';
 import type { UserEvent } from '@testing-library/user-event';
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import { delay, http, HttpResponse } from 'msw';
-import { describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { makeExam, makeTest, server, serveTest } from '../test/fake-api.ts';
 import { renderApp } from '../test/render-app.tsx';
 
@@ -251,5 +251,63 @@ describe('leaving a running test', () => {
     await user.click(await link('New test'));
 
     expect(await heading('React')).toBeInTheDocument();
+  });
+
+  describe('with the Back button of Android', () => {
+    /** Like the browser: only the newest watcher gets the Back button, and it works once. */
+    let watchers: FakeCloseWatcher[] = [];
+    class FakeCloseWatcher {
+      onclose: (() => void) | null = null;
+      constructor() {
+        watchers.push(this);
+      }
+      destroy() {
+        watchers = watchers.filter((watcher) => watcher !== this);
+      }
+    }
+    function pressBack() {
+      const watcher = watchers.at(-1);
+      if (!watcher) throw new Error('The browser would go back');
+      act(() => {
+        watcher.destroy();
+        watcher.onclose?.();
+      });
+    }
+
+    beforeEach(() => {
+      watchers = [];
+      vi.stubGlobal('CloseWatcher', FakeCloseWatcher);
+      vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    });
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    test('asks without leaving the page, again and again', async () => {
+      const { user, address } = await openTest(makeTest());
+      expect(watchers).toHaveLength(0); // no answers yet: Back simply goes back
+      await answerWith(user, 'right one 1');
+
+      for (let time = 1; time <= 2; time += 1) {
+        pressBack();
+        expect(await screen.findByRole('dialog', { name: 'Leave this test?' })).toBeVisible();
+        expect(address()).toBe('/tests/test-1?q=1');
+        await user.click(await button('Stay'));
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      }
+    });
+
+    test('Leave goes to the topic page and does not ask twice', async () => {
+      const { user, address } = await openTest(makeTest());
+      await answerWith(user, 'right one 1');
+
+      pressBack();
+      await user.click(await button('Leave'));
+
+      expect(await heading('React')).toBeInTheDocument();
+      expect(address()).toBe('/topics/react');
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(watchers).toHaveLength(0);
+    });
   });
 });
