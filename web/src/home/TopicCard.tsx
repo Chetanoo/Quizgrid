@@ -15,8 +15,11 @@ export function TopicCard({ topic }: { topic: TopicSummary }) {
           {countCorrect(counts)} of {counts.total} questions correct
         </span>
       </span>
-      {/* 15 questions per section, so each row is one section. */}
-      <Squares squares={topic.sections.flatMap(progressSquares)} columns={15} />
+      {/* All sections of a topic have the same length, so each row is one section. */}
+      <Squares
+        squares={topic.sections.flatMap(progressSquares)}
+        columns={Math.max(...topic.sections.map(({ total }) => total))}
+      />
     </Link>
   );
 }

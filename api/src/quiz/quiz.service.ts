@@ -10,7 +10,8 @@ import * as repository from './quiz.repository.ts';
 
 // The rules of the quiz. This file knows nothing about Express and contains no SQL.
 
-export const TEST_LENGTH = { section: 15, mix: 20 };
+/** The most questions in one test. A section test takes the whole section: content.test.ts checks it. */
+export const TEST_LENGTH = { section: 16, mix: 20 };
 
 export async function startTest(
   db: Db,

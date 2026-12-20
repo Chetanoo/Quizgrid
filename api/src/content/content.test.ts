@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { TEST_LENGTH } from '../quiz/quiz.service.ts';
 import { topics } from './topics.ts';
 
 // Finds typing mistakes in the questions before they reach the database.
@@ -6,8 +7,19 @@ import { topics } from './topics.ts';
 describe.each(topics)('$name', ({ slug, sections }) => {
   const questions = sections.flatMap((section) => section.questions);
 
-  test('has five sections with 15 questions each', () => {
-    expect(sections.map((section) => section.questions.length)).toEqual([15, 15, 15, 15, 15]);
+  test('has five sections of the same length, with at least 15 questions each', () => {
+    const lengths = sections.map((section) => section.questions.length);
+    expect(lengths).toHaveLength(5);
+    // The home page draws one row of squares per section, so all rows need the same length.
+    expect(new Set(lengths).size, String(lengths)).toBe(1);
+    expect(lengths[0]).toBeGreaterThanOrEqual(15);
+  });
+
+  // Otherwise one question of the section would be missing in every test.
+  test('a whole section fits into one test', () => {
+    for (const { name, questions } of sections) {
+      expect(questions.length, name).toBeLessThanOrEqual(TEST_LENGTH.section);
+    }
   });
 
   test('every key is unique and starts with the topic', () => {
