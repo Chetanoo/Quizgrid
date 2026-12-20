@@ -191,7 +191,7 @@ export const agents: TopicContent = {
         {
           key: 'agents-j9',
           guideHeading: 'Tool calls',
-          text: 'The model “calls a tool”. Who really runs the code, and what goes back to the model?',
+          text: 'The model “calls” a function tool that you defined. Who really runs the code, and what goes back to the model?',
           explanation:
             'The model only writes a wish: the name of the tool and its arguments. Your code checks them, runs the function, and sends the result back as a new message. Then the model goes on. That’s good news for safety, because your code can always say no. Some providers also offer tools that run on their own servers, such as a web search.',
           options: [
@@ -215,7 +215,7 @@ export const agents: TopicContent = {
           guideHeading: 'The agent loop',
           text: 'Describe the loop of an agent. How does it know that it has finished?',
           explanation:
-            'Call the model, run the tools it asks for, add the results, call it again. If the model answers without asking for a tool, the loop ends. “The model thinks that it’s done” doesn’t mean that the task is done. So add your own limits for steps, time and money, and check the result where you can.',
+            'Call the model, run the tools it asks for, add the results, call it again. If the model answers without asking for a tool, the loop ends. Check the stop reason too: an answer cut off by the token limit isn’t finished. “The model thinks that it’s done” doesn’t mean that the task is done. So add your own limits for steps, time and money, and check the result where you can.',
           options: [
             {
               text: 'Call the model, run its tools, send back the results, repeat; it ends when the model asks for no more tools',
@@ -259,7 +259,7 @@ export const agents: TopicContent = {
           guideHeading: 'Answers for your code',
           text: 'Your code needs the answer as JSON. Why is “please answer in JSON” not enough, and what is better?',
           explanation:
-            'A request in the prompt works most of the time. Then one day, there is “Here is your JSON:” in front, or a field is missing, and `JSON.parse` fails. With structured output, the provider allows only tokens that fit your schema. The **form** is then safe, but not the **content**: a wrong number in the right field still fits.',
+            'A request in the prompt works most of the time. Then one day, there is “Here is your JSON:” in front, or a field is missing, and `JSON.parse` fails. With structured output, the provider allows only tokens that fit your schema. The **form** is then safe, but not the **content**: a wrong number in the right field still fits. And the model can still refuse, so handle that answer too.',
           options: [
             {
               text: 'The model writes JSON only in English; translate the question first, and then translate the fields back',
@@ -334,7 +334,7 @@ export const agents: TopicContent = {
               text: 'Training needs at least a billion documents; with fewer documents, the model forgets its own language again',
             },
             {
-              text: 'Facts change, and training is slow, has no sources and no permissions; a search at question time solves this',
+              text: 'Facts change, and training is slow, has no sources and no permissions; a search with permission filters solves it',
               isCorrect: true,
             },
             {
@@ -345,9 +345,9 @@ export const agents: TopicContent = {
         {
           key: 'agents-j16',
           guideHeading: 'Your server in between',
-          text: 'Your chat runs in the browser. Why must it call your own server and not the model directly?',
+          text: 'Your chat runs in the browser. Why does it call your own server, and not the model with your API key?',
           explanation:
-            'Everything in the browser belongs to the user. An API key in there can be copied in seconds, and somebody else spends your money. Your server keeps the key, checks who is asking, limits the number of requests, adds the system prompt and saves what happened. It can still stream the answer to the browser.',
+            'Everything in the browser belongs to the user. An API key in there can be copied in seconds, and somebody else spends your money. Your server keeps the key, checks who is asking, limits the number of requests, adds the system prompt and saves what happened. It can still stream the answer to the browser. For voice, some providers let your server hand out a token that lives only briefly, and the browser connects with it directly.',
           options: [
             {
               text: 'The browser can’t receive long texts; your server saves the answer as a file, which the browser then loads',
@@ -1155,7 +1155,7 @@ export const agents: TopicContent = {
           guideHeading: 'Going on after a crash',
           text: 'The server restarts after step 7 of 12. How does the agent go on without doing anything twice?',
           explanation:
-            'Save each finished step with its result, outside of the process. After the restart, load them and go on with step 8. The difficult moment is in between: the payment went out, but the result wasn’t saved. So give each action a fixed key, so that the other side recognizes a repetition. Tools for durable workflows do a lot of this for you.',
+            'Save each finished step with its result, outside of the process. After the restart, load them and go on with step 8. The difficult moment is in between: the payment went out, but the result wasn’t saved. So give each action a fixed key, save it before the first call, and let the other side recognize a repetition. Tools for durable workflows do a lot of this for you.',
           options: [
             {
               text: 'Save every step with its result, go on from the last one, and give each action a key against repetition',
@@ -1189,7 +1189,7 @@ export const agents: TopicContent = {
               text: '`grep` never, because it is an old tool; vectors are always better, also for the exact name of a function',
             },
             {
-              text: '`grep` for exact names and code, always current; vectors for meaning in many texts, but they need an index',
+              text: '`grep` for exact names and code, always current; vectors for meaning in many texts, with an index for speed',
               isCorrect: true,
             },
           ],
@@ -1307,7 +1307,7 @@ export const agents: TopicContent = {
         {
           key: 'agents-s19',
           guideHeading: 'Foreign MCP servers',
-          text: 'You want to connect an MCP server that you found on the internet. Which risks do you check first?',
+          text: 'You want to run an MCP server on your computer that you found on the internet. Which risks do you check first?',
           explanation:
             'A local server is a program with your rights: it can read your files. Its tool descriptions go straight into the context, so they can contain hidden orders (**tool poisoning**), and they can change after you agreed. Its results are foreign text too. So check who made it, read the code, pin the version, give it few rights, and notice when its tools change.',
           options: [
@@ -1455,7 +1455,7 @@ export const agents: TopicContent = {
               text: 'Build the index once per year; the model notices which of the documents have changed and corrects the answers',
             },
             {
-              text: 'Save a hash and the source for each chunk, update only changes, also delete, and build anew for a new model',
+              text: 'Save a hash and the source for each chunk, update only changes, also delete, rebuild for a new embedding model',
               isCorrect: true,
             },
             {
@@ -1559,7 +1559,7 @@ export const agents: TopicContent = {
           guideHeading: 'MCP without sessions',
           text: 'Since July 2026, MCP has no sessions any more. Where does the state live now, and what gets easier?',
           explanation:
-            'Before, client and server agreed on a session at the start, and all requests had to reach the same server. Now each request carries everything it needs, so any instance behind a normal load balancer can answer. If a tool needs a state, such as a basket, it returns an id, and the model sends it with the next call. Check each time that this user may use this id.',
+            'Before, client and server agreed on a session at the start, and all requests had to reach the same server. Now each request carries everything it needs, so any instance behind a normal load balancer can answer. If a tool needs a state, such as a basket, it keeps it in shared storage, not in the memory of one process, and returns an id, and the model sends it with the next call. Check each time that this user may use this id.',
           options: [
             {
               text: 'In the model, which keeps the connection open; the server can now forget the rights of the user',
@@ -1579,7 +1579,7 @@ export const agents: TopicContent = {
         {
           key: 'agents-a11',
           guideHeading: 'Login for an MCP server',
-          text: 'Your MCP server gives access to customer data. How does a user log in, and why must the server not pass the token on?',
+          text: 'Your remote MCP server, reached over HTTP, gives access to customer data. How does a user log in, and why must the server not pass the token on?',
           explanation:
             'The server checks tokens but doesn’t hand them out. A login service does this, with OAuth 2.1. Each token names the server that it’s made for, and your server must refuse all others. If it needs another API, it gets a token of its own for it. If it passed on the user’s token, the other side couldn’t tell who is really calling, and a stolen token would open many doors.',
           options: [
@@ -1985,7 +1985,7 @@ export const agents: TopicContent = {
           guideHeading: 'Batch jobs',
           text: 'When is a batch API the right choice, and what do you give up?',
           explanation:
-            'For work that nobody is waiting for: sorting old tickets, summaries for the night, a big run of evals. You send many requests at once and get the results later, usually within 24 hours, for about half the price. You give up speed and the order: match the results by your own id. Some requests can fail or expire, so check each one. It doesn’t fit an agent that needs each answer for its next step.',
+            'For work that nobody is waiting for: sorting old tickets, summaries for the night, a big run of evals. You send many requests at once and get the results later, usually within 24 hours, for about half the price at providers such as OpenAI and Anthropic. You give up speed and the order: match the results by your own id. Some requests can fail or expire, so check each one. It doesn’t fit an agent that needs each answer for its next step.',
           options: [
             {
               text: 'For many requests that can wait for hours; you pay about half, but get no quick answer and no fixed order',
@@ -2095,7 +2095,7 @@ export const agents: TopicContent = {
           guideHeading: 'Millions of vectors',
           text: 'Ten million vectors no longer fit into memory. What can you do?',
           explanation:
-            'Ten million vectors with 1,536 numbers of 4 bytes are 61 GB. With half the precision it’s 31 GB, with one bit per number 2 GB. The trick: search roughly with the small version, take 100 hits, and sort them again with the exact vectors. Many embedding models also offer shorter vectors. And ask first if you need all of them: old or doubled texts can often go.',
+            'Ten million vectors with 1,536 numbers of 4 bytes are 61 GB. With half the precision it’s 31 GB, with one bit per number 2 GB. The trick: search roughly with the small version, take 100 hits, and sort them again with the exact vectors. Keep the exact ones on disk: only the small copy has to fit into memory. Many embedding models also offer shorter vectors. And ask first if you need all of them: old or doubled texts can often go.',
           options: [
             {
               text: 'Store them in the context window of the model, because the provider pays for the memory that this needs',

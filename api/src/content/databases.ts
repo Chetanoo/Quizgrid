@@ -177,7 +177,7 @@ export const databases: TopicContent = {
               text: 'A rule that keeps the values in a column unique; with one everywhere, no value could repeat',
             },
             {
-              text: 'A sorted helper structure that finds rows quickly; each one needs space and makes writing slower',
+              text: 'A helper structure, usually a sorted tree, that finds rows fast; each needs space and slows writing',
               isCorrect: true,
             },
             {
@@ -257,7 +257,7 @@ export const databases: TopicContent = {
         {
           key: 'databases-j12',
           guideHeading: 'Counting and grouping',
-          text: 'You need the number of orders per customer. What does `group by` do, and which columns may stand in the `select`?',
+          text: 'You need the number of orders per customer from the `orders` table. What does `group by` do, and which columns may stand in the `select`?',
           explanation:
             'Ten orders become one row. So `status` makes no sense there: which of the ten should it show? Postgres refuses with an error instead of guessing. If you group by the primary key of a table, you may also select its other columns, because each group has only one value for them.',
           options: [
@@ -421,7 +421,7 @@ export const databases: TopicContent = {
           guideHeading: 'Sums that are too high',
           text: 'You join orders with their items and their payments, and the sum of the payments is too high. What happened?',
           explanation:
-            'Three items and two payments of one order make 3 × 2 = 6 rows, so each payment is added three times. `sum(distinct amount)` looks like a fix, but then two equal payments count as one. Calculate the sum for each order in a subquery, and join the finished numbers.',
+            'Three items and two payments of one order make 3 × 2 = 6 rows, so each payment is added three times. `sum(distinct amount)` looks like a fix, but then two equal payments count as one. Calculate the sum for each order in a subquery, and join the finished numbers. Do the same for the items, so that each side has one row per order.',
           options: [
             {
               text: 'The join also takes payments of other orders; add a `limit`, so that each order appears only once',
@@ -529,7 +529,7 @@ export const databases: TopicContent = {
         {
           key: 'databases-m8',
           guideHeading: 'Upsert',
-          text: 'Save a user’s setting: update it if it exists, insert it if not. Why is `select` first a weak solution, and what is better?',
+          text: 'Save a user’s setting in a table with `unique (user_id, name)`: update it if it exists, insert it if not. Why is `select` first a weak solution, and what is better?',
           explanation:
             '`on conflict` decides in one step, so no other request can come in between. It needs a primary key or a `unique` rule on these columns, here `(user_id, name)`, because that is how Postgres knows what a conflict is. In the `do update` part, `excluded` is the row that you wanted to insert.',
           options: [
@@ -595,7 +595,7 @@ export const databases: TopicContent = {
         {
           key: 'databases-m11',
           guideHeading: 'Deleting rows that others point to',
-          text: '`on delete cascade`, `restrict` or `set null`: choose for the lines of an order, a customer with invoices, and the author of a comment.',
+          text: '`on delete cascade`, `restrict` or `set null`: choose for the lines of an order, a customer whose invoices must be kept, and the author of a comment (`author_id` may be empty).',
           explanation:
             'The lines of an order make no sense without it, so they go too. Invoices must stay, so the database should refuse to delete the customer. A comment can stay without its author, shown as “deleted user”. `cascade` works silently and can run through many tables, so use it only for real parts of a thing.',
           options: [
@@ -617,7 +617,7 @@ export const databases: TopicContent = {
         {
           key: 'databases-m12',
           guideHeading: 'ACID',
-          text: 'What do the four letters of ACID promise? Give an example of what goes wrong without each one.',
+          text: 'What do the four letters of ACID promise?',
           explanation:
             '**Atomicity:** otherwise money leaves one account and never arrives. **Consistency:** otherwise a transaction leaves broken rules behind, such as an order without a user. **Isolation:** otherwise a report sees half of a transfer. **Durability:** otherwise a power cut loses what the user saw as saved.',
           options: [
@@ -661,7 +661,7 @@ export const databases: TopicContent = {
         {
           key: 'databases-m14',
           guideHeading: 'Migrations',
-          text: 'What is a migration, and why do you never edit one that has already run in production?',
+          text: 'What is a versioned migration, and why do you never edit one that has already run in production?',
           explanation:
             'A table in the database remembers which migrations have run. If you edit an old file, production skips it, but a new database gets the new text. From then on, your tests and production have different tables. Write a new migration that corrects the old one. As long as it has run only on your own computer, you may still edit it.',
           options: [
@@ -999,7 +999,7 @@ export const databases: TopicContent = {
         {
           key: 'databases-s13',
           guideHeading: 'The write-ahead log',
-          text: 'The server loses power one millisecond after `commit`. Why is the data still there after the restart?',
+          text: 'With default settings, the server loses power one millisecond after `commit`. Why is the data still there after the restart?',
           explanation:
             'This is the **write-ahead log** (WAL). Adding to the end of one file is much faster than changing many places in tables and indexes, which follow later. After a crash, Postgres repeats from the log what is missing in the tables. Replicas use the same log. If you set `synchronous_commit = off`, the last moments before a crash can be lost.',
           options: [
@@ -1067,7 +1067,7 @@ export const databases: TopicContent = {
           guideHeading: 'Row-level security',
           text: 'One forgotten condition shows a customer the data of another company. How does row-level security help, and who can still see everything?',
           explanation:
-            "A policy such as `tenant_id = current_setting('app.tenant_id')::int` works like a `where` that nobody can forget. Two traps: if your app connects as the owner of the table, it sees all rows until you set `force row level security`. And with a pool, set the company only for the current transaction, or the next request inherits it.",
+            "A policy such as `tenant_id = current_setting('app.tenant_id')::int` works like a `where` that nobody can forget. Superusers and roles with `bypassrls` skip all policies. Two traps: if your app connects as the owner of the table, it sees all rows until you set `force row level security`. And with a pool, set the company only for the current transaction, or the next request inherits it.",
           options: [
             {
               text: 'Postgres checks the result before it sends it; only the app itself sees everything, because it has the password',
@@ -1079,7 +1079,7 @@ export const databases: TopicContent = {
               text: 'Postgres gives each company a copy of the table; only somebody who reads the original table sees everything',
             },
             {
-              text: 'Postgres adds the condition to each query; superusers and, by default, the owner of the table see everything',
+              text: 'Postgres adds the condition to each query; superusers, `bypassrls` roles and, by default, the table owner see all',
               isCorrect: true,
             },
           ],
@@ -1359,7 +1359,7 @@ export const databases: TopicContent = {
         {
           key: 'databases-a13',
           guideHeading: 'Rights',
-          text: 'The app connects to the database as its owner, with all rights. What can go wrong, and which rights does it really need?',
+          text: 'The app connects as the role that owns all tables, with all rights. What can go wrong, and which rights does it really need?',
           explanation:
             'With SQL injection or a bug, an owner can lose everything, and a small role only what it can reach. Use two roles: one for the migrations, which owns the tables, and one for the app. Reports get a third one that only reads. There is a second reason: by default, row-level security doesn’t apply to the owner of a table.',
           options: [
@@ -1711,7 +1711,7 @@ export const databases: TopicContent = {
               text: 'When the table has a lot of columns; the others get only the columns that lie in the first partition',
             },
             {
-              text: 'When queries filter by the key, or when old parts are dropped at once; the others look into every partition',
+              text: 'When queries filter by the key, or when old parts are dropped at once; the others may scan every partition',
               isCorrect: true,
             },
           ],
@@ -1719,7 +1719,7 @@ export const databases: TopicContent = {
         {
           key: 'databases-p13',
           guideHeading: 'Finding expensive queries',
-          text: 'One query takes 3 seconds and runs once an hour. Another takes 5 ms and runs 2,000 times a second. Which do you improve first, and how do you find such queries?',
+          text: 'One query takes 3 seconds and runs once an hour. Another takes 5 ms and runs 2,000 times a second. Which do you improve first to reduce the total load on the database, and how do you find such queries?',
           explanation:
             '5 ms × 2,000 is 10 seconds of work in every second. The other query needs 3 seconds in an hour, and a log of slow queries would show only that one. `pg_stat_statements` counts the calls and the total time of each query. Faster isn’t the only way: maybe most of the 2,000 calls aren’t needed. If a person waits for the 3 seconds, that counts too.',
           options: [

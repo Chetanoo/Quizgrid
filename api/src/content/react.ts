@@ -60,7 +60,7 @@ export const react: TopicContent = {
         {
           key: 'react-j4',
           guideHeading: 'State is a snapshot',
-          text: 'One click handler calls `setCount(count + 1)` three times. How do you change it so the count goes up by 3?',
+          text: 'With `const [count, setCount] = useState(0)`, one click handler calls `setCount(count + 1)` three times. How do you change it so the count goes up by 3?',
           explanation:
             'An updater function receives the latest queued value, so three calls give 1, 2, 3. A timeout doesn’t help, because each callback still closes over the old `count` of 0. `setCount` returns nothing to await. Calling `setCount(count + 3)` once also works.',
           options: [
@@ -179,7 +179,7 @@ export const react: TopicContent = {
         {
           key: 'react-j11',
           guideHeading: 'Controlled and uncontrolled inputs',
-          text: 'What makes an input controlled, and when would you leave it uncontrolled?',
+          text: 'What makes a text input controlled, and when would you leave it uncontrolled?',
           explanation:
             'A controlled input takes its `value` from state, and `onChange` updates that state. An uncontrolled input keeps the value in the DOM, and you read it with a ref or `FormData`. Live validation and formatting are reasons to control it.',
           options: [
@@ -216,7 +216,7 @@ export const react: TopicContent = {
           guideHeading: 'What an effect is for',
           text: 'When does an effect run with no dependency array, with `[]`, and with `[id]`?',
           explanation:
-            'No array means “run after every render”. An empty array means “after mount only”. `[id]` runs after mount too, which people often forget. Effects never run before the first render, because the DOM isn’t there yet.',
+            'No array means “run after every render”: more exactly, after every render that reaches the screen. An empty array means “after mount only”. `[id]` runs after mount too, which people often forget. Effects never run before the first render, because the DOM isn’t there yet.',
           options: [
             { text: 'Never; once; on every render' },
             { text: 'Once; on every render; when `id` changes but not on mount' },
@@ -248,7 +248,7 @@ export const react: TopicContent = {
         {
           key: 'react-j15',
           guideHeading: 'Strict Mode runs effects twice',
-          text: 'In development your effect runs twice on mount. Is it a bug?',
+          text: 'In development, with `<StrictMode>` around the app, your effect runs twice on mount. Is it a bug?',
           explanation:
             'This happens only in development. If the second run breaks something, the cleanup is missing or incomplete. Fix the cleanup. Don’t block the second run with a ref, because that hides the real problem.',
           options: [
@@ -359,7 +359,7 @@ export const react: TopicContent = {
         {
           key: 'react-m6',
           guideHeading: 'memo, useMemo and useCallback',
-          text: 'What does `memo` compare, and why does passing `style={{ margin: 8 }}` defeat it?',
+          text: 'Without React Compiler: what does `memo` compare, and why does passing `style={{ margin: 8 }}` defeat it?',
           explanation:
             'The comparison is shallow: one `Object.is` check per prop. Two objects with the same content are still two different objects. Move the style outside the component or memoize it.',
           options: [
@@ -397,7 +397,7 @@ export const react: TopicContent = {
         {
           key: 'react-m8',
           guideHeading: 'Context',
-          text: 'A context provider gets `value={{ user, setUser }}` inline. What re-renders, when, and how do you reduce it?',
+          text: 'Without React Compiler, a context provider gets `value={{ user, setUser }}` inline. What re-renders, when, and how do you reduce it?',
           explanation:
             'The inline object is new on each render, so React sees a changed value and re-renders all readers. Context has no selectors: a component that needs only `setUser` re-renders too. That is why splitting data and setters helps.',
           options: [
@@ -435,7 +435,7 @@ export const react: TopicContent = {
         {
           key: 'react-m10',
           guideHeading: 'Custom hooks',
-          text: 'Two components call the same custom hook, `useCounter()`. Do they share the count?',
+          text: 'Two components call the same custom hook, `useCounter()`, which keeps the count in `useState`. Do they share the count?',
           explanation:
             'Calling a custom hook is like pasting its code into the component. Each component gets its own `useState`. To share the count, lift it up, or put it in context or a store.',
           options: [
@@ -466,7 +466,7 @@ export const react: TopicContent = {
             'It also misses its own errors and errors during server rendering. For event handlers, use try/catch and put the error into state. One exception: an error thrown inside `startTransition` from `useTransition` reaches the boundary.',
           options: [
             {
-              text: 'It catches errors in rendering and effects below it; it misses event handlers and async callbacks',
+              text: 'It catches errors in rendering and effects below it; it misses event handlers and `setTimeout` callbacks',
               isCorrect: true,
             },
             {
@@ -479,7 +479,7 @@ export const react: TopicContent = {
         {
           key: 'react-m13',
           guideHeading: 'lazy and Suspense',
-          text: 'What do `lazy` and `Suspense` do together? What does the user see while the code loads?',
+          text: 'What do `lazy` and `Suspense` do together? What does the user see while the code loads for the first time?',
           explanation:
             'The nearest `Suspense` above shows its `fallback` until the code arrives. `lazy` knows nothing about scrolling: it starts when React first renders the component. If the download fails, an error boundary handles it, not `Suspense`.',
           options: [
@@ -503,7 +503,7 @@ export const react: TopicContent = {
           guideHeading: 'Forms with Actions',
           text: 'What does `useActionState` return, and which handwritten form code does it replace?',
           explanation:
-            'It returns `[state, formAction, isPending]`. Your action gets the previous state and the `FormData`, and what it returns becomes the new state. Showing an optimistic value is the job of `useOptimistic`.',
+            'It returns `[state, formAction, isPending]`. Your action gets the previous state and the `FormData`, and what it returns becomes the new state. So return expected errors, such as a taken name: they become state. A thrown error goes to the nearest error boundary. Showing an optimistic value is the job of `useOptimistic`.',
           options: [
             {
               text: 'The form’s current field values, their errors, and a setter for each field; it replaces `useState` for each input',
@@ -647,7 +647,7 @@ export const react: TopicContent = {
         {
           key: 'react-s7',
           guideHeading: 'View Transitions',
-          text: 'You wrap a panel in `<ViewTransition>`, but toggling it with a plain `setState` animates nothing. Why?',
+          text: 'In React 19.3, you wrap a panel in `<ViewTransition>`, but toggling it with a plain `setState` animates nothing. Why?',
           explanation:
             'React animates updates that are marked as not urgent. A plain `setState` is urgent, so it applies at once. `<ViewTransition>` became stable in [React 19.3](https://react.dev/blog/2026/09/09/react-19-3) and uses the browser’s View Transition API, so no library is needed.',
           options: [
@@ -825,7 +825,7 @@ export const react: TopicContent = {
         {
           key: 'react-a1',
           guideHeading: 'Where state lives',
-          text: 'Pick a home for each: search filters, a modal’s open flag, the current user, a list of orders from the API.',
+          text: 'Pick a home for each: search filters that users share as links, a modal’s open flag, the current user that many components read, a list of orders from the API.',
           explanation:
             'Filters in the URL survive a refresh and can be shared. The modal flag matters only to its component. The user rarely changes and many components read it. Orders belong to the server, so they go in a query cache. One store for everything works, but you must then write caching and syncing yourself.',
           options: [
@@ -872,7 +872,7 @@ export const react: TopicContent = {
         {
           key: 'react-a4',
           guideHeading: 'Rendering strategies',
-          text: 'Choose a rendering strategy for a marketing page, a logged-in dashboard, and a catalogue of 100,000 product pages.',
+          text: 'Choose a rendering strategy for a marketing page that is the same for everyone, a logged-in dashboard, and a public catalogue of 100,000 product pages whose prices may be a few minutes old.',
           explanation:
             'The marketing page is the same for everyone, so build it once. The dashboard is personal and needs no SEO. For 100,000 products a full build is too slow, so build the popular ones and create the rest on first visit. SSG for a dashboard fails, because the content is different for each user.',
           options: [
@@ -1145,7 +1145,7 @@ export const react: TopicContent = {
           guideHeading: 'What triggers a re-render',
           text: 'What makes a component re-render? Is a prop change on its own one of the triggers?',
           explanation:
-            'By default a child renders whenever its parent renders, even with identical props. That surprises many people. Props matter only with `memo` or React Compiler, which let a child skip the render when nothing changed.',
+            'By default a child renders whenever its parent renders, even with identical props. That surprises many people. Props matter only with `memo` or React Compiler, which let a child skip the render when nothing changed. A store that the component reads with `useSyncExternalStore` counts like its own state.',
           options: [
             {
               text: 'Its own state, its parent’s render, or a context it reads; no, props change only because the parent rendered',
@@ -1161,7 +1161,7 @@ export const react: TopicContent = {
         {
           key: 'react-p5',
           guideHeading: 'Fix re-renders without memo',
-          text: 'Typing in a search box re-renders a heavy table next to it. Fix it without `memo`, in two different ways.',
+          text: 'Typing in a search box re-renders a heavy table next to it, although the table doesn’t use the typed text. Fix it without `memo`, in two different ways.',
           explanation:
             'In the first way, the state is below the shared parent, so the parent doesn’t render. In the second, the wrapper renders but receives the same table element, so React skips it. Debouncing a controlled input makes typing itself lag.',
           options: [
@@ -1249,7 +1249,7 @@ export const react: TopicContent = {
         {
           key: 'react-p10',
           guideHeading: 'INP: a click responds late',
-          text: 'INP is 480 ms when the user clicks a filter. How do you find the cause, and what are the fixes?',
+          text: 'A click on a filter takes 480 ms until the next frame, and it sets the INP of the page. How do you find the cause, and what are the fixes?',
           explanation:
             'INP has three parts: the wait before your handler starts, the handler and render, and the time to show the next frame. The recording shows which one is large. Often it is one huge render, so show the selected filter at once and update the list in a transition.',
           options: [
@@ -1321,7 +1321,7 @@ export const react: TopicContent = {
         {
           key: 'react-p14',
           guideHeading: 'Memory leaks',
-          text: 'The app gets slower after an hour of use without a reload. What do you suspect, and how do you confirm it?',
+          text: 'The app gets slower after an hour of use without a reload. A fresh tab is fast again, with the same data. What do you suspect, and how do you confirm it?',
           explanation:
             '“Slower over time” points to something that only grows. Take a heap snapshot, repeat one action ten times, take another, and compare. Objects that grew by ten are the leak. The usual fix is a missing effect cleanup or a limit on a cache.',
           options: [

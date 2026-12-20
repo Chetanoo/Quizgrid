@@ -83,7 +83,7 @@ export const node: TopicContent = {
               text: '`import` is TypeScript syntax, `require` is plain JavaScript; the settings in your `tsconfig.json` file decide',
             },
             {
-              text: '`import` is for ES modules, `require` for CommonJS; the file extension or `"type"` in `package.json` decides',
+              text: '`import` is for ES modules, `require` for CommonJS; the extension, `"type"` in `package.json`, or the syntax decides',
               isCorrect: true,
             },
             {
@@ -185,7 +185,7 @@ export const node: TopicContent = {
         {
           key: 'node-j9',
           guideHeading: 'Reading the request',
-          text: 'A `POST` handler reads `req.body` and gets `undefined`, although the client sends JSON. What is missing?',
+          text: 'A `POST` handler reads `req.body` and gets `undefined`, although the client sends JSON with `Content-Type: application/json`. What is missing?',
           explanation:
             'Express doesn’t read the body by itself. `express.json()` reads it, parses it and puts the result into `req.body`. It must be registered before the routes. It also looks at the header: without `Content-Type: application/json`, it skips the request.',
           options: [
@@ -238,7 +238,7 @@ export const node: TopicContent = {
           guideHeading: 'Methods and idempotency',
           text: 'What is the difference between `POST`, `PUT` and `PATCH`? Which of them can a client safely repeat?',
           explanation:
-            'Sending the same `PUT` twice leaves the same result, so a client can repeat it after a timeout. That’s called **idempotent**. A repeated `POST` can create a second record. `PATCH` depends: “set the name to Ann” is safe to repeat, “add 1 to the counter” is not.',
+            'Sending the same `PUT` twice leaves the same result, so a client can repeat it after a timeout. That’s called **idempotent**. A repeated `POST` can create a second record. `PATCH` depends: “set the name to Ann” is safe to repeat, “add 1 to the counter” is not. The names are rough: `POST` can do more than create, and `PUT` can also create a record at an address the client chooses.',
           options: [
             {
               text: '`POST` creates, `PUT` replaces, `PATCH` changes a part; `PUT` is safe to repeat',
@@ -302,7 +302,7 @@ export const node: TopicContent = {
         {
           key: 'node-j15',
           guideHeading: 'CORS',
-          text: 'A page on `localhost:5173` gets a CORS error from the API on `localhost:3000`. Who blocks the request, and how do you fix it?',
+          text: 'A page on `localhost:5173` gets a CORS error from the API on `localhost:3000`. Who stops the page from reading the answer, and how do you fix it?',
           explanation:
             'Another port is another **origin**. The browser protects the user: it doesn’t let a page read answers from other origins unless the API allows it with `Access-Control-Allow-Origin`. The server may even have done the work already. In `curl` there is no error, because only browsers check this.',
           options: [
@@ -332,7 +332,7 @@ export const node: TopicContent = {
         {
           key: 'node-m1',
           guideHeading: 'Microtasks, timers and setImmediate',
-          text: '`process.nextTick`, a promise callback, `setTimeout(fn, 0)` and `setImmediate`: which run first, and which order is not guaranteed?',
+          text: 'At the top level of a CommonJS file, you schedule `process.nextTick`, a promise callback, `setTimeout(fn, 0)` and `setImmediate`. Which run first, and which order is not guaranteed?',
           explanation:
             'Node empties the queues of `nextTick` and promises before it goes on with the event loop. In a CommonJS file `nextTick` comes first. In an ES module the first promise callback can come before it. From the main script, a timer of 0 ms and `setImmediate` can swap, depending on how fast the process started. Inside a file callback, `setImmediate` is always first.',
           options: [
@@ -356,7 +356,7 @@ export const node: TopicContent = {
           guideHeading: 'Running many calls',
           text: 'You call an API for 1,000 users. What is wrong with `await` in a loop, what is wrong with one big `Promise.all`, and what do you do instead?',
           explanation:
-            'In a loop, the second call starts after the first one ends: at 100 ms each, that’s 100 seconds. `Promise.all` starts all 1,000 at once, and the other side may block you or break. With a limit of 10, it takes about 10 seconds. Packages such as `p-limit` do this, or you work through the list in groups.',
+            'In a loop, the second call starts after the first one ends: at 100 ms each, that’s 100 seconds. `Promise.all` starts all 1,000 at once, and the other side may block you or break. Strictly, `map` starts the calls, and `Promise.all` only waits for them. With a limit of 10, it takes about 10 seconds. Packages such as `p-limit` do this, or you work through the list in groups.',
           options: [
             {
               text: 'The loop needs too much memory; `Promise.all` works for 100 promises at most; use 10 groups of 100 at once',
@@ -544,7 +544,7 @@ export const node: TopicContent = {
           guideHeading: 'Sessions and cookies',
           text: 'How does a login with a session cookie work? Which cookie flags do you set, and what does each one stop?',
           explanation:
-            'After the login, the server saves a session and sends its random id in a cookie. The browser sends it with every request, and the server looks it up. `HttpOnly` keeps it away from injected scripts, `Secure` from unencrypted connections, and `SameSite` from requests that other websites start (CSRF).',
+            'After the login, the server saves a session and sends its random id in a cookie. The browser sends it with every request, and the server looks it up. `HttpOnly` keeps injected scripts from reading it, `Secure` keeps it off unencrypted connections, and `SameSite` keeps it out of requests that other websites start (CSRF). Set it explicitly: `Lax` still sends it when a user follows a link to you, `Strict` doesn’t.',
           options: [
             {
               text: 'The cookie holds a random id of a saved session; `HttpOnly` stops scripts, `Secure` plain HTTP, `SameSite` other sites',
@@ -662,7 +662,7 @@ export const node: TopicContent = {
           guideHeading: 'Phases of the event loop',
           text: 'Walk through the phases of the event loop. When do promise callbacks run between them?',
           explanation:
-            'The main phases are timers, then poll (finished I/O, such as files and sockets), then check (`setImmediate`), then close callbacks. Promise callbacks are not a phase. Node empties their queue after every single callback. So a promise chain that never ends keeps the loop from ever reaching the next phase.',
+            'The main phases are timers, then poll (finished I/O, such as files and sockets), then check (`setImmediate`), then close callbacks. Promise callbacks are not a phase. Node empties their queue each time a callback returns to it. Two listeners of one `emit` still run one after the other, because together they are one call. So a promise chain that never ends keeps the loop from ever reaching the next phase.',
           options: [
             {
               text: 'Promise callbacks, timers, finished I/O; each phase runs one callback and then goes on to the next',
@@ -671,7 +671,7 @@ export const node: TopicContent = {
               text: 'Finished I/O first, then everything else by age; promise callbacks run when the loop has no other work',
             },
             {
-              text: 'Timers, finished I/O, `setImmediate`, close events; promise callbacks run after every single callback',
+              text: 'Timers, finished I/O, `setImmediate`, close events; promise callbacks run whenever a callback returns to Node',
               isCorrect: true,
             },
             {
@@ -882,7 +882,7 @@ export const node: TopicContent = {
           guideHeading: 'Idempotency keys',
           text: 'A client retries a payment after a timeout. How do you make sure the card is charged once?',
           explanation:
-            'After a timeout, the client can’t know if the first request arrived. So it sends the same **idempotency key** with every attempt. The server stores the key with a unique rule, in the same transaction as the payment. If the key is known, it returns the first result. Disabling the button doesn’t help against a retry of the network.',
+            'After a timeout, the client can’t know if the first request arrived. So it sends the same **idempotency key** with every attempt. The server stores the key with a unique rule, in the same transaction as the payment. If the key is known, it returns the first result. Pass the key on to the card provider too: if you crash after the charge but before you saved it, the provider recognizes the repeat. Disabling the button doesn’t help against a retry of the network.',
           options: [
             {
               text: 'The client sends the same unique key with each attempt; the server stores it and returns the first result',
@@ -904,7 +904,7 @@ export const node: TopicContent = {
           guideHeading: 'Cancelling work',
           text: 'The user closes the tab while a slow report is being built. How do you stop the work?',
           explanation:
-            'Node doesn’t stop your handler by itself. `res` emits `close` when the connection ends, also before you are done. Connect it to an `AbortController` and pass its `signal` to `fetch`, streams and timers. In your own loops, check `signal.aborted`. A database query usually needs its own way to be cancelled.',
+            'Node doesn’t stop your handler by itself. `res` emits `close` when the connection ends, also before you are done, and after a normal answer too. So abort only if `res.writableFinished` is false. Connect it to an `AbortController` and pass its `signal` to `fetch`, streams and timers. In your own loops, check `signal.aborted`. A database query usually needs its own way to be cancelled.',
           options: [
             {
               text: 'Nothing to do: Node stops the handler at its next `await` as soon as the connection is closed',
@@ -948,7 +948,7 @@ export const node: TopicContent = {
           guideHeading: 'ES modules in CommonJS',
           text: 'An old CommonJS service needs a package that ships only ES modules. What works today, and when does it still fail?',
           explanation:
-            'For years, this was the error `ERR_REQUIRE_ESM`. Current Node versions can load ES modules with `require`. But `require` must return at once, so it can’t wait for a module that uses `await` at its top level. Then you get `ERR_REQUIRE_ASYNC_MODULE`. `await import()` works in both cases.',
+            'For years, this was the error `ERR_REQUIRE_ESM`. Current Node versions can load ES modules with `require`. But `require` must return at once, so it can’t wait for a module that uses `await` at its top level. That also counts for any module it imports. Then you get `ERR_REQUIRE_ASYNC_MODULE`. `await import()` works in both cases.',
           options: [
             {
               text: 'Nothing works without a change; the whole service must first move to ES modules in one step',
@@ -1196,7 +1196,7 @@ export const node: TopicContent = {
         {
           key: 'node-a10',
           guideHeading: 'Real-time updates',
-          text: 'WebSockets, Server-Sent Events or polling: choose for a chat, a live price board, and a report that takes two minutes.',
+          text: 'WebSockets, Server-Sent Events or polling: choose for a chat, a price board that changes every second, and a report that takes two minutes.',
           explanation:
             'In a chat, both sides send all the time, so WebSockets fit. A price board only receives. SSE is plain HTTP and reconnects by itself. For the report, start a job, return its id and let the client ask every few seconds. Polling is simple and works everywhere, so it’s a good first choice when a few seconds don’t matter.',
           options: [
@@ -1284,7 +1284,7 @@ export const node: TopicContent = {
         {
           key: 'node-a14',
           guideHeading: 'TypeScript without a build step',
-          text: 'Node can run `.ts` files directly. When would you drop the build step, and what do you give up?',
+          text: 'Node can run `.ts` files directly, without any flags. When would you drop the build step, and what do you give up?',
           explanation:
             "Node only removes the types and runs the rest. It never checks them, so `const n: number = 'text'` runs without a word, and you still need `tsc --noEmit` in CI. Syntax that creates code, such as `enum`, doesn’t work. It’s great for scripts and many services. Packages for others should still contain JavaScript.",
           options: [
@@ -1435,7 +1435,7 @@ export const node: TopicContent = {
               text: 'It reuses open connections; ten times 100 is ideal, because then no request ever waits for a connection',
             },
             {
-              text: 'It reuses open connections; ten times 100 is more than Postgres allows by default, so connections fail',
+              text: 'It reuses open connections; ten times 100 is more than Postgres allows by default, so at a peak they fail',
               isCorrect: true,
             },
             {
@@ -1512,7 +1512,7 @@ export const node: TopicContent = {
         {
           key: 'node-p9',
           guideHeading: 'Flame graphs',
-          text: 'You open a flame graph of a slow service. What does a wide block mean, and what do you do next?',
+          text: 'You open a CPU flame graph of a slow service. What does a wide block mean, and what do you do next?',
           explanation:
             'The width shows how much processor time a function used, together with everything it calls. The order from left to right is not time. Look for wide blocks that have nothing above them: there the work really happens. A flame graph doesn’t show waiting. If the service is slow but the graph is almost empty, look at the database instead.',
           options: [
