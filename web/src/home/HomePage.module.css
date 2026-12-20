@@ -5,44 +5,14 @@
   text-wrap: balance;
 }
 
-.topics {
-  display: grid;
-  gap: 8px;
-}
-
-.topic {
-  --square-gap: 4px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 20px;
-  border: 2px solid transparent;
-  border-radius: 16px;
-  background: var(--raised);
-  text-decoration: none;
-}
-
-@media (hover: hover) {
-  .topic:hover {
-    border-color: var(--muted);
-  }
-}
-
-.name {
-  display: block;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.progress {
-  color: var(--muted);
-}
-
+.topics,
 .later {
   display: grid;
   gap: 8px;
+}
+
+.later {
+  margin-top: -16px;
 }
 
 .later li {
@@ -58,7 +28,8 @@
   font-weight: 600;
 }
 
-.later .progress {
+.hint {
+  color: var(--muted);
   font-size: 16px;
   font-weight: 400;
 }
@@ -69,19 +40,18 @@
     font-size: 60px;
   }
 
-  .topics {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  .topics,
+  .later {
     gap: 16px;
   }
 
-  .topic {
-    --square-gap: 7px;
-    gap: 48px;
-    padding: 32px;
+  .topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .name {
-    font-size: 40px;
+  .later {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: -8px;
   }
 
   .later li {

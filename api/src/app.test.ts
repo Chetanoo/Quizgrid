@@ -5,10 +5,12 @@ import type {
   TestQuestion,
   TestResponse,
   TopicResponse,
+  TopicSummary,
 } from '@quizgrid/shared';
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 import { createApp } from './app.ts';
+import { node } from './content/node.ts';
 import { react } from './content/react.ts';
 import type { Db } from './db/db.ts';
 import { seedTopic } from './db/seed.ts';
@@ -25,6 +27,7 @@ let me: ReturnType<typeof request.agent>;
 beforeAll(async () => {
   db = await createTestDb();
   await seedTopic(db, react);
+  await seedTopic(db, node);
   app = createApp(db);
 });
 
@@ -115,6 +118,19 @@ describe('topic', () => {
     for (const section of topic.sections) {
       expect(section).toMatchObject({ total: 15, fresh: 15, mistakes: 0 });
     }
+  });
+
+  test('the list has all topics, each with its own numbers', async () => {
+    const quiz = await startOk('Junior');
+    const question = quiz.questions[0]!;
+    await answer(quiz.id, question.id, wrong(question));
+
+    const { body } = (await me.get('/api/topics').expect(200)) as { body: TopicSummary[] };
+
+    expect(body.map(({ slug }) => slug)).toEqual(['react', 'node']);
+    expect(body.map(({ sections }) => sections.length)).toEqual([5, 5]);
+    expect(body[0]!.sections[0]).toMatchObject({ name: 'Junior', fresh: 14, mistakes: 1 });
+    expect(body[1]!.sections[0]).toMatchObject({ name: 'Junior', fresh: 15, mistakes: 0 });
   });
 
   test('an unknown topic gives 404', async () => {
