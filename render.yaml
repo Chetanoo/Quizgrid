@@ -10,7 +10,8 @@ services:
     # --include=dev, because NODE_ENV=production would leave out TypeScript and Vite.
     # If a migration fails, the build fails, and the old version stays online.
     buildCommand: npm ci --include=dev && npm run build && npm run db:setup
-    startCommand: npm start
+    # Not "npm start": npm would get the stop signal of Render and not pass it on to our server.
+    startCommand: node api/dist/server.js
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
