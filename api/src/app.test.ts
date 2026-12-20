@@ -13,6 +13,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 import { createApp } from './app.ts';
 import { agents } from './content/agents.ts';
 import { databases } from './content/databases.ts';
+import { nextjs } from './content/nextjs.ts';
 import { node } from './content/node.ts';
 import { react } from './content/react.ts';
 import type { TopicContent } from './content/types.ts';
@@ -34,6 +35,7 @@ beforeAll(async () => {
   await seedTopic(db, withoutGuides(node));
   await seedTopic(db, databases);
   await seedTopic(db, agents);
+  await seedTopic(db, nextjs);
   app = createApp(db);
 });
 
@@ -143,8 +145,14 @@ describe('topic', () => {
 
     const { body } = (await me.get('/api/topics').expect(200)) as { body: TopicSummary[] };
 
-    expect(body.map(({ slug }) => slug)).toEqual(['react', 'node', 'databases', 'agents']);
-    expect(body.map(({ sections }) => sections.length)).toEqual([5, 5, 5, 5]);
+    expect(body.map(({ slug }) => slug)).toEqual([
+      'react',
+      'node',
+      'databases',
+      'agents',
+      'nextjs',
+    ]);
+    expect(body.map(({ sections }) => sections.length)).toEqual([5, 5, 5, 5, 5]);
     expect(body[0]!.sections[0]).toMatchObject({ name: 'Junior', fresh: 14, mistakes: 1 });
     expect(body[1]!.sections[0]).toMatchObject({ name: 'Junior', fresh: 15, mistakes: 0 });
   });
