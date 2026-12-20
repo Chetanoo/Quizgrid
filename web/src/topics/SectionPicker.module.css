@@ -23,14 +23,8 @@
 }
 
 .section:has(:checked) {
-  --square-color: #ffffff;
   background: var(--accent-selected);
   color: #ffffff;
-}
-
-/* The squares of the mix keep the colors of their sections. */
-.section[data-color='mix'] {
-  --square-color: initial;
 }
 
 .name {
@@ -48,7 +42,7 @@
   grid-row: 1 / span 2;
 }
 
-.fresh {
+.correct {
   font-size: 15px;
 }
 
@@ -91,7 +85,7 @@
     margin-top: auto;
   }
 
-  .fresh {
+  .correct {
     margin-top: 4px;
     font-size: 16px;
     font-weight: 600;

@@ -3,12 +3,19 @@
   gap: var(--square-gap, 4px);
 }
 
+/* Fresh: only a border. */
 .square {
   aspect-ratio: 1;
-  border: 2px solid var(--square-color, var(--accent));
+  border: 2px solid var(--accent);
   border-radius: 24%;
 }
 
-.square[data-filled='true'] {
-  background: var(--square-color, var(--accent));
+.square[data-status='correct'] {
+  background: var(--accent);
+}
+
+/* No border, so it looks different from a fresh one also without seeing the color. */
+.square[data-status='mistake'] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--accent) 42%, transparent) border-box;
 }

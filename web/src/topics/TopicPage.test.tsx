@@ -1,5 +1,5 @@
 import type { StartTestRequest, TopicResponse } from '@quizgrid/shared';
-import { cleanup, screen } from '@testing-library/react';
+import { cleanup, screen, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, test } from 'vitest';
 import { useExamAnswersStore } from '../quiz/exam-answers.ts';
@@ -15,7 +15,7 @@ test('from the home page to the first question', async () => {
     }),
   );
   const { user, address } = renderApp('/');
-  expect(await screen.findByText('25 of 30 questions answered')).toBeInTheDocument();
+  expect(await screen.findByText('23 of 30 questions correct')).toBeInTheDocument();
 
   await user.click(screen.getByRole('link', { name: /React/ }));
   await user.click(await screen.findByRole('radio', { name: /Fresh/ }));
@@ -24,6 +24,19 @@ test('from the home page to the first question', async () => {
   expect(await screen.findByRole('heading', { name: 'What does useState return?' })).toBeVisible();
   expect(address()).toBe('/tests/test-1?q=1');
   expect(bodies).toEqual([{ topicId: 1, sectionId: 1, source: 'fresh', mode: 'practice' }]);
+});
+
+test('progress counts only correct answers', async () => {
+  renderApp('/topics/react');
+
+  const summary = within(await screen.findByRole('list', { name: 'Your progress' }));
+  expect(summary.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+    '23 of 30 correct',
+    '2 to retry',
+    '5 fresh',
+  ]);
+  expect(screen.getByRole('radio', { name: /Junior.*8 of 15 correct/ })).toBeInTheDocument();
+  expect(screen.getByRole('radio', { name: /Mix.*23 of 30 correct/ })).toBeInTheDocument();
 });
 
 test('starts an exam when this mode is selected', async () => {

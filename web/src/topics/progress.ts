@@ -8,22 +8,40 @@ export function sumSections(sections: Counts[]): Counts {
   return { total: sum('total'), fresh: sum('fresh'), mistakes: sum('mistakes') };
 }
 
-/** One square per question. The answered ones are filled. */
-export function progressSquares(section: Counts & { color: string }): Square[] {
-  const answered = section.total - section.fresh;
-  return Array.from({ length: section.total }, (_, index) => ({
-    filled: index < answered,
-    color: section.color,
-  }));
+/** Progress means "I got it right". Having seen a question is not enough. */
+export function countCorrect({ total, fresh, mistakes }: Counts): number {
+  return total - fresh - mistakes;
 }
 
-/** A mix has too many questions for one square each, so 15 squares show the share. */
-export function mixSquares(sections: SectionSummary[]): Square[] {
-  const length = 15;
-  const { total, fresh } = sumSections(sections);
-  const filled = total === 0 ? 0 : Math.round(((total - fresh) / total) * length);
+/** One square per question: first the correct ones, then the mistakes, then the fresh ones. */
+export function progressSquares(section: Counts & { color: string }): Square[] {
+  const correct = countCorrect(section);
+  const seen = correct + section.mistakes;
+  return makeSquares(section.total, correct, seen, section.color);
+}
+
+const MIX_ROWS = 3;
+
+/**
+ * A mix has too many questions for one square each. So each section gets a column with 3 squares.
+ * The numbers are rounded down: the last square is full only when the whole section is correct.
+ */
+export function mixSquares(sections: (Counts & { color: string })[]): Square[] {
+  const columns = sections.map((section) => {
+    const share = (count: number) => Math.floor((count * MIX_ROWS) / section.total);
+    const correct = countCorrect(section);
+    return makeSquares(MIX_ROWS, share(correct), share(correct + section.mistakes), section.color);
+  });
+
+  // The grid is filled row by row: first the top square of every column, then the next ones.
+  return Array.from({ length: MIX_ROWS }, (_, row) =>
+    columns.flatMap((column) => column[row] ?? []),
+  ).flat();
+}
+
+function makeSquares(length: number, correct: number, seen: number, color: string): Square[] {
   return Array.from({ length }, (_, index) => ({
-    filled: index < filled,
-    color: sections[index % sections.length]?.color ?? 'mix',
+    status: index < correct ? 'correct' : index < seen ? 'mistake' : 'fresh',
+    color,
   }));
 }

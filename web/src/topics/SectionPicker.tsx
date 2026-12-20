@@ -1,6 +1,6 @@
 import type { SectionSummary } from '@quizgrid/shared';
-import { Squares, type Square } from '../components/Squares.tsx';
-import { mixSquares, progressSquares, sumSections } from './progress.ts';
+import { Squares } from '../components/Squares.tsx';
+import { countCorrect, mixSquares, progressSquares, sumSections } from './progress.ts';
 import { RadioCard } from './RadioCard.tsx';
 import styles from './SectionPicker.module.css';
 
@@ -18,17 +18,18 @@ export function SectionPicker({ sections, selectedId, onSelect }: Props) {
       name: section.name,
       description: section.description,
       color: section.color,
-      fresh: section.fresh,
-      // Without a color, a square takes the color of the card, also when the card is selected.
-      squares: progressSquares(section).map(({ filled }): Square => ({ filled })),
+      counts: section,
+      squares: progressSquares(section),
+      columns: 5,
     })),
     {
       id: null,
       name: 'Mix',
       description: 'Random questions from all levels',
       color: 'mix',
-      fresh: sumSections(sections).fresh,
+      counts: sumSections(sections),
       squares: mixSquares(sections),
+      columns: sections.length,
     },
   ];
 
@@ -48,10 +49,10 @@ export function SectionPicker({ sections, selectedId, onSelect }: Props) {
             <span className={styles.name}>{card.name}</span>
             <span className={styles.description}>{card.description}</span>
             <span className={styles.squares}>
-              <Squares squares={card.squares} columns={5} />
+              <Squares squares={card.squares} columns={card.columns} />
             </span>
-            <span className={styles.fresh}>
-              {card.fresh > 0 ? `${card.fresh} fresh` : 'All answered'}
+            <span className={styles.correct}>
+              {countCorrect(card.counts)} of {card.counts.total} correct
             </span>
           </RadioCard>
         ))}
