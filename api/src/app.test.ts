@@ -13,6 +13,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 import { createApp } from './app.ts';
 import { node } from './content/node.ts';
 import { react } from './content/react.ts';
+import type { TopicContent } from './content/types.ts';
 import type { Db } from './db/db.ts';
 import { seedTopic } from './db/seed.ts';
 import { createTestDb } from './db/test-db.ts';
@@ -28,7 +29,7 @@ let me: ReturnType<typeof request.agent>;
 beforeAll(async () => {
   db = await createTestDb();
   await seedTopic(db, react);
-  await seedTopic(db, node);
+  await seedTopic(db, withoutGuides(node));
   app = createApp(db);
 });
 
@@ -44,6 +45,16 @@ beforeEach(async () => {
 afterAll(async () => {
   await db.close();
 });
+
+/** A topic whose guides are not written yet, like every new topic at the start. */
+function withoutGuides(topic: TopicContent): TopicContent {
+  const copy = structuredClone(topic);
+  for (const section of copy.sections) {
+    delete section.guide;
+    for (const question of section.questions) delete question.guideHeading;
+  }
+  return copy;
+}
 
 // --- Helpers: each one is a step that the user does in the app.
 
