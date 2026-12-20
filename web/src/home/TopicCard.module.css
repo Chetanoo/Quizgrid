@@ -1,0 +1,41 @@
+.card {
+  --square-gap: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: var(--raised);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--muted);
+  }
+}
+
+.name {
+  display: block;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.progress {
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .card {
+    --square-gap: 6px;
+    gap: 36px;
+    padding: 28px;
+  }
+
+  .name {
+    font-size: 36px;
+  }
+}

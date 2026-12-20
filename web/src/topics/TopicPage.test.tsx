@@ -16,6 +16,7 @@ test('from the home page to the first question', async () => {
   );
   const { user, address } = renderApp('/');
   expect(await screen.findByText('23 of 30 questions correct')).toBeInTheDocument();
+  expect(screen.getByText('0 of 15 questions correct')).toBeInTheDocument();
 
   await user.click(screen.getByRole('link', { name: /React/ }));
   await user.click(await screen.findByRole('radio', { name: /Fresh/ }));

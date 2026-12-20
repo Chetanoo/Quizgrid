@@ -21,12 +21,16 @@ export interface SessionResponse {
   name: string;
 }
 
-/** GET /api/topics/:slug */
-export interface TopicResponse {
+/** GET /api/topics */
+export interface TopicSummary {
   id: number;
   slug: string;
   name: string;
   sections: SectionSummary[];
+}
+
+/** GET /api/topics/:slug */
+export interface TopicResponse extends TopicSummary {
   /** How many questions a test has at most */
   testLength: { section: number; mix: number };
   /** The newest test of this user, if it is not finished */

@@ -9,24 +9,35 @@ export async function findTopic(db: Queryable, slug: string) {
   return topic ?? null;
 }
 
-export function listSections(
+export function listTopics(db: Queryable) {
+  return db.query<{ id: number; slug: string; name: string }>(
+    'select id, slug, name from topics order by id',
+  );
+}
+
+/** The sections of some topics, with one query for all of them. */
+export async function listSections(
   db: Queryable,
-  topicId: number,
+  topicIds: number[],
   userId: number,
-): Promise<SectionSummary[]> {
-  return db.query<SectionSummary>(
-    `select s.id, s.name, s.description, s.color,
+): Promise<Map<number, SectionSummary[]>> {
+  const rows = await db.query<SectionSummary & { topic_id: number }>(
+    `select s.topic_id, s.id, s.name, s.description, s.color,
             count(q.id)::int                                          as total,
             count(q.id) filter (where la.question_id is null)::int    as fresh,
             count(q.id) filter (where la.is_correct = false)::int     as mistakes
      from sections s
      left join questions q       on q.section_id = s.id and q.retired_at is null
      left join latest_answers la on la.question_id = q.id and la.user_id = $2
-     where s.topic_id = $1
+     where s.topic_id = any($1)
      group by s.id
      order by s.position`,
-    [topicId, userId],
+    [topicIds, userId],
   );
+
+  const byTopic = new Map<number, SectionSummary[]>(topicIds.map((id) => [id, []]));
+  for (const { topic_id, ...section } of rows) byTopic.get(topic_id)?.push(section);
+  return byTopic;
 }
 
 /**

@@ -5,6 +5,7 @@ import type {
   TestQuestion,
   TestResponse,
   TopicResponse,
+  TopicSummary,
 } from '@quizgrid/shared';
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
@@ -24,6 +25,13 @@ export const topic: TopicResponse = {
     makeSection({ id: 1, name: 'Junior', color: 'blue', fresh: 5, mistakes: 2 }),
     makeSection({ id: 2, name: 'Mid', color: 'teal', fresh: 0, mistakes: 0 }),
   ],
+};
+
+const otherTopic: TopicSummary = {
+  id: 2,
+  slug: 'node',
+  name: 'Node',
+  sections: [makeSection({ id: 3, name: 'Junior', color: 'blue', fresh: 15, mistakes: 0 })],
 };
 
 function makeSection(section: Omit<SectionSummary, 'description' | 'total'>): SectionSummary {
@@ -125,5 +133,6 @@ export function serveTest(test: TestResponse) {
 
 export const server = setupServer(
   http.get('/api/session', () => HttpResponse.json({ name: 'Anna' })),
+  http.get('/api/topics', () => HttpResponse.json([topic, otherTopic])),
   http.get('/api/topics/react', () => HttpResponse.json(topic)),
 );
