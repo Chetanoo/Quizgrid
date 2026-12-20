@@ -1,3 +1,4 @@
+import { readGuide } from './guides.ts';
 import type { TopicContent } from './types.ts';
 
 // Texts use inline Markdown: `code`, **bold** and [links](https://example.com).
@@ -9,6 +10,7 @@ export const react: TopicContent = {
       name: 'Junior',
       description: 'Components, state, lists, first effects',
       color: 'blue',
+      guide: readGuide('react/junior'),
       questions: [
         {
           key: 'react-j1',
@@ -250,6 +252,7 @@ export const react: TopicContent = {
       name: 'Mid',
       description: 'Hooks, context, forms, testing',
       color: 'teal',
+      guide: readGuide('react/mid'),
       questions: [
         {
           key: 'react-m1',
@@ -507,6 +510,7 @@ export const react: TopicContent = {
       name: 'Senior',
       description: 'Rendering, server, concurrency',
       color: 'sand',
+      guide: readGuide('react/senior'),
       questions: [
         {
           key: 'react-s1',
@@ -771,6 +775,7 @@ export const react: TopicContent = {
       name: 'Architecture',
       description: 'State, structure, security',
       color: 'orange',
+      guide: readGuide('react/architecture'),
       questions: [
         {
           key: 'react-a1',
@@ -1021,6 +1026,7 @@ export const react: TopicContent = {
       name: 'Performance',
       description: 'Vitals, bundle, re-renders',
       color: 'silver',
+      guide: readGuide('react/performance'),
       questions: [
         {
           key: 'react-p1',

@@ -18,6 +18,8 @@ export interface SectionContent {
   description: string;
   /** Name of a color in the design, not a hex value: the frontend decides how it looks. */
   color: string;
+  /** The theory to read before the quiz, as Markdown */
+  guide?: string;
   questions: QuestionContent[];
 }
 

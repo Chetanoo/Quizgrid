@@ -1,6 +1,7 @@
 import type {
   AnswerRequest,
   FinishTestRequest,
+  GuideResponse,
   SectionSummary,
   TestQuestion,
   TestResponse,
@@ -31,11 +32,39 @@ const otherTopic: TopicSummary = {
   id: 2,
   slug: 'node',
   name: 'Node',
-  sections: [makeSection({ id: 3, name: 'Junior', color: 'blue', fresh: 15, mistakes: 0 })],
+  sections: [makeSection({ id: 3, name: 'Junior', color: 'blue', fresh: 15, mistakes: 0 }, false)],
 };
 
-function makeSection(section: Omit<SectionSummary, 'description' | 'total'>): SectionSummary {
-  return { description: `About ${section.name}`, total: 15, ...section };
+function makeSection(
+  section: Omit<SectionSummary, 'description' | 'hasGuide' | 'total'>,
+  hasGuide = true,
+): SectionSummary {
+  return { description: `About ${section.name}`, hasGuide, total: 15, ...section };
+}
+
+export function makeGuide(sectionId: number): GuideResponse {
+  const sections = topic.sections.map(({ id, name, color }) => ({ id, name, color }));
+  const section = sections.find(({ id }) => id === sectionId)!;
+  const text = `
+Intro to ${section.name}.
+
+## State
+
+### Keys in \`lists\`
+
+| Key | Good |
+| --- | --- |
+| id | Yes |
+
+## Check yourself
+
+- Is an index a good key?
+
+  Only for a list that never changes.
+
+- A normal item
+`;
+  return { topic: { slug: topic.slug, name: topic.name }, section, text, sections };
 }
 
 /** Question 1 has the ids 11 to 14 for its options, question 2 has 21 to 24. B is correct. */
@@ -135,4 +164,7 @@ export const server = setupServer(
   http.get('/api/session', () => HttpResponse.json({ name: 'Anna' })),
   http.get('/api/topics', () => HttpResponse.json([topic, otherTopic])),
   http.get('/api/topics/react', () => HttpResponse.json(topic)),
+  http.get<{ id: string }>('/api/topics/react/guides/:id', ({ params }) =>
+    HttpResponse.json(makeGuide(Number(params.id))),
+  ),
 );

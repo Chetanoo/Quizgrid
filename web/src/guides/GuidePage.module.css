@@ -1,0 +1,136 @@
+.title {
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.guides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.guide {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--accent-background);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .guide:hover {
+    border-color: var(--accent);
+  }
+}
+
+.guide[aria-current] {
+  border-color: var(--accent);
+  background: var(--accent-selected);
+  color: #ffffff;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+.toggle {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  text-align: left;
+}
+
+.headings {
+  display: none;
+  padding-top: 8px;
+}
+
+.headings[data-open='true'] {
+  display: block;
+}
+
+.headings a {
+  display: block;
+  padding: 9px 16px;
+  border-radius: 8px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.headings a[data-level='2'] {
+  font-weight: 700;
+}
+
+.headings a[data-level='3'] {
+  padding-left: 32px;
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .headings a:hover {
+    background: var(--surface);
+    color: var(--text);
+  }
+}
+
+@media (min-width: 900px) {
+  .title {
+    font-size: 60px;
+  }
+
+  .columns {
+    grid-template-columns: 280px minmax(0, 760px);
+    align-items: start;
+    gap: 56px;
+  }
+
+  .article > a {
+    align-self: flex-start;
+  }
+
+  .contents {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .toggle {
+    display: none;
+  }
+
+  .headings,
+  .headings[data-open='true'] {
+    display: block;
+    padding: 0;
+  }
+
+  .headings a {
+    padding: 6px 12px;
+    font-size: 16px;
+  }
+
+  .headings a[data-level='3'] {
+    padding-left: 26px;
+  }
+}

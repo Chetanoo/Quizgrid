@@ -15,6 +15,17 @@ describe.each(topics)('$name', ({ slug, sections }) => {
     expect(questions.filter(({ key }) => !key.startsWith(`${slug}-`))).toEqual([]);
   });
 
+  // The address of a heading is made from its text, so the same text twice would be ambiguous.
+  test('every guide has unique headings and closes its code blocks', () => {
+    for (const { name, guide } of sections) {
+      if (guide === undefined) continue;
+      expect(guide.split('```').length % 2, name).toBe(1);
+      const headings = guide.replace(/```[\s\S]*?```/g, '').match(/^##+ .+$/gm) ?? [];
+      expect(headings.length, name).toBeGreaterThan(5);
+      expect(new Set(headings).size, name).toBe(headings.length);
+    }
+  });
+
   test.each(questions)('$key has four different options and one correct answer', (question) => {
     expect(new Set(question.options.map(({ text }) => text)).size).toBe(4);
     expect(question.options.filter(({ isCorrect }) => isCorrect)).toHaveLength(1);

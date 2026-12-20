@@ -1,6 +1,7 @@
 import type {
   ErrorResponse,
   FinishTestRequest,
+  GuideResponse,
   TestMode,
   TestQuestion,
   TestResponse,
@@ -135,6 +136,37 @@ describe('topic', () => {
 
   test('an unknown topic gives 404', async () => {
     await me.get('/api/topics/cooking').expect(404);
+  });
+
+  test('a guide comes with its text and the list of all guides', async () => {
+    const mid = await getSection('Mid');
+    expect(mid.hasGuide).toBe(true);
+
+    const response = await me.get(`/api/topics/react/guides/${mid.id}`).expect(200);
+    const guide = response.body as GuideResponse;
+
+    expect(guide.topic).toEqual({ slug: 'react', name: 'React' });
+    expect(guide.section).toEqual({ id: mid.id, name: 'Mid', color: 'teal' });
+    expect(guide.text).toContain('### Rules of Hooks');
+    expect(guide.sections).toHaveLength(5);
+  });
+
+  test('no guide: wrong section, wrong topic, or not written yet', async () => {
+    const junior = await getSection('Junior');
+    const { body } = (await me.get('/api/topics').expect(200)) as { body: TopicSummary[] };
+    const nodeJunior = body[1]!.sections[0]!;
+    expect(nodeJunior.hasGuide).toBe(false);
+
+    await me.get('/api/topics/react/guides/9999').expect(404);
+    await me.get(`/api/topics/node/guides/${junior.id}`).expect(404);
+    await me.get(`/api/topics/cooking/guides/${junior.id}`).expect(404);
+    await me.get(`/api/topics/node/guides/${nodeJunior.id}`).expect(404);
+    await me.get('/api/topics/react/guides/junior').expect(400);
+  });
+
+  test('a guide needs a login', async () => {
+    const { id } = await getSection('Junior');
+    await request(app).get(`/api/topics/react/guides/${id}`).expect(401);
   });
 });
 

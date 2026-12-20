@@ -1,5 +1,6 @@
 import { useParams, useSearchParams } from 'react-router';
 import { BackLink } from '../components/BackLink.tsx';
+import { ButtonLink } from '../components/Button.tsx';
 import { LoadingPage } from '../components/LoadingPage.tsx';
 import { Page } from '../components/Page.tsx';
 import { useStartTest } from '../quiz/quiz.api.ts';
@@ -23,6 +24,9 @@ export function TopicPage() {
   const settings = readSettings(params, topic);
   const { section, source, mode } = settings;
   const { name, counts, testLength } = describeChoice(topic, settings);
+
+  // A mix has no guide of its own, so it opens the first one. The others are one click away.
+  const guide = (section ? [section] : topic.sections).find(({ hasGuide }) => hasGuide);
 
   function change(key: 'section' | 'source' | 'mode', value: string) {
     setParams(
@@ -60,6 +64,14 @@ export function TopicPage() {
         selectedId={section?.id ?? null}
         onSelect={(id) => change('section', id === null ? 'mix' : String(id))}
       />
+
+      {guide && (
+        <div className={styles.guide}>
+          <ButtonLink to={`/topics/${topic.slug}/guides/${guide.id}`} variant="secondary">
+            {section ? `Read the ${section.name} guide` : 'Read the guides'}
+          </ButtonLink>
+        </div>
+      )}
 
       <div className={styles.row} data-color={section?.color ?? 'mix'}>
         <fieldset>
