@@ -10,7 +10,7 @@
   gap: 8px;
 }
 
-/* Phone: name and number on the left, squares on the right. */
+/* Phone: name and number on the left, the bar on the right. */
 .section {
   display: grid;
   grid-template-columns: 1fr 76px;
@@ -37,9 +37,16 @@
   display: none;
 }
 
-.squares {
+.bars {
+  --bar-height: 10px;
   grid-column: 2;
   grid-row: 1 / span 2;
+}
+
+/* The mix shows all levels, so its bars are thinner. */
+.bars[data-mix] {
+  --bar-height: 5px;
+  --bar-gap: 3px;
 }
 
 .correct {
@@ -78,11 +85,14 @@
     line-height: 1.4;
   }
 
-  .squares {
-    --square-gap: 5px;
-    width: 120px;
-    max-width: 100%;
+  .bars {
+    --bar-height: 12px;
     margin-top: auto;
+  }
+
+  .bars[data-mix] {
+    --bar-height: 6px;
+    --bar-gap: 4px;
   }
 
   .correct {

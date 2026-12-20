@@ -1,12 +1,6 @@
 import type { SectionSummary } from '@quizgrid/shared';
-import { Squares } from '../components/Squares.tsx';
-import {
-  countColumns,
-  countCorrect,
-  mixSquares,
-  progressSquares,
-  sumSections,
-} from './progress.ts';
+import { ProgressBars } from '../components/ProgressBars.tsx';
+import { countCorrect, progressBar, sumSections } from './progress.ts';
 import { RadioCard } from './RadioCard.tsx';
 import styles from './SectionPicker.module.css';
 
@@ -25,8 +19,7 @@ export function SectionPicker({ sections, selectedId, onSelect }: Props) {
       description: section.description,
       color: section.color,
       counts: section,
-      squares: progressSquares(section),
-      columns: countColumns(section),
+      bars: [progressBar(section)],
     })),
     {
       id: null,
@@ -34,8 +27,8 @@ export function SectionPicker({ sections, selectedId, onSelect }: Props) {
       description: 'Random questions from all levels',
       color: 'mix',
       counts: sumSections(sections),
-      squares: mixSquares(sections),
-      columns: sections.length,
+      // One thin bar per level, in the color of the level.
+      bars: sections.map(progressBar),
     },
   ];
 
@@ -54,8 +47,8 @@ export function SectionPicker({ sections, selectedId, onSelect }: Props) {
           >
             <span className={styles.name}>{card.name}</span>
             <span className={styles.description}>{card.description}</span>
-            <span className={styles.squares}>
-              <Squares squares={card.squares} columns={card.columns} />
+            <span className={styles.bars} data-mix={card.id === null || undefined}>
+              <ProgressBars bars={card.bars} />
             </span>
             <span className={styles.correct}>
               {countCorrect(card.counts)} of {card.counts.total} correct

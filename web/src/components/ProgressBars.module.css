@@ -1,0 +1,35 @@
+.bars {
+  display: grid;
+  gap: var(--bar-gap, 6px);
+}
+
+/* The fresh rest is the empty bar: only an outline, like a fresh question. */
+.bar,
+.swatch {
+  display: flex;
+  height: var(--bar-height, 10px);
+  overflow: hidden;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.correct,
+.swatch[data-part='correct'] {
+  background: var(--accent);
+}
+
+/* No outline, so it looks different from fresh also without seeing the color. */
+.mistake,
+.swatch[data-part='mistake'] {
+  background: color-mix(in srgb, var(--accent) 42%, transparent);
+}
+
+.swatch {
+  width: 18px;
+  flex: none;
+}
+
+.swatch[data-part='correct'],
+.swatch[data-part='mistake'] {
+  box-shadow: none;
+}

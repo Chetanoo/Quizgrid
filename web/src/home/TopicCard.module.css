@@ -1,5 +1,6 @@
 .card {
-  --square-gap: 4px;
+  --bar-gap: 8px;
+  --bar-height: 10px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -30,7 +31,8 @@
 
 @media (min-width: 900px) {
   .card {
-    --square-gap: 6px;
+    --bar-gap: 10px;
+    --bar-height: 12px;
     gap: 36px;
     padding: 28px;
   }
