@@ -102,14 +102,14 @@ export const node: TopicContent = {
             'On a server you often install without dev packages, for example with `npm ci --omit=dev`. If `express` is listed as a dev package, the app crashes there with “Cannot find module”, although it works on your computer. The other mistake only makes the install bigger and slower.',
           options: [
             {
-              text: 'Packages with a fixed version, and packages that update; a wrong entry breaks the lock file',
+              text: 'Libraries with a fixed version, and libraries that update; a wrong entry breaks the lock file for everybody',
             },
             {
               text: 'What the running app needs, and what only development needs; a wrong entry can crash production',
               isCorrect: true,
             },
             {
-              text: 'Packages for the server, and packages for the browser; a wrong entry makes the bundle too big',
+              text: 'Code for the server, and code for the browser; a wrong entry makes the bundle too big',
             },
             {
               text: 'Packages you import, and packages they import; a wrong entry installs two versions of each',
@@ -124,13 +124,13 @@ export const node: TopicContent = {
             '`package.json` allows ranges such as `^5.0.0`, so two installs can give different versions. The lock file stores the exact ones. `npm ci` installs exactly those and fails if the two files don’t match. `npm install` may change the lock file, so use it when you add or update packages.',
           options: [
             {
-              text: 'It stores the downloaded packages; `npm ci` works without internet, so use it on a train',
+              text: 'It stores the downloaded files; `npm ci` works without internet, so use it on a train',
             },
             {
               text: 'It stops other people from changing packages; `npm ci` unlocks it, so use it before updates',
             },
             {
-              text: 'It stores the licenses of all packages; `npm ci` checks them, so use it before a release',
+              text: 'It stores the licenses of all dependencies; `npm ci` checks each of them, so use it before a release',
             },
             {
               text: 'It stores the exact versions; `npm ci` installs exactly them, so use it in CI and for deploys',
@@ -193,9 +193,11 @@ export const node: TopicContent = {
               text: 'The middleware `app.use(express.json())`, registered before the routes',
               isCorrect: true,
             },
-            { text: 'The line `const body = JSON.parse(req)` at the start of the handler' },
+            { text: 'The line `const data = JSON.parse(req)` at the start of the handler' },
             { text: 'The option `{ body: true }` in the call of `app.post`, next to the path' },
-            { text: 'The keyword `await` in front of `req.body`, because the body arrives later' },
+            {
+              text: 'The keyword `await` in front of `req.body`, to wait until the data has arrived',
+            },
           ],
         },
         {
@@ -288,7 +290,7 @@ export const node: TopicContent = {
               text: 'The browser has closed the connection after the 404, so Node can’t send the headers',
             },
             {
-              text: 'There is no `await` before the 404, so the response is sent before the headers are ready',
+              text: 'There is no `await` before the 404, so the response goes out before the handler is ready',
             },
             {
               text: 'There is no `return` after the 404, so the code goes on and sends a second response',
@@ -365,7 +367,7 @@ export const node: TopicContent = {
               text: 'The loop loses errors of single calls; `Promise.all` is slow, one after another; use `Promise.race`',
             },
             {
-              text: 'The loop blocks the thread for other requests; `Promise.all` loses the order; use `setTimeout` between calls',
+              text: 'The loop blocks the thread for other requests; `Promise.all` loses the original order; use `setTimeout` between calls',
             },
             {
               text: 'The loop is slow, one after another; `Promise.all` starts all at once; use a limit, for example 10 at a time',
@@ -525,7 +527,7 @@ export const node: TopicContent = {
             'If one stream fails, `.pipe()` leaves the others open. The client disconnects, the file stays open, and after a while the process has no file handles left. `pipeline` closes all streams after an error and reports it once. The version from `node:stream/promises` works with `await`.',
           options: [
             {
-              text: 'It repeats a piece that got lost on the network; `.pipe()` goes on with a hole in the file',
+              text: 'It repeats a piece that got lost on the network; `.pipe()` goes on with a hole left in the file',
             },
             {
               text: 'It checks the data for dangerous content on the way; `.pipe()` sends every byte as it is',
@@ -619,7 +621,7 @@ export const node: TopicContent = {
               text: 'A 500 is repeated by `fetch` itself, and a silent service returns `null`; check the result for `null`',
             },
             {
-              text: 'A 500 does not throw, and a silent service stops the process; check `response.status` before the call',
+              text: 'A 500 does not throw, and a silent service stops the whole process; check `response.status` before the call',
             },
             {
               text: 'A 500 does not throw, and a silent service can block for minutes; check `response.ok` and set a timeout',
@@ -797,7 +799,7 @@ export const node: TopicContent = {
             '`error` is special: without a listener, Node throws it, and the process stops. Sockets, streams and database pools are all emitters. A typical case: the database closes an unused connection at night, the pool emits `error`, and the whole app goes down although no request was running.',
           options: [
             {
-              text: 'Node writes a warning and goes on; for example when a database pool fills the disk with its logs',
+              text: 'Node writes a warning and goes on; for example when a database pool fills the whole disk with its logs',
             },
             {
               text: 'Node throws it and the process stops; for example when a database pool loses an unused connection',
@@ -826,7 +828,7 @@ export const node: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'Save all running requests to a file, exit at once, and continue them after the next start of the app',
+              text: 'Save all running requests to a file, exit at once, and continue each of them after the next start of the app',
             },
             {
               text: 'Ignore the signal and go on, because the host only asks if the app still works, and stops it later',
@@ -932,7 +934,7 @@ export const node: TopicContent = {
               text: 'Change the password of the user in both cases; each token and each session contains the old password',
             },
             {
-              text: 'Send a new cookie in both cases; the server always accepts only the newest token or session of a user',
+              text: 'Send a new cookie in both cases; the server then accepts only the newest token or the newest session of a user',
             },
             {
               text: 'Delete the saved session; a JWT stays valid until it expires, unless you keep a list of blocked tokens',
@@ -1079,7 +1081,7 @@ export const node: TopicContent = {
               text: 'Save the order and send the email without `await`; if it fails, the customer can ask for it again',
             },
             {
-              text: 'Save the order and send the email in one `Promise.all`; if the email fails, delete the order again',
+              text: 'Save the order and the email in one `Promise.all`; if the email fails, delete the order again',
             },
           ],
         },
@@ -1230,7 +1232,7 @@ export const node: TopicContent = {
               text: 'One error handler sends the stack trace to the client, so that users can attach it when they write to you',
             },
             {
-              text: 'Each route has its own `try/catch` and builds its own answer, because only the route knows the client',
+              text: 'Each route has its own `try/catch` and builds its own answer from the error it caught',
             },
             {
               text: 'Every answer has status 200 with an `error` field, so that the client needs to check only one place',
@@ -1318,7 +1320,7 @@ export const node: TopicContent = {
               text: 'Process the event at once, answer 200 at the end, and return a 500 for events that arrive too early',
             },
             {
-              text: 'Answer 200 at once, keep the events in memory, sort them by arrival, and process them every minute',
+              text: 'Answer 200 at once, keep the events in memory, sort them by arrival, and apply them every minute',
             },
             {
               text: 'Check the sender’s IP address, process the event, and answer 409 to each event that arrives twice',
@@ -1417,7 +1419,7 @@ export const node: TopicContent = {
               text: 'The N+1 problem; start all 50 queries together with `Promise.all`, so that they count as one query',
             },
             {
-              text: 'A deadlock; run the queries one after another in a transaction, so that they don’t wait for each other',
+              text: 'A deadlock; run them one after another in a transaction, so that they don’t wait for each other',
             },
           ],
         },
@@ -1429,17 +1431,17 @@ export const node: TopicContent = {
             'Opening a connection costs several network round trips, so the pool keeps some open and lends them out. Postgres allows only 100 connections by default, and each one is a process that needs memory. More connections than the database can work on make everything slower. Ten per copy is often enough. For many copies, use a pooler such as PgBouncer.',
           options: [
             {
-              text: 'It repeats failed queries; ten times 100 is slow, because each query is sent to all connections',
+              text: 'It repeats failed queries; ten times 100 is slow: each query is sent to all of the connections',
             },
             {
-              text: 'It reuses open connections; ten times 100 is ideal, because then no request ever waits for a connection',
+              text: 'It reuses open connections; ten times 100 is ideal: then no request ever has to wait for a connection',
             },
             {
               text: 'It reuses open connections; ten times 100 is more than Postgres allows by default, so at a peak they fail',
               isCorrect: true,
             },
             {
-              text: 'It splits big queries into parts; ten times 100 is dangerous, because the parts can get mixed up',
+              text: 'It splits big queries into parts; ten times 100 is dangerous: the parts of a query can get mixed up',
             },
           ],
         },
@@ -1524,7 +1526,7 @@ export const node: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'It was called very often; reduce the number of its calls, starting with the block on the left side',
+              text: 'It was called very often; reduce the number of its calls, starting with the widest block on the left side',
             },
             {
               text: 'It used much memory; take a heap snapshot and look for the objects that this function has created',
@@ -1652,7 +1654,7 @@ export const node: TopicContent = {
               text: 'Make all functions `async`; Node then spreads them over all cores, but sync functions don’t get faster',
             },
             {
-              text: 'Run several copies; each request is split between all cores, but the start of the app doesn’t get faster',
+              text: 'Run several copies; each request is split between all of them, but the start of the app doesn’t get faster',
             },
             {
               text: 'Run several copies; more requests fit in, but a single request and a slow database don’t get faster',
