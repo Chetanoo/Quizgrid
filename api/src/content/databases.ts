@@ -565,7 +565,7 @@ export const databases: TopicContent = {
               text: 'Good for queries that contain both columns in this order; bad for every other kind of query',
             },
             {
-              text: 'Good for `user_id`, also when sorted by `created_at`; bad for a condition on `created_at` alone',
+              text: 'Good for `user_id`, also when sorted by `created_at`; usually poor for a condition on `created_at` alone',
               isCorrect: true,
             },
           ],
@@ -913,13 +913,13 @@ export const databases: TopicContent = {
           guideHeading: 'A job queue in a table',
           text: 'Five workers take jobs from one Postgres table. How do you make sure that no job runs twice at once and no worker waits for another?',
           explanation:
-            'Without `skip locked`, worker 2 waits at the job of worker 1. With it, worker 2 takes the next free one. If a worker crashes, its transaction ends, and the job is free again. For long jobs, don’t keep the transaction open: save `running` and a time, commit, and let others take over jobs that run for too long.',
+            'Without `skip locked`, worker 2 waits at the job of worker 1. With it, worker 2 takes the next free one. Choose the job and mark it in one transaction: a lock ends with its transaction, so a `select` on its own protects nothing. For long jobs, don’t keep the transaction open: save `running` and a time, commit, and let others take over jobs that run for too long.',
           options: [
             {
               text: 'They take a job with `for update`; all of them get the same row, and the fastest one sets it to `running`',
             },
             {
-              text: 'They take a job with `for update skip locked`; rows that are locked are left out, so each gets another one',
+              text: 'They pick a job with `for update skip locked` and mark it `running` in one transaction; locked rows are skipped',
               isCorrect: true,
             },
             {
@@ -977,7 +977,7 @@ export const databases: TopicContent = {
         {
           key: 'databases-s12',
           guideHeading: 'At most one',
-          text: 'A question has several options, but only one may be correct. How can the database itself guarantee this?',
+          text: 'A question has several options, and at most one of them may be correct. How can the database itself guarantee this?',
           explanation:
             '`create unique index on options (question_id) where is_correct`. Wrong options aren’t in this index, so there can be many. A normal `unique` on both columns would also allow only one **wrong** option. The rule says at most one: a question without any correct option still gets in, so check that elsewhere. The same pattern fits “one active subscription per user”.',
           options: [

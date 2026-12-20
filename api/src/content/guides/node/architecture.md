@@ -159,7 +159,7 @@ A webhook is a request that another company sends you when something happens. Yo
 3. **Answer 200** at once. Slow answers count as failures, and the sender tries again.
 4. **Process it later** in a worker.
 
-For the order, don’t trust the arrival. Compare the time inside the event with what you have, or use the event only as a hint and ask their API for the current state.
+For the order, don’t trust the arrival. Compare the version or the change time of the object inside the event with what you stored, and apply only newer ones. Or use the event only as a hint and ask their API for the current state.
 
 **Trap:** `express.json()` changes the body into an object, and the signature no longer fits. Use `express.raw()` for this route.
 
@@ -184,8 +184,8 @@ During a deploy, the old and the new version run side by side for some minutes. 
 To rename `name` to `full_name` (**expand and contract**):
 
 1. Add the new column, and allow it to be empty.
-2. Deploy code that writes both columns and still reads the old one.
-3. Copy the old rows, in small groups.
+2. Deploy code that writes both columns and still reads the old one. Wait until no old version runs any more, background jobs included, or keep the columns in sync with a trigger.
+3. Copy the old rows, in small groups. Only now: a change that an old version writes during the copy would otherwise be lost.
 4. Deploy code that reads the new column.
 5. Deploy code that no longer writes the old column, and then drop it.
 

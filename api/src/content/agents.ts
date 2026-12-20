@@ -235,9 +235,9 @@ export const agents: TopicContent = {
         {
           key: 'agents-j11',
           guideHeading: 'Describing a tool',
-          text: 'Which parts does a tool definition have, and which one mostly decides if the model picks the right tool?',
+          text: 'Which parts does a tool definition have, and which one needs the most care so that the model picks the right tool?',
           explanation:
-            'The model never sees your code, only the definition. So write the description for a new colleague: what the tool does, when to use it, when not, and what it returns. Describe the arguments too, with the format and an example. `search(q)` with “searches” is too little. “Finds orders by customer email, the newest first” helps.',
+            'The model never sees your code, only the definition: the name, the description and the schema. A clear name helps, but the description carries the most. So write it for a new colleague: what the tool does, when to use it, when not, and what it returns. Describe the arguments too, with the format and an example. `search(q)` with “searches” is too little. “Finds orders by customer email, the newest first” helps.',
           options: [
             {
               text: 'A name, a price and a time limit; the price, because the model always takes the cheapest tool that fits',
@@ -249,7 +249,7 @@ export const agents: TopicContent = {
               text: 'A name, the source code and the tests; the source code, because the model reads it before it calls a tool',
             },
             {
-              text: 'A name, a description and a schema for the arguments; the description, because the model reads only this',
+              text: 'A name, a description and an argument schema; the description: what it does, when to use it, when not',
               isCorrect: true,
             },
           ],
@@ -1829,9 +1829,9 @@ export const agents: TopicContent = {
         {
           key: 'agents-p2',
           guideHeading: 'Why long runs get expensive',
-          text: 'An agent needs 30 steps instead of 10. Why does it cost much more than three times as much?',
+          text: 'An agent needs 30 steps instead of 10. Why does it read much more than three times as many input tokens?',
           explanation:
-            'Each step sends everything that happened before. With 3,000 tokens at the start and 1,000 more per step, 10 steps read 75,000 tokens in total, and 30 steps read 525,000: seven times as much. Fewer steps, smaller tool results and a summary in between help. With prompt caching, the same 30 steps can cost about 80% less for the input.',
+            'Each step sends everything that happened before. Without caching, with 3,000 tokens at the start and 1,000 more per step, 10 steps read 75,000 tokens in total, and 30 steps read 525,000: seven times as much. Fewer steps, smaller tool results and a summary in between help. With prompt caching, the same 30 steps can cost about 80% less for the input.',
           options: [
             {
               text: 'Every step needs a longer answer than the last one, because the model must repeat all its old answers',
