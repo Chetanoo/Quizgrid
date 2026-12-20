@@ -142,6 +142,36 @@ This replaces the handwritten `isLoading`, `error` and `result` state, the `prev
 - `useFormStatus` gives a component inside the form the pending status, for example for a submit button.
 - `useOptimistic` shows the expected result at once and returns to the real state when the Action ends.
 
+### Focus in a dialog
+
+A keyboard user opens a dialog. Three things must happen:
+
+1. Focus moves into the dialog, so the keys act on it.
+2. Tab can’t reach the page behind it while it is open.
+3. After closing, focus goes back to the button that opened it. Otherwise the user starts again at the top of the page.
+
+The `<dialog>` element does all three when you open it with `showModal()`. It also closes on Escape, and it makes the rest of the page **inert**: nothing there can be clicked or focused.
+
+```jsx
+function Dialog({ open, onClose, children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+  return (
+    <dialog ref={ref} onClose={onClose}>
+      {children}
+    </dialog>
+  );
+}
+```
+
+- `aria-modal="true"` only tells screen readers that the rest is hidden. It moves no focus.
+- A `<div>` with a dark background does none of this. Libraries such as Radix or React Aria add it for you.
+- The dialog focuses its first focusable element. In “Delete this file?”, make that the safe button.
+
 ### Testing components
 
 Test what the user sees and does.

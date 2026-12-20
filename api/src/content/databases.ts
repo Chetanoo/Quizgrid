@@ -754,28 +754,7 @@ export const databases: TopicContent = {
             },
           ],
         },
-        {
-          key: 'databases-s2',
-          guideHeading: 'Serializable',
-          text: 'What does the isolation level `serializable` promise, and what must your code do in return?',
-          explanation:
-            'The transactions still run at the same time. Postgres watches what they read and write. If the result fits no order, one of them fails with the error `40001`. That isn’t a bug but part of the deal: start the whole transaction again, with all its reads. So don’t send emails or call other services inside it.',
-          options: [
-            {
-              text: 'The transaction locks all the tables that it uses; your code must name these tables right after the `begin`',
-            },
-            {
-              text: 'The transaction can’t fail any more; your code must only wait for the `commit` and needs no error handling',
-            },
-            {
-              text: 'The result is as if all ran one after another; your code must repeat a transaction that fails for this reason',
-              isCorrect: true,
-            },
-            {
-              text: 'The transactions really run one after another; your code must set a time limit, because the others have to wait',
-            },
-          ],
-        },
+
         {
           key: 'databases-s3',
           guideHeading: 'Write skew',
@@ -1081,6 +1060,28 @@ export const databases: TopicContent = {
             {
               text: 'Postgres adds the condition to each query; superusers, `bypassrls` roles and, by default, the table owner see everything',
               isCorrect: true,
+            },
+          ],
+        },
+        {
+          key: 'databases-s17',
+          guideHeading: 'A foreign key on a big table',
+          text: '`orders` has 200 million rows, and the app writes to it all the time. How do you add a foreign key to `users` without blocking the writes for minutes?',
+          explanation:
+            'A normal `add foreign key` reads all old rows while it holds a **share row exclusive** lock on both tables: reads go on, writes wait. With `not valid`, that lock lasts only a moment, and from then on every new or changed row is checked. `validate constraint` then reads the old rows with a lock that lets inserts, updates and deletes go on. There is no `concurrently` for constraints, and `on delete` only decides what happens when a user is deleted.',
+          options: [
+            {
+              text: 'Add it in one step at night; Postgres checks the old rows in the background, and writes are never blocked',
+            },
+            {
+              text: 'Add it with `not valid`, which locks only for a moment, then run `validate constraint` while writes go on',
+              isCorrect: true,
+            },
+            {
+              text: 'Add it with `concurrently`, as you would an index, so Postgres checks the old rows without any lock',
+            },
+            {
+              text: 'Add it with `on delete cascade`; that rule is checked only on changes, so the existing data is skipped',
             },
           ],
         },
@@ -1562,28 +1563,7 @@ export const databases: TopicContent = {
             },
           ],
         },
-        {
-          key: 'databases-p6',
-          guideHeading: 'Three kinds of joins',
-          text: 'Nested loop, hash join and merge join: when does the database choose each one?',
-          explanation:
-            '**Nested loop:** for each row on the left, look it up on the right. **Hash join:** put the smaller side into a hash table, then read the bigger side once. **Merge join:** walk through two sorted sides together, like a zip. None of them is bad. It gets slow when the estimate is wrong, for example a nested loop with 500,000 rounds.',
-          options: [
-            {
-              text: 'Nested loop for few rows with an index, hash join for many rows with `=`, merge join for two sorted sides',
-              isCorrect: true,
-            },
-            {
-              text: 'Nested loop for each `left join`, hash join for each `inner join`, merge join for each `full join`',
-            },
-            {
-              text: 'Nested loop for more than two tables, hash join for text columns, merge join for numbers and dates',
-            },
-            {
-              text: 'Nested loop for many rows without an index, hash join for two sorted sides, merge join for a few rows',
-            },
-          ],
-        },
+
         {
           key: 'databases-p7',
           guideHeading: 'Index-only scans',
@@ -1801,6 +1781,28 @@ export const databases: TopicContent = {
             },
             {
               text: 'The history is written later in the background; but it waits for a quiet moment, and there is none',
+            },
+          ],
+        },
+        {
+          key: 'databases-p17',
+          guideHeading: 'Stopping a running query',
+          text: 'A user leaves while a 30-second report query runs. Node notices it, but the query goes on in Postgres. How do you stop it there?',
+          explanation:
+            'By default, Postgres notices a closed connection only when it sends the result, so the query runs to the end. The `query_timeout` of node-postgres only rejects your promise, and `pool.query` takes no `AbortSignal`. `select pg_cancel_backend($1)` with the pid of the busy connection (`client.processID`) stops the query with error `57014`, and the connection stays usable. A `statement_timeout`, for example with `set local` in the transaction, ends every query that nobody cancels.',
+          options: [
+            {
+              text: 'Set `query_timeout` in the driver; when it fires, Postgres stops the query on the server as well',
+            },
+            {
+              text: 'Release or close the connection; Postgres notices the closed socket at once and stops the query by itself',
+            },
+            {
+              text: 'Pass the request’s `AbortSignal` to `pool.query`; the driver then sends the cancel to the server for you',
+            },
+            {
+              text: 'Cancel the query on its connection with `pg_cancel_backend(pid)`, and keep a `statement_timeout` as well',
+              isCorrect: true,
             },
           ],
         },
