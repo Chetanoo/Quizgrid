@@ -17,12 +17,19 @@ export function barWidths({ total, correct, mistakes }: Omit<Bar, 'color'>) {
 }
 
 /**
- * One bar per section, always the same length, whatever the number of questions.
+ * One bar per section. A bar has the same length whatever the number of questions.
  * Correct first, then the mistakes, then the fresh rest. The same numbers must be next to it as text.
+ * `row` puts the bars side by side, `stack` puts them under each other.
  */
-export function ProgressBars({ bars }: { bars: Bar[] }) {
+export function ProgressBars({
+  bars,
+  layout = 'stack',
+}: {
+  bars: Bar[];
+  layout?: 'stack' | 'row';
+}) {
   return (
-    <span className={styles.bars} aria-hidden="true">
+    <span className={styles.bars} data-layout={layout} aria-hidden="true">
       {bars.map((bar, index) => {
         const widths = barWidths(bar);
         return (

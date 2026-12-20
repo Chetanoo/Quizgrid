@@ -27,7 +27,7 @@ export function SectionPicker({ sections, selectedId, onSelect }: Props) {
       description: 'Random questions from all levels',
       color: 'mix',
       counts: sumSections(sections),
-      // One thin bar per level, in the color of the level.
+      // One short bar per level, side by side, like on the home page.
       bars: sections.map(progressBar),
     },
   ];
@@ -47,8 +47,8 @@ export function SectionPicker({ sections, selectedId, onSelect }: Props) {
           >
             <span className={styles.name}>{card.name}</span>
             <span className={styles.description}>{card.description}</span>
-            <span className={styles.bars} data-mix={card.id === null || undefined}>
-              <ProgressBars bars={card.bars} />
+            <span className={styles.bars}>
+              <ProgressBars bars={card.bars} layout={card.id === null ? 'row' : 'stack'} />
             </span>
             <span className={styles.correct}>
               {countCorrect(card.counts)} of {card.counts.total} correct

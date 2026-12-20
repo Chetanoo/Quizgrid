@@ -1,6 +1,6 @@
 .card {
-  --bar-gap: 8px;
-  --bar-height: 10px;
+  --bar-gap: 6px;
+  --bar-height: 12px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -31,8 +31,8 @@
 
 @media (min-width: 900px) {
   .card {
-    --bar-gap: 10px;
-    --bar-height: 12px;
+    --bar-gap: 8px;
+    --bar-height: 14px;
     gap: 36px;
     padding: 28px;
   }

@@ -38,15 +38,16 @@
 }
 
 .bars {
-  --bar-height: 10px;
+  --bar-height: 12px;
+  --bar-gap: 3px;
   grid-column: 2;
   grid-row: 1 / span 2;
 }
 
-/* The mix shows all levels, so its bars are thinner. */
-.bars[data-mix] {
-  --bar-height: 5px;
-  --bar-gap: 3px;
+/* On the phone the column is too narrow for five bars side by side, so the mix stacks thin ones. */
+.bars > [data-layout='row'] {
+  --bar-height: 4px;
+  grid-auto-flow: row;
 }
 
 .correct {
@@ -86,13 +87,14 @@
   }
 
   .bars {
-    --bar-height: 12px;
+    --bar-height: 14px;
+    --bar-gap: 4px;
     margin-top: auto;
   }
 
-  .bars[data-mix] {
-    --bar-height: 6px;
-    --bar-gap: 4px;
+  .bars > [data-layout='row'] {
+    --bar-height: 14px;
+    grid-auto-flow: column;
   }
 
   .correct {

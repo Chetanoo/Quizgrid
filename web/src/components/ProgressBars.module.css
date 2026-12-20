@@ -3,14 +3,22 @@
   gap: var(--bar-gap, 6px);
 }
 
-/* The fresh rest is the empty bar: only an outline, like a fresh question. */
+.bars[data-layout='row'] {
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+/*
+ * The fresh rest is a faint fill, not an outline: many outlined bars close together
+ * look like flickering stripes. The three parts differ by brightness.
+ */
 .bar,
 .swatch {
   display: flex;
   height: var(--bar-height, 10px);
   overflow: hidden;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 2px var(--accent);
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .correct,
@@ -18,18 +26,12 @@
   background: var(--accent);
 }
 
-/* No outline, so it looks different from fresh also without seeing the color. */
 .mistake,
 .swatch[data-part='mistake'] {
-  background: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent) 50%, transparent);
 }
 
 .swatch {
   width: 18px;
   flex: none;
-}
-
-.swatch[data-part='correct'],
-.swatch[data-part='mistake'] {
-  box-shadow: none;
 }

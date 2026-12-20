@@ -15,8 +15,8 @@ export function TopicCard({ topic }: { topic: TopicSummary }) {
           {countCorrect(counts)} of {counts.total} questions correct
         </span>
       </span>
-      {/* One bar per section. Bars have the same length for any number of questions. */}
-      <ProgressBars bars={topic.sections.map(progressBar)} />
+      {/* One bar per section, side by side. Bars have the same length for any number of questions. */}
+      <ProgressBars bars={topic.sections.map(progressBar)} layout="row" />
     </Link>
   );
 }

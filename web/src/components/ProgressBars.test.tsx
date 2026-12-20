@@ -32,3 +32,11 @@ test('draws one bar per section in its color, hidden from screen readers', () =>
   expect([...bars].map((bar) => bar.getAttribute('data-color'))).toEqual(['blue', 'teal']);
   expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
 });
+
+test('the bars can stand side by side', () => {
+  const { container } = render(
+    <ProgressBars bars={[{ total: 15, correct: 3, mistakes: 0 }]} layout="row" />,
+  );
+
+  expect(container.firstElementChild).toHaveAttribute('data-layout', 'row');
+});
