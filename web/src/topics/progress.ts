@@ -20,7 +20,12 @@ export function progressSquares(section: Counts & { color: string }): Square[] {
   return makeSquares(section.total, correct, seen, section.color);
 }
 
-const MIX_ROWS = 3;
+/** Every card has three rows of squares, so the cards look alike. */
+const ROWS = 3;
+
+export function countColumns({ total }: Pick<Counts, 'total'>): number {
+  return Math.ceil(total / ROWS);
+}
 
 /**
  * A mix has too many questions for one square each. So each section gets a column with 3 squares.
@@ -28,13 +33,13 @@ const MIX_ROWS = 3;
  */
 export function mixSquares(sections: (Counts & { color: string })[]): Square[] {
   const columns = sections.map((section) => {
-    const share = (count: number) => Math.floor((count * MIX_ROWS) / section.total);
+    const share = (count: number) => Math.floor((count * ROWS) / section.total);
     const correct = countCorrect(section);
-    return makeSquares(MIX_ROWS, share(correct), share(correct + section.mistakes), section.color);
+    return makeSquares(ROWS, share(correct), share(correct + section.mistakes), section.color);
   });
 
   // The grid is filled row by row: first the top square of every column, then the next ones.
-  return Array.from({ length: MIX_ROWS }, (_, row) =>
+  return Array.from({ length: ROWS }, (_, row) =>
     columns.flatMap((column) => column[row] ?? []),
   ).flat();
 }

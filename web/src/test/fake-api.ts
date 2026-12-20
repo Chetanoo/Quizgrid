@@ -20,7 +20,7 @@ export const topic: TopicResponse = {
   id: 1,
   slug: 'react',
   name: 'React',
-  testLength: { section: 15, mix: 20 },
+  testLength: { section: 16, mix: 20 },
   unfinishedTest: null,
   sections: [
     makeSection({ id: 1, name: 'Junior', color: 'blue', fresh: 5, mistakes: 2 }),

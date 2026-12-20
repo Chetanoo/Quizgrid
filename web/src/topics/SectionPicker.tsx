@@ -1,6 +1,12 @@
 import type { SectionSummary } from '@quizgrid/shared';
 import { Squares } from '../components/Squares.tsx';
-import { countCorrect, mixSquares, progressSquares, sumSections } from './progress.ts';
+import {
+  countColumns,
+  countCorrect,
+  mixSquares,
+  progressSquares,
+  sumSections,
+} from './progress.ts';
 import { RadioCard } from './RadioCard.tsx';
 import styles from './SectionPicker.module.css';
 
@@ -20,7 +26,7 @@ export function SectionPicker({ sections, selectedId, onSelect }: Props) {
       color: section.color,
       counts: section,
       squares: progressSquares(section),
-      columns: 5,
+      columns: countColumns(section),
     })),
     {
       id: null,

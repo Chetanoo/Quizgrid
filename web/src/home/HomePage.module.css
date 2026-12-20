@@ -11,10 +11,6 @@
   gap: 8px;
 }
 
-.later {
-  margin-top: -16px;
-}
-
 .later li {
   display: flex;
   align-items: center;
@@ -49,9 +45,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* Takes the free place next to the last topic. */
   .later {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: -8px;
+    align-content: start;
   }
 
   .later li {

@@ -7,7 +7,7 @@ import { TopicCard } from './TopicCard.tsx';
 import { UserBar } from './UserBar.tsx';
 
 // Not in the database yet, only a promise.
-const laterTopics = ['Databases', 'AI agents', 'Products and architecture'];
+const laterTopics = ['AI agents', 'Products and architecture'];
 
 export function HomePage() {
   const { data: topics, error, refetch } = useTopics();
@@ -25,16 +25,16 @@ export function HomePage() {
         {topics.map((topic) => (
           <TopicCard key={topic.id} topic={topic} />
         ))}
-      </div>
 
-      <ul className={styles.later}>
-        {laterTopics.map((topic) => (
-          <li key={topic}>
-            <span>{topic}</span>
-            <span className={styles.hint}>Later</span>
-          </li>
-        ))}
-      </ul>
+        <ul className={styles.later}>
+          {laterTopics.map((topic) => (
+            <li key={topic}>
+              <span>{topic}</span>
+              <span className={styles.hint}>Later</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </Page>
   );
 }

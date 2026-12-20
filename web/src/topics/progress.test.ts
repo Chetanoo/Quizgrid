@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { Square } from '../components/Squares.tsx';
-import { countCorrect, mixSquares, progressSquares } from './progress.ts';
+import { countColumns, countCorrect, mixSquares, progressSquares } from './progress.ts';
 
 const section = (correct: number, mistakes: number, color = 'blue') => ({
   total: 15,
@@ -19,6 +19,14 @@ test('a mistake does not count as progress', () => {
 
 test('a section has one square per question', () => {
   expect(draw(progressSquares(section(4, 6)))).toBe('####++++++.....');
+});
+
+test.each([
+  [15, 5],
+  [16, 6],
+  [1, 1],
+])('%i questions fit into three rows of %i squares', (total, columns) => {
+  expect(countColumns({ total })).toBe(columns);
 });
 
 describe('mix', () => {
