@@ -303,6 +303,47 @@ limit 10;
 
 Before you make a frequent query faster, ask if it must run so often. A cache for ten seconds turns 2,000 calls per second into almost none.
 
+### Stopping a running query
+
+The user closed the tab, and Node noticed it (“Cancelling work” in the Node guide). Postgres doesn’t know. The query runs until it is done, even if nobody reads the result.
+
+What does **not** stop it:
+
+- Closing the connection. By default, Postgres notices a closed connection only when it sends the result.
+- `query_timeout` in node-postgres. It rejects your promise, but the server keeps working.
+- An `AbortSignal`, because `pool.query` in node-postgres doesn’t take one.
+
+What stops it: a cancel for the busy connection, sent over another one.
+
+```js
+const client = await pool.connect();
+const cancel = () => {
+  if (res.writableFinished) return;
+  pool.query('select pg_cancel_backend($1)', [client.processID]);
+};
+res.on('close', cancel);
+try {
+  const { rows } = await client.query(reportSql);
+  res.json(rows);
+} finally {
+  res.off('close', cancel);
+  client.release();
+}
+```
+
+The query fails with error `57014`, and the connection can be used again. Remove the listener before `release()`: after that, the same connection may already run the query of another request, and your cancel would stop that one.
+
+A limit for everything else:
+
+```sql
+begin;
+set local statement_timeout = '30s';
+-- the report
+commit;
+```
+
+Since Postgres 14, `client_connection_check_interval` lets the server notice a closed connection during a long query. That helps when the connection breaks, but not in the usual case: your pool keeps the connection open.
+
 ### Materialized views
 
 ```sql

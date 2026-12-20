@@ -418,28 +418,7 @@ export const react: TopicContent = {
             { text: 'Only primitive props; it ignores objects, so it always re-renders' },
           ],
         },
-        {
-          key: 'react-m7',
-          guideHeading: 'memo, useMemo and useCallback',
-          text: 'What is the difference between `useMemo` and `useCallback`? When is neither worth it?',
-          explanation:
-            '`useCallback(fn, deps)` is the same as `useMemo(() => fn, deps)`. They help with slow calculations, props of `memo` components and effect dependencies. React may also drop a memoized value, so your code must work without it.',
-          options: [
-            {
-              text: '`useMemo` keeps a result, `useCallback` keeps a function; skip both when the work is cheap and nothing depends on the reference',
-              isCorrect: true,
-            },
-            {
-              text: '`useMemo` is for components, `useCallback` is for hooks; skip both in small apps, where they matter only with hundreds of components',
-            },
-            {
-              text: '`useMemo` runs after render, `useCallback` runs before it; skip both in effects',
-            },
-            {
-              text: '`useMemo` keeps a value forever, `useCallback` until unmount; skip both for strings',
-            },
-          ],
-        },
+
         {
           key: 'react-m8',
           guideHeading: 'Context',
@@ -585,6 +564,28 @@ export const react: TopicContent = {
             { text: 'Take a snapshot of the whole form; avoid checking any text' },
             {
               text: 'Mock every hook and check how often each one was called; avoid rendering children in the test',
+            },
+          ],
+        },
+        {
+          key: 'react-m16',
+          guideHeading: 'Focus in a dialog',
+          text: 'A modal dialog opens after a button click. Where should keyboard focus be while it is open and after it closes, and what gives you this without extra code?',
+          explanation:
+            'A keyboard user must be able to act on the dialog at once, must not Tab into the page behind it, and must land where they were after closing, or they start again at the top. `showModal()` moves focus inside, makes the rest of the page inert, closes the dialog on Escape and returns focus to the element that had it before. `aria-modal` only tells screen readers about the dialog; it moves no focus.',
+          options: [
+            {
+              text: 'On the page behind it, so keyboard users can still reach everything; the dialog is announced by itself',
+            },
+            {
+              text: 'Inside the dialog while it is open, then at the top of the page; `autoFocus` on the dialog does both',
+            },
+            {
+              text: 'Inside the dialog while it is open, then back on the button; `<dialog>` with `showModal()` does both',
+              isCorrect: true,
+            },
+            {
+              text: 'Inside the dialog while it is open, then back on the button; `aria-modal="true"` on a `<div>` does both',
             },
           ],
         },

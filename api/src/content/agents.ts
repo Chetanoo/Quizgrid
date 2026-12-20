@@ -979,7 +979,7 @@ export const agents: TopicContent = {
           guideHeading: 'Trusting the judge',
           text: 'A model judges the answers of another model. How do you know that the judge is right?',
           explanation:
-            'Let people judge some dozen answers and compare. Where the judge disagrees, your question to it is often unclear. Know its weak points: judges like long answers, the first of two options, and texts by their own family of models. Ask for one criterion at a time, allow “can’t tell”, and repeat the comparison after you change the judge.',
+            'Let people judge some dozen answers and compare. Where the judge disagrees, your question to it is often unclear. Know its weak points: judges like long answers, the first of two options, and texts by their own family of models. Ask for one criterion at a time, allow “can’t tell”, and repeat the comparison after you change the judge. Repeat it also when new kinds of questions or answers appear: a judge that matched people on last month’s cases can be wrong on cases it has never seen.',
           options: [
             {
               text: 'Take the average of its points over many cases; single mistakes disappear, so you don’t have to check them',

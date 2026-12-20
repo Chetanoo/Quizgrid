@@ -124,6 +124,30 @@ Now it gives up after two seconds, and the others go on. Let your migration try 
 | Dropping a column                             | `set not null`, which checks every row |
 | `add constraint … not valid`                  | A normal `create index`                |
 
+### A foreign key on a big table
+
+A normal `add foreign key` checks every old row, and it holds a **share row exclusive** lock on both tables while it does. Reads go on, but nobody can insert, update or delete in either table until the check is done. With 200 million rows, that can take minutes.
+
+Split it into two steps:
+
+```sql
+set lock_timeout = '2s';
+alter table orders
+  add constraint orders_user_id_fkey
+  foreign key (user_id) references users (id) not valid;
+
+alter table orders validate constraint orders_user_id_fkey;
+```
+
+| Step                  | Lock on `orders`                  | Writes during the step | What is checked                   |
+| --------------------- | --------------------------------- | ---------------------- | --------------------------------- |
+| `add … not valid`     | share row exclusive, for a moment | Wait for a moment      | New and changed rows, from now on |
+| `validate constraint` | share update exclusive            | Go on                  | All old rows                      |
+
+- There is no `concurrently` for constraints. `not valid` and then `validate` is the way.
+- If an old row breaks the rule, `validate` fails and changes nothing. Fix the row and run it again.
+- Postgres doesn’t create an index on `user_id` for you. Create it with `create index concurrently`, or every delete in `users` reads all of `orders`.
+
 ### A job queue in a table
 
 ```sql
