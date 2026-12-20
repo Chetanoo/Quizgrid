@@ -24,6 +24,7 @@ test('a section has one square per question', () => {
 test.each([
   [15, 5],
   [16, 6],
+  [20, 7],
   [1, 1],
 ])('%i questions fit into three rows of %i squares', (total, columns) => {
   expect(countColumns({ total })).toBe(columns);

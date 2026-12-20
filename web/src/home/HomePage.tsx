@@ -7,7 +7,7 @@ import { TopicCard } from './TopicCard.tsx';
 import { UserBar } from './UserBar.tsx';
 
 // Not in the database yet, only a promise.
-const laterTopics = ['AI agents', 'Products and architecture'];
+const laterTopics = ['Products and architecture'];
 
 export function HomePage() {
   const { data: topics, error, refetch } = useTopics();
