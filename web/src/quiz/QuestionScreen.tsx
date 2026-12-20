@@ -46,8 +46,8 @@ export function QuestionScreen({
 
       <QuestionNav questions={test.questions} current={question.position} finished={finished} />
 
-      <div className={styles.columns}>
-        <section className={styles.question} data-color={question.section.color}>
+      <div className={styles.columns} data-color={question.section.color}>
+        <section className={styles.question}>
           <p className={styles.section}>{question.section.name}</p>
           {/* The key makes a new heading for each question, and a new heading gets the focus. */}
           <h1 key={question.id} ref={focus} tabIndex={-1} className={styles.text}>

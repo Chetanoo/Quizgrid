@@ -78,6 +78,7 @@ export function PracticeScreen({ test, question }: Props) {
         title="Leave this test?"
         text="Your answers are saved. You can continue later, until you start a new test."
         hasAnswers={countOpen(test.questions) < test.questions.length}
+        topicPage={`/topics/${test.topic.slug}`}
       />
     </QuestionScreen>
   );

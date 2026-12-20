@@ -28,13 +28,15 @@
   }
 }
 
+/* The color of the level. Green and red are only for correct and incorrect. */
 .option[aria-pressed='true'] {
-  border-color: var(--text);
-  background: var(--raised);
+  border-color: var(--accent);
+  background: var(--accent-selected);
+  color: #ffffff;
 }
 
 .option[aria-pressed='true'] .marker {
-  background: var(--text);
+  background: var(--accent);
   color: var(--background);
 }
 
