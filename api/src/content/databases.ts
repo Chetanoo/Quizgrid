@@ -48,7 +48,7 @@ export const databases: TopicContent = {
               text: 'The value must exist in the other table; the order is saved, and the next join shows an error',
             },
             {
-              text: 'It links two tables for faster reading; the order is saved, and a user with this id is created',
+              text: 'It links two tables for faster reading; the order goes in, and a user with this id is created',
             },
             {
               text: 'The value must exist in the other table; the database refuses the order and reports an error',
@@ -284,7 +284,7 @@ export const databases: TopicContent = {
             'A table is a set of rows without an order. After a simple `update`, the changed row often appears at the end, because Postgres writes a new version of it. If two rows have the same date, their order is open again. So end with something unique: `order by created_at desc, id desc`.',
           options: [
             {
-              text: 'In any order; it can look sorted for months, and then change after an update or with more data',
+              text: 'In any order; you can’t rely on it, because it can change after an update or with more data',
               isCorrect: true,
             },
             {
@@ -294,7 +294,7 @@ export const databases: TopicContent = {
               text: 'In the order of the last change; you can rely on it, because Postgres saves the time of each one',
             },
             {
-              text: 'In the order of the primary key; you can rely on it as long as the table has a primary key',
+              text: 'In the order of the primary key; this holds as long as the table has a primary key',
             },
           ],
         },
@@ -353,7 +353,7 @@ export const databases: TopicContent = {
               text: 'A part of a table that you lock for yourself; its data stays in your connection until you close it',
             },
             {
-              text: 'A table that lives in memory; its data is quick to read, and it is gone after a restart of the server',
+              text: 'A list that lives in memory; its data is quick to read, and it is gone after a restart of the server',
             },
             {
               text: 'A saved query with a name; the data stays in the tables, and the query runs each time you read it',
@@ -490,13 +490,13 @@ export const databases: TopicContent = {
             'A long query becomes a few steps with names, and you read them from top to bottom. Postgres usually merges such a step into the main query, as if you had written a subquery. If the query uses a step more than once, it’s normally calculated once and kept. With `materialized` or `not materialized`, you decide it yourself.',
           options: [
             {
-              text: 'A loop written in SQL; it is always slower, because it runs again for each row of the result',
+              text: 'A loop written in SQL that runs again for each row of the result; it is always slower',
             },
             {
-              text: 'A saved query for the whole database; it is faster, because Postgres has already planned it',
+              text: 'A saved query for the whole database that Postgres has already planned; it is faster',
             },
             {
-              text: 'A temporary table for one connection; it is always faster, because its rows stay in memory',
+              text: 'A temporary table for one connection, with its rows in memory; it is always faster',
             },
             {
               text: 'A subquery with a name at the start of the query; it mostly helps the reader, not the speed',
@@ -923,7 +923,7 @@ export const databases: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'They take a job with `order by random()`; with enough jobs in the table, two workers never choose the same',
+              text: 'They choose a job with `order by random()`; with enough jobs in the table, two workers never pick the same',
             },
             {
               text: 'They take a job with `lock table jobs`; each worker then has the table for itself and can choose in peace',
@@ -1070,16 +1070,16 @@ export const databases: TopicContent = {
             "A policy such as `tenant_id = current_setting('app.tenant_id')::int` works like a `where` that nobody can forget. Superusers and roles with `bypassrls` skip all policies. Two traps: if your app connects as the owner of the table, it sees all rows until you set `force row level security`. And with a pool, set the company only for the current transaction, or the next request inherits it.",
           options: [
             {
-              text: 'Postgres checks the result before it sends it; only the app itself sees everything, because it has the password',
+              text: 'Postgres checks the result before it sends it; only the app itself, which has the password, sees everything',
             },
             {
-              text: 'Postgres encrypts the rows of each company; only somebody who has the keys of all companies sees everything',
+              text: 'Postgres encrypts the rows of each company; whoever has the keys of all companies reads everything',
             },
             {
-              text: 'Postgres gives each company a copy of the table; only somebody who reads the original table sees everything',
+              text: 'Postgres gives each company a copy of the table; whoever reads the original table sees everything',
             },
             {
-              text: 'Postgres adds the condition to each query; superusers, `bypassrls` roles and, by default, the table owner see all',
+              text: 'Postgres adds the condition to each query; superusers, `bypassrls` roles and, by default, the table owner see everything',
               isCorrect: true,
             },
           ],
@@ -1214,13 +1214,13 @@ export const databases: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'Data that grows quickly, because a table in Postgres gets too slow from a million rows on',
+              text: 'Data that grows quickly: a table in Postgres gets too slow from a million rows on',
             },
             {
-              text: 'Data whose shape is not clear yet, because without a schema, nobody has to think about it',
+              text: 'Data whose shape is not clear yet: without a schema, nobody has to think about it',
             },
             {
-              text: 'Data with many connections, because documents need neither joins nor rules between each other',
+              text: 'Data with many connections: documents need neither joins nor rules between each other',
             },
           ],
         },
@@ -1232,13 +1232,13 @@ export const databases: TopicContent = {
             'Redis works in memory, so it’s fast, and its entries can expire by themselves. It can also save to the disk, but with common settings, a crash can lose the last seconds or minutes. And memory is limited: when it’s full, Redis refuses writes or throws entries away, depending on your setting. Ask yourself: what happens if it’s empty tomorrow? “Slower for a while” is fine.',
           options: [
             {
-              text: 'Full-text search and monthly reports; never counters, because two clients could change them at once',
+              text: 'Full-text search and monthly reports; never counters, which two clients could change at once',
             },
             {
-              text: 'Big files such as images and videos; never short values, because each key needs a lot of memory',
+              text: 'Big files such as images and videos; never short values, where each key needs a lot of memory',
             },
             {
-              text: 'Orders and payments, because it is so fast; never caches, because they must survive every restart',
+              text: 'Orders and payments, for its speed; never caches, which must survive every restart',
             },
             {
               text: 'Caches, rate limits and counters that may be lost; never orders or payments that you can’t get back',
@@ -1254,7 +1254,7 @@ export const databases: TopicContent = {
             'Full-text search in Postgres knows word forms, so “run” finds “running”. With `pg_trgm`, it also finds similar words. A search engine does this better, and adds ranking, synonyms and a number next to each filter. But it’s a second system with a **copy** of your data. You must keep it in sync and be able to build it again. Start with Postgres.',
           options: [
             {
-              text: 'Postgres for internal tools only, as a search blocks all writes; an engine for everything customers can use',
+              text: 'Postgres for internal tools, where a search may block writes; an engine for everything customers use',
             },
             {
               text: 'Postgres for texts in one language only; an engine as soon as there is a second language in the same table',
@@ -1482,7 +1482,7 @@ export const databases: TopicContent = {
             'With an index, Postgres jumps between the index and the table. For 1% of the rows that’s great, for 99% it’s a detour. It is a problem if you want only a few rows. Then look for a function around the column, a different type, old statistics, or an index that starts with another column.',
           options: [
             {
-              text: 'The query needs most of the rows, or the table is tiny; then reading everything is simply the faster way',
+              text: 'The query needs most of the rows, or the table is tiny; then Postgres reads it faster without the index',
               isCorrect: true,
             },
             {
@@ -1551,7 +1551,7 @@ export const databases: TopicContent = {
               text: 'A normal index can’t contain the sign `%`; a hash index helps, as it can contain each of the signs',
             },
             {
-              text: 'A normal index is sorted from the first letter, and that is unknown here; a trigram index can help',
+              text: 'A normal index is sorted from the first letter, and that is unknown here; a trigram index helps',
               isCorrect: true,
             },
             {
@@ -1601,7 +1601,7 @@ export const databases: TopicContent = {
               text: 'The index lies completely in memory; after a restart, it must read the table once to fill the memory again',
             },
             {
-              text: 'The index has all the columns that the query needs; for pages that changed lately, it must check who sees them',
+              text: 'The index has all the columns that the query needs; for pages that changed lately, it must read the table to check',
               isCorrect: true,
             },
           ],
@@ -1642,7 +1642,7 @@ export const databases: TopicContent = {
               text: 'Check how big each one is, and drop the biggest; it always takes the most time when a row is added',
             },
             {
-              text: 'Drop all of them, and create one again when a user complains; the rest of them were not needed',
+              text: 'Delete all of them, and create one again when a user complains; the rest of them were not needed',
             },
             {
               text: 'Check how often each one is used, also on replicas; keep those that guard a rule, such as `unique`',
@@ -1687,7 +1687,7 @@ export const databases: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'It also deletes the rows of other tables; switch off all foreign keys first, and delete table by table',
+              text: 'It also deletes matching data in other tables; switch off all foreign keys before, and delete table by table',
             },
             {
               text: 'It begins with the newest rows; sort the table by date first, and then delete only the first half of it',

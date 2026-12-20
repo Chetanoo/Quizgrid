@@ -19,12 +19,16 @@ export const react: TopicContent = {
           explanation:
             'The build tool turns JSX into `jsx()` calls. They return React elements, which are plain objects that describe the UI. No DOM node exists until React commits, so it is neither an HTML string nor a `document.createElement` call.',
           options: [
-            { text: 'An HTML template that the browser parses when the component loads' },
+            {
+              text: 'An HTML template that the browser parses and turns into DOM nodes when the component loads',
+            },
             {
               text: 'Syntax for describing UI that becomes function calls returning plain objects',
               isCorrect: true,
             },
-            { text: 'A string of HTML that React inserts into the page' },
+            {
+              text: 'A string of HTML that React inserts into the page with `innerHTML` after each render',
+            },
             { text: 'Syntax that becomes direct calls to `document.createElement`' },
           ],
         },
@@ -35,9 +39,15 @@ export const react: TopicContent = {
           explanation:
             'Props come from the parent and are read-only. State belongs to the component, which changes it through the setter. To change a prop’s value, a child calls a function the parent passed down, and the parent updates its own state.',
           options: [
-            { text: 'The component owns both and can change both' },
-            { text: 'The parent owns both, and the component can change only props' },
-            { text: 'The component owns props, the parent owns state, and neither can change' },
+            {
+              text: 'The component owns both, and it can change props and state through their setters',
+            },
+            {
+              text: 'The parent owns both, and the component can change only the props it receives from it',
+            },
+            {
+              text: 'The component owns props, the parent owns state, and neither can be changed after mount',
+            },
             {
               text: 'The parent owns props, the component owns state, and it can change only its state',
               isCorrect: true,
@@ -84,7 +94,9 @@ export const react: TopicContent = {
             {
               text: 'The setter returns a promise, and the new value is available only after that promise resolves',
             },
-            { text: 'React updates `name` only after the browser paints' },
+            {
+              text: 'React updates the `name` variable only after the browser has painted the next frame on screen',
+            },
             { text: '`console.log` shows a cached copy of the variable' },
           ],
         },
@@ -95,9 +107,15 @@ export const react: TopicContent = {
           explanation:
             'React compares the old and new state with `Object.is`. The reference is the same, so React can skip the render. A new object fixes it. React doesn’t freeze your state: the mutation worked, but React never learned about it.',
           options: [
-            { text: 'The setter runs too early; call it inside `useEffect`' },
-            { text: 'React can’t track nested fields; keep `age` in a ref' },
-            { text: 'The state is frozen; call `structuredClone` before every read' },
+            {
+              text: 'The setter runs too early in the click handler; call it inside `useEffect` after the change is made',
+            },
+            {
+              text: 'React can’t see changes in nested fields of an object; keep `age` in its own ref and read it from there',
+            },
+            {
+              text: 'The state object is frozen in development; call `structuredClone` before every read and write',
+            },
             {
               text: 'React gets the same object, so it sees no change; pass a new object with `{ ...user, age: 31 }`',
               isCorrect: true,
@@ -111,7 +129,9 @@ export const react: TopicContent = {
           explanation:
             'With stable keys React can match old rows to new ones and keep their state and DOM. `Math.random()` is unique, but it changes on every render, so every row is recreated. A key must be unique only among its siblings.',
           options: [
-            { text: 'It sets the order of the rows; use an increasing number' },
+            {
+              text: 'It sets the order in which the rows appear; use an increasing number',
+            },
             {
               text: 'It tells React which item is which between renders; use a stable id from the data',
               isCorrect: true,
@@ -119,7 +139,9 @@ export const react: TopicContent = {
             {
               text: 'It only hides a console warning; any unique value works, even `Math.random()`',
             },
-            { text: 'It gives each DOM node an id; it must be unique in the whole app' },
+            {
+              text: 'It becomes the `id` attribute of each DOM node; it must be unique in the whole app',
+            },
           ],
         },
         {
@@ -137,7 +159,9 @@ export const react: TopicContent = {
               text: 'The second row now has key 0, so React gives it the state of the deleted row',
               isCorrect: true,
             },
-            { text: 'The inputs lost their `onChange` handlers after the delete' },
+            {
+              text: 'The inputs lost their `onChange` handlers after the delete, so typing goes to the old rows',
+            },
           ],
         },
         {
@@ -150,7 +174,9 @@ export const react: TopicContent = {
             {
               text: 'React prints every falsy value, including false and null; return an empty string instead',
             },
-            { text: '`List` renders its own length; add a check inside `List`' },
+            {
+              text: '`List` renders the length of its `items` prop when it is empty; add a check inside `List`',
+            },
             { text: '`&&` turns 0 into the text “0”; use `||` instead' },
             {
               text: '`&&` returns the 0, and React prints numbers; write `items.length > 0 && <List />`',
@@ -173,7 +199,9 @@ export const react: TopicContent = {
               text: 'They do the same thing on click, but the second form is the one that lets you pass arguments',
             },
             { text: 'The first runs once; the second runs on every click' },
-            { text: 'The first calls `save` without an event; the second calls it with one' },
+            {
+              text: 'The first calls `save` without the event object; the second calls it with the event as its argument',
+            },
           ],
         },
         {
@@ -184,7 +212,7 @@ export const react: TopicContent = {
             'A controlled input takes its `value` from state, and `onChange` updates that state. An uncontrolled input keeps the value in the DOM, and you read it with a ref or `FormData`. Live validation and formatting are reasons to control it.',
           options: [
             {
-              text: 'It has an `onChange` handler; leave it uncontrolled when the form has validation',
+              text: 'It has an `onChange` handler; leave it uncontrolled when the form needs validation on every key press',
             },
             {
               text: 'It has a ref; leave it uncontrolled when the value must be formatted while typing',
@@ -194,7 +222,7 @@ export const react: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'It is inside a `<form>`; leave it uncontrolled when there is no submit button',
+              text: 'It sits inside a `<form>` element; leave it uncontrolled when the form has no submit button at all',
             },
           ],
         },
@@ -208,7 +236,7 @@ export const react: TopicContent = {
             { text: 'In both, with an effect that copies changes from one to the other' },
             { text: 'In their closest common parent, passed down as props', isCorrect: true },
             { text: 'In the first sibling, which passes it to the second through a ref' },
-            { text: 'In a global store, because siblings can’t share props' },
+            { text: 'In a global store, so that neither sibling has to own it' },
           ],
         },
         {
@@ -218,8 +246,8 @@ export const react: TopicContent = {
           explanation:
             'No array means “run after every render”: more exactly, after every render that reaches the screen. An empty array means “after mount only”. `[id]` runs after mount too, which people often forget. Effects never run before the first render, because the DOM isn’t there yet.',
           options: [
-            { text: 'Never; once; on every render' },
-            { text: 'Once; on every render; when `id` changes but not on mount' },
+            { text: 'Never runs on its own; runs once on mount; runs on every render' },
+            { text: 'Once on mount; on every render; when `id` changes, not on mount' },
             { text: 'After every render; before the first render; when `id` changes' },
             {
               text: 'After every render; after mount; after mount and when `id` changes',
@@ -235,13 +263,17 @@ export const react: TopicContent = {
             'React knows nothing about your timer, so it can’t stop it for you. The cleanup function runs before the effect runs again and on unmount. Returning the timer id does nothing: React expects a function.',
           options: [
             {
-              text: 'The timer survives unmounting, and re-runs add more timers; return a function that calls `clearInterval`',
+              text: 'The timer survives unmount, and each re-run adds another; return a function that calls `clearInterval`',
               isCorrect: true,
             },
-            { text: 'The timer stops after the first render; return the timer id' },
-            { text: 'React throws an error on unmount; return `null`' },
             {
-              text: 'Nothing goes wrong, because React tracks timers and clears them when the component unmounts; return nothing',
+              text: 'The timer stops after the first render, and every later render needs a new one; return the timer id',
+            },
+            {
+              text: 'React throws an error when the component unmounts while a timer is still running; return `null` from the effect',
+            },
+            {
+              text: 'Nothing goes wrong: React tracks the timers a component starts and clears them on unmount; return nothing',
             },
           ],
         },
@@ -252,13 +284,17 @@ export const react: TopicContent = {
           explanation:
             'This happens only in development. If the second run breaks something, the cleanup is missing or incomplete. Fix the cleanup. Don’t block the second run with a ref, because that hides the real problem.',
           options: [
-            { text: 'Yes, the component is rendered twice in the tree by mistake' },
+            {
+              text: 'Yes, the component is rendered twice in the tree by mistake, often by a duplicated route',
+            },
             {
               text: 'No, Strict Mode mounts, cleans up and mounts again to reveal missing cleanup',
               isCorrect: true,
             },
-            { text: 'Yes, the dependency array is wrong' },
-            { text: 'No, effects also run twice in production' },
+            {
+              text: 'Yes, the dependency array is wrong, so React runs the effect again right after mount',
+            },
+            { text: 'No, effects run twice on mount in production as well' },
           ],
         },
       ],
@@ -277,12 +313,14 @@ export const react: TopicContent = {
             'React doesn’t know your variable names. It knows “first hook, second hook, third hook”. If one is skipped, all later hooks read the wrong value. `use`, which reads a promise or a context, may be called in conditions and loops.',
           options: [
             { text: 'Conditions run outside render; `useRef` is the exception' },
-            { text: 'It makes rendering slower; `useMemo` is the exception' },
+            { text: 'It makes every render slower to schedule; `useMemo` is the exception' },
             {
               text: 'React matches hooks to stored values by call order; `use` is the exception',
               isCorrect: true,
             },
-            { text: 'React matches hooks by variable name; `useContext` is the exception' },
+            {
+              text: 'React matches hooks to stored values by their variable names; `useContext` is the exception',
+            },
           ],
         },
         {
@@ -296,8 +334,10 @@ export const react: TopicContent = {
               text: "Compute it during render: `const fullName = first + ' ' + last`",
               isCorrect: true,
             },
-            { text: 'Keep the state, but update it in `useLayoutEffect`' },
-            { text: 'Keep it in a ref, so it doesn’t cause a render' },
+            {
+              text: 'Keep the state, but update it in `useLayoutEffect` so the screen never shows the old name',
+            },
+            { text: 'Keep it in a ref, so changing it doesn’t cause an extra render' },
             { text: 'Wrap the setter in `useCallback`' },
           ],
         },
@@ -308,9 +348,11 @@ export const react: TopicContent = {
           explanation:
             'The cleanup runs before the effect runs for the next `query`, so it is the right place to cancel the old request. A debounce sends fewer requests, but two slow responses can still arrive in the wrong order. A query library solves this for you.',
           options: [
-            { text: 'Remove `query` from the dependency array' },
+            { text: 'Remove `query` from the dependency array so the effect runs only once' },
             { text: 'Put the results in a ref instead of state' },
-            { text: 'Add a debounce, so responses always arrive in order' },
+            {
+              text: 'Add a debounce to the input, so the responses always arrive in the order they were sent',
+            },
             {
               text: 'Abort or ignore the previous request in the effect’s cleanup',
               isCorrect: true,
@@ -326,17 +368,17 @@ export const react: TopicContent = {
             'This is a stale closure. The effect ran once, so its callback sees only the first render’s values. With `count` as a dependency the timer restarts on each change. With `useEffectEvent` one timer keeps running and reads the latest value.',
           options: [
             {
-              text: '`setInterval` copies its arguments; pass `count` as the third argument, or use `setTimeout`',
+              text: '`setInterval` copies its arguments at start; pass `count` as the third argument, or switch to `setTimeout`',
             },
             {
               text: 'The callback closes over the first render’s `count`; add `count` to the dependencies, or read it in `useEffectEvent`',
               isCorrect: true,
             },
             {
-              text: 'React pauses state updates while timers run; use `flushSync`, or a transition',
+              text: 'React pauses state updates while a timer is running; wrap the log in `flushSync`, or start the timer inside a transition',
             },
             {
-              text: 'Strict Mode keeps the first timer; turn it off, or use a ref to run the effect once',
+              text: 'Strict Mode keeps the first timer alive; turn Strict Mode off, or keep a ref so that the effect body runs only once',
             },
           ],
         },
@@ -347,12 +389,16 @@ export const react: TopicContent = {
           explanation:
             'A ref survives renders but never causes one. Use it for DOM nodes, timer ids and similar values. If the user should see the value, it must be state, no matter how often it changes.',
           options: [
-            { text: 'For values that change often; the screen updates after a short delay' },
+            {
+              text: 'For values that change very often; the screen updates after a short delay, in a batch',
+            },
             {
               text: 'For values the JSX doesn’t show, such as timer ids; nothing happens on screen',
               isCorrect: true,
             },
-            { text: 'For values shared between components; all of them re-render' },
+            {
+              text: 'For values shared between several components; all of them re-render on a change',
+            },
             { text: 'For large objects; only the component with the ref re-renders' },
           ],
         },
@@ -363,7 +409,7 @@ export const react: TopicContent = {
           explanation:
             'The comparison is shallow: one `Object.is` check per prop. Two objects with the same content are still two different objects. Move the style outside the component or memoize it.',
           options: [
-            { text: 'The rendered HTML; inline styles always change the HTML' },
+            { text: 'The rendered HTML of the component; inline styles always change that HTML' },
             { text: 'Props, deeply; it can’t compare CSS values' },
             {
               text: 'Each prop, by `Object.is`; the object is new on every render',
@@ -384,7 +430,7 @@ export const react: TopicContent = {
               isCorrect: true,
             },
             {
-              text: '`useMemo` is for components, `useCallback` is for hooks; skip both in small apps, because they matter only with hundreds of components',
+              text: '`useMemo` is for components, `useCallback` is for hooks; skip both in small apps, where they matter only with hundreds of components',
             },
             {
               text: '`useMemo` runs after render, `useCallback` runs before it; skip both in effects',
@@ -424,12 +470,16 @@ export const react: TopicContent = {
             {
               text: 'When the state must be shared by many components in different parts of the app',
             },
-            { text: 'When updates must not cause a render' },
+            {
+              text: 'When updates must not cause a render, such as counters that run in the background',
+            },
             {
               text: 'When several values change together and many handlers repeat the same update logic',
               isCorrect: true,
             },
-            { text: 'When the state is loaded from an API' },
+            {
+              text: 'When the state is loaded from an API and has to be refetched from time to time',
+            },
           ],
         },
         {
@@ -439,10 +489,10 @@ export const react: TopicContent = {
           explanation:
             'Calling a custom hook is like pasting its code into the component. Each component gets its own `useState`. To share the count, lift it up, or put it in context or a store.',
           options: [
-            { text: 'Yes, because the hook is a single module' },
+            { text: 'Yes, the hook’s module is loaded once, so its state lives in one place' },
             { text: 'No, each call has its own state; only the logic is shared', isCorrect: true },
-            { text: 'Yes, but only if they have the same parent' },
-            { text: 'No, unless both components are wrapped in `memo`' },
+            { text: 'Yes, but only if both components have the same parent' },
+            { text: 'No, unless both components are wrapped in `memo` with the same props' },
           ],
         },
         {
@@ -452,9 +502,9 @@ export const react: TopicContent = {
           explanation:
             'A different key means a different component to React, so it mounts a new one with fresh state, including all children. The initial value of `useState` is used only on the first render, so a changed `userId` would be ignored.',
           options: [
-            { text: 'Wrap `ProfileForm` in `memo`' },
+            { text: 'Wrap `ProfileForm` in `memo` so it renders again with new props' },
             { text: 'Pass `userId` as the initial value of each `useState`' },
-            { text: 'Call `forceUpdate` in the parent' },
+            { text: 'Call `forceUpdate` in the parent when `userId` changes' },
             { text: 'Render it as `<ProfileForm key={userId} />`', isCorrect: true },
           ],
         },
@@ -470,7 +520,7 @@ export const react: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'It catches all errors below it, including those in click handlers; it misses only failed network requests',
+              text: 'It catches all errors below it, including click handlers; it misses only failed network requests',
             },
             { text: 'It catches errors in event handlers; it misses errors in rendering' },
             { text: 'It catches its own errors and its children’s; it misses errors in effects' },
@@ -494,7 +544,7 @@ export const react: TopicContent = {
               isCorrect: true,
             },
             {
-              text: '`lazy` loads the code after the page is idle, `Suspense` hides errors; the user sees nothing',
+              text: '`lazy` loads the code after the page is idle, `Suspense` hides errors while it loads; the user sees nothing',
             },
           ],
         },
@@ -506,10 +556,12 @@ export const react: TopicContent = {
             'It returns `[state, formAction, isPending]`. Your action gets the previous state and the `FormData`, and what it returns becomes the new state. So return expected errors, such as a taken name: they become state. A thrown error goes to the nearest error boundary. Showing an optimistic value is the job of `useOptimistic`.',
           options: [
             {
-              text: 'The form’s current field values, their errors, and a setter for each field; it replaces `useState` for each input',
+              text: 'The form’s current field values, their errors, and a setter for each field; it replaces one `useState` per input',
             },
             { text: 'A ref to the form and its errors; it replaces `FormData`' },
-            { text: 'The optimistic value and a rollback function; it replaces a cache' },
+            {
+              text: 'The optimistic value and a rollback function for failed requests; it replaces a cache of server data',
+            },
             {
               text: 'The last result, an action for the form, and a pending flag; it replaces manual loading, error and result state',
               isCorrect: true,
@@ -524,14 +576,16 @@ export const react: TopicContent = {
             'Test what the user sees and does, and fake only the network. Tests tied to state or hook calls break when you refactor, even if the form still works. Big snapshots get updated without anyone reading them.',
           options: [
             {
-              text: 'Set the component’s state directly and check the new state; avoid clicking buttons',
+              text: 'Set the component’s state directly and check the new state; avoid clicking any buttons',
             },
             {
               text: 'Find fields by label, type, click, and check the visible result; avoid internal state and hook calls',
               isCorrect: true,
             },
             { text: 'Take a snapshot of the whole form; avoid checking any text' },
-            { text: 'Mock every hook and check how often it was called; avoid rendering children' },
+            {
+              text: 'Mock every hook and check how often each one was called; avoid rendering children in the test',
+            },
           ],
         },
       ],
@@ -549,9 +603,9 @@ export const react: TopicContent = {
           explanation:
             'Render calculates the new tree, commit changes the DOM, and `useLayoutEffect` runs before the browser paints. `useEffect` usually runs after the paint, but React may run it earlier after a click or a key press. A strong answer adds that only the render phase can be interrupted.',
           options: [
-            { text: 'Commit, render, paint, layout effects, effects' },
-            { text: 'Render, paint, commit, effects, layout effects' },
-            { text: 'Queue the update, commit, render, effects, paint' },
+            { text: 'Queue the update, commit, render, paint, layout effects, effects' },
+            { text: 'Queue the update, render, paint, commit, effects, layout effects' },
+            { text: 'Queue the update, render, commit, effects, paint, layout effects' },
             {
               text: 'Queue the update, render, commit, layout effects, paint, effects',
               isCorrect: true,
@@ -565,13 +619,17 @@ export const react: TopicContent = {
           explanation:
             'State belongs to a place in the tree. A different type or key at that place removes the whole subtree and its state. Changed props never reset state. This is also why a component defined inside another component loses its state: it has a new type on every render.',
           options: [
-            { text: 'It compares the component’s props; if they are equal, the state stays' },
+            {
+              text: 'It compares the component’s props with the last ones; if equal, the state stays',
+            },
             {
               text: 'It checks the position in the tree, the type and the key; if all match, the state stays',
               isCorrect: true,
             },
             { text: 'It keeps state as long as the component’s file is loaded' },
-            { text: 'It compares the old and new DOM; if the tag is the same, the state stays' },
+            {
+              text: 'It compares the old and new DOM; if the tag at that place is the same, the state stays',
+            },
           ],
         },
         {
@@ -585,8 +643,12 @@ export const react: TopicContent = {
               text: 'The browser paints the first position before the effect runs; use `useLayoutEffect`',
               isCorrect: true,
             },
-            { text: 'The effect runs before the DOM exists; use `useRef`' },
-            { text: 'State updates in effects are ignored; use `flushSync`' },
+            {
+              text: 'The effect runs before the DOM node exists, so the size is 0; use `useRef` instead',
+            },
+            {
+              text: 'State updates inside effects are applied one frame late; wrap them in `flushSync`',
+            },
             { text: 'The effect runs twice in production; use `useMemo`' },
           ],
         },
@@ -597,8 +659,12 @@ export const react: TopicContent = {
           explanation:
             'Before React 16, rendering was one recursive call that could not stop. Fibers are linked records, so React can work in small units and pause between them. It all still happens on the main thread. Diffing existed before Fiber.',
           options: [
-            { text: 'A thread in the browser; it made rendering run in parallel' },
-            { text: 'A copy of the DOM in memory; it made diffing possible for the first time' },
+            {
+              text: 'A separate thread in the browser for React; it made rendering run in parallel with your code',
+            },
+            {
+              text: 'A copy of the DOM kept in memory; it made diffing the old and new tree possible for the first time',
+            },
             {
               text: 'React’s internal record per component; it made rendering work that can pause and continue',
               isCorrect: true,
@@ -614,7 +680,9 @@ export const react: TopicContent = {
             'A paused or restarted render calls your component again. If it sends an analytics event or changes a global array during render, that happens too many times. Side effects belong in event handlers and effects. React doesn’t use parallel threads for rendering.',
           options: [
             { text: 'Impure components can’t use hooks; the app fails to compile' },
-            { text: 'React caches every render; an impure one fills the memory' },
+            {
+              text: 'React caches the output of every render; an impure component fills the memory with copies that never match the screen',
+            },
             {
               text: 'Renders run in parallel threads, so two components can write to the same variable at once and one of the values gets lost',
             },
@@ -670,13 +738,15 @@ export const react: TopicContent = {
             'React can pause a render, and an external store can change during that pause. Some components then read the old value and some the new one. React’s own state doesn’t have this problem. One trap: `getSnapshot` must return the same reference while the data is unchanged.',
           options: [
             {
-              text: 'The DOM and the server HTML show different values after hydration; it throws the HTML away and renders again in the browser',
+              text: 'The DOM and the server HTML show different values after hydration; it throws the server HTML away and renders the page again in the browser',
             },
             {
               text: 'Components on one screen show different values of the same store; it checks the store again and renders synchronously if it changed',
               isCorrect: true,
             },
-            { text: 'The screen flickers between frames; it delays updates until the next paint' },
+            {
+              text: 'The screen flickers between two frames while the store updates; it delays every update until the next paint',
+            },
             { text: 'A component unmounts while a request is running; it cancels the request' },
           ],
         },
@@ -688,14 +758,14 @@ export const react: TopicContent = {
             'A mismatch means the first browser render differs from the server’s HTML. So the cause is always something that gives a different result in the two places. Since React 19.3, `use(browser())` skips the server for one component. For ids, use `useId`.',
           options: [
             {
-              text: 'Dates or random values, browser APIs read during render, invalid HTML nesting; pass values from the server, skip the server for that part, fix the markup',
+              text: 'Dates or random values, browser APIs in render, invalid HTML nesting; pass the value from the server, skip the server there, fix the markup',
               isCorrect: true,
             },
             {
               text: 'Slow network, large images, missing keys; add a CDN, compress images, add keys',
             },
             {
-              text: 'Missing `memo`, inline objects, large context; memoize components, values and providers',
+              text: 'Missing `memo`, inline objects, a large context value; memoize the components, the values and the providers',
             },
             {
               text: 'Effects without cleanup, stale closures, race conditions; add cleanup functions, complete the dependency arrays, and cancel old requests',
@@ -734,7 +804,9 @@ export const react: TopicContent = {
               text: 'Plain data, dates, promises, JSX and Server Functions work; ordinary functions and your own class instances fail',
               isCorrect: true,
             },
-            { text: 'Everything works, because both run in the same process' },
+            {
+              text: 'Everything works, as long as the Client Component is imported directly by the Server Component that renders it on the page',
+            },
             { text: 'Functions work; JSX and promises fail' },
           ],
         },
@@ -745,15 +817,19 @@ export const react: TopicContent = {
           explanation:
             "A `'use server'` function is a public endpoint. Hiding a button changes only the UI. The function must check who is calling, whether they may delete this invoice, and whether the argument is valid. Treat it like any API route.",
           options: [
-            { text: 'Yes, because users can’t see the server code' },
             {
-              text: 'Yes, if the button is also disabled and not only hidden, because then the browser can never send the request',
+              text: 'Yes, users can’t see the server code, so they can’t know the function exists',
+            },
+            {
+              text: 'Yes, if the button is also disabled and not only hidden: then the browser has no way to send the request',
             },
             {
               text: 'No, anyone can send the request; check the user and permission and validate the id inside the function',
               isCorrect: true,
             },
-            { text: "No, so move the function to a separate file with `'use client'`" },
+            {
+              text: "No, so move the function into a separate file marked with `'use client'` and import it only from there instead",
+            },
           ],
         },
         {
@@ -767,12 +843,14 @@ export const react: TopicContent = {
               text: 'It adds memoization at build time; no, leave the existing code or remove it with careful testing',
               isCorrect: true,
             },
-            { text: 'It converts components to WebAssembly; yes, because hooks no longer run' },
             {
-              text: 'It removes unused components from the bundle; no, the two things are not related',
+              text: 'It converts components to WebAssembly; yes, hooks no longer run after compilation',
             },
             {
-              text: 'It memoizes at runtime in the browser; yes, because using both together makes React compare everything twice',
+              text: 'It removes unused components from the bundle; no, the two things are not related at all',
+            },
+            {
+              text: 'It memoizes at runtime in the browser; yes, using both makes React compare everything twice',
             },
           ],
         },
@@ -783,14 +861,18 @@ export const react: TopicContent = {
           explanation:
             'Example: a chat effect reconnects when `roomId` changes, but only reads `theme` to show a message. Put the message into an effect event, and a theme change no longer reconnects. Using it only to silence the dependency lint rule hides bugs.',
           options: [
-            { text: 'It runs effects on the server; a mistake in Client Components' },
-            { text: 'It makes event handlers faster; a mistake on small components' },
+            {
+              text: 'It runs effects on the server during streaming; it is a mistake in Client Components',
+            },
+            {
+              text: 'It makes event handlers faster by skipping the render; it is a mistake on small components',
+            },
             {
               text: 'It reads the latest values without re-running the effect; a mistake when the effect should react to that value',
               isCorrect: true,
             },
             {
-              text: 'It replaces the cleanup function of an effect; a mistake with timers and subscriptions, which still need one',
+              text: 'It replaces the cleanup function of an effect; it is a mistake with timers and subscriptions, which still need one',
             },
           ],
         },
@@ -831,7 +913,7 @@ export const react: TopicContent = {
           options: [
             { text: 'URL; local state; context; query cache', isCorrect: true },
             { text: 'Global store; global store; global store; global store' },
-            { text: 'Local state; URL; query cache; context' },
+            { text: 'Local state; URL with a hash; query cache; context' },
             { text: 'Context; local state; URL; local state with an effect' },
           ],
         },
@@ -842,15 +924,19 @@ export const react: TopicContent = {
           explanation:
             'You hold a copy that other users can make outdated at any moment. So the real problem is caching: when to refetch, how to share one request, what to refresh after a change. Being asynchronous is only a part of it.',
           options: [
-            { text: 'Server data is larger; the library compresses it' },
             {
-              text: 'Server data is read-only in the browser; the library stops components from changing it and throws an error when they try',
+              text: 'Server data is larger than client state; the library compresses it and stores it in IndexedDB',
             },
             {
-              text: 'The server owns it and your copy can be out of date; the library handles caching, shared requests, refetching and invalidation',
+              text: 'Server data is read-only in the browser; the library stops components from changing it and throws an error each time they try',
+            },
+            {
+              text: 'The server owns the data, and your copy can go stale; the library handles caching, deduping, refetching and invalidation',
               isCorrect: true,
             },
-            { text: 'Server data is asynchronous; the library makes requests synchronous' },
+            {
+              text: 'Server data is asynchronous; the library turns every request into a synchronous call that components can read directly during render',
+            },
           ],
         },
         {
@@ -860,13 +946,17 @@ export const react: TopicContent = {
           explanation:
             'Every reader of a context re-renders on any change. A store lets a component subscribe to one slice, so only that component updates. The size of the value doesn’t matter. How often it changes, and how many components read it, does.',
           options: [
-            { text: 'Context for small values, a store for large objects' },
+            {
+              text: 'Context for small values such as a theme, a store for large objects such as lists',
+            },
             {
               text: 'Context for values that rarely change, a store for frequent updates with many readers',
               isCorrect: true,
             },
-            { text: 'Context for one component, a store for two or more' },
-            { text: 'Context for class components, a store for function components' },
+            {
+              text: 'Context for data that one component uses, a store for data that two or more use',
+            },
+            { text: 'Context for class components, a store for function components with hooks' },
           ],
         },
         {
@@ -878,7 +968,7 @@ export const react: TopicContent = {
           options: [
             { text: 'CSR for all three, to keep one approach' },
             { text: 'SSR; SSG; CSR' },
-            { text: 'ISR; SSG; SSR with no cache' },
+            { text: 'ISR; SSG with a nightly build; SSR with no cache' },
             { text: 'SSG; CSR or streaming SSR; ISR', isCorrect: true },
           ],
         },
@@ -890,14 +980,16 @@ export const react: TopicContent = {
             'With grouping by type, one change touches `components`, `hooks`, `api` and `types`. That is fine for a small app. With 10 developers, feature folders give clear ownership and fewer conflicts. Keep the shared folder small, or it collects everything.',
           options: [
             {
-              text: 'By type, because all components belong in one place and every developer then knows where to look',
+              text: 'By type, with all components in one folder and all hooks in another, so everyone knows where to look',
             },
             {
               text: 'By feature, so one change stays in one folder, with a small shared folder for common code',
               isCorrect: true,
             },
             { text: 'By developer, so nobody edits the same files' },
-            { text: 'By route only, with no shared code between routes' },
+            {
+              text: 'By route only, with each route folder holding its own copy of any shared code',
+            },
           ],
         },
         {
@@ -925,9 +1017,11 @@ export const react: TopicContent = {
           explanation:
             'Pass the content as `children` or parts such as `<Card.Header>`. Replace conflicting booleans like `isPrimary` and `isDanger` with one `variant`, so an impossible mix can’t be written. An `options` object only moves the same problem.',
           options: [
-            { text: 'Group the 14 booleans into one `options` object' },
-            { text: 'Copy it into 14 separate components' },
-            { text: 'Move the booleans into context' },
+            {
+              text: 'Group the 14 booleans in one `options` object that is passed as a single prop',
+            },
+            { text: 'Copy it 14 times, one separate component for each boolean flag' },
+            { text: 'Move the booleans to a context that every card reads its flags from' },
             {
               text: 'Use composition for content, and one `variant` prop for the look',
               isCorrect: true,
@@ -941,13 +1035,15 @@ export const react: TopicContent = {
           explanation:
             'Components use a hook and receive your model, never the raw response. When a field is renamed, you change one mapping. Validation, for example with Zod, fails at the border with a clear message. Optional chaining hides the problem and shows empty fields.',
           options: [
-            { text: 'In each component, with optional chaining on every field' },
-            { text: 'In a global store, with the raw response saved as it is' },
+            {
+              text: 'In each component that needs the data, with optional chaining on every field',
+            },
+            { text: 'In a global store, with the raw response saved as it is, so nothing is lost' },
             {
               text: 'In an API layer that validates each response and maps it to the app’s own model',
               isCorrect: true,
             },
-            { text: 'In effects, with try/catch around the render' },
+            { text: 'In effects inside the components, with try/catch around the render' },
           ],
         },
         {
@@ -965,7 +1061,9 @@ export const react: TopicContent = {
               text: 'An `HttpOnly`, `Secure`, `SameSite` cookie, because scripts can’t read it; you must also handle CSRF',
               isCorrect: true,
             },
-            { text: 'A global variable in the bundle, because it is minified' },
+            {
+              text: 'A global variable in the bundle, because the minified code hides it from attackers who read the page',
+            },
           ],
         },
         {
@@ -998,10 +1096,14 @@ export const react: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'When the app is slow, because each part loads on its own and is smaller; you pay with a longer build and more servers',
+              text: 'When the app is slow: each part loads on its own and is smaller; you pay with a longer build, more servers and more config',
             },
-            { text: 'When the app has more than 50 components; you pay with more tests' },
-            { text: 'Always for new projects; the cost is only in the first setup' },
+            {
+              text: 'When the app has more than 50 components and several pages; you pay with more tests and slower CI',
+            },
+            {
+              text: 'Always for new projects, to keep every part small from day one; the cost is only in the first setup',
+            },
           ],
         },
         {
@@ -1029,11 +1131,15 @@ export const react: TopicContent = {
           explanation:
             'Integration tests give the most confidence for their cost in a frontend app. End-to-end tests are slow and break more easily, so keep them for login, payment and similar flows. With everything mocked, tests can pass while the app is broken.',
           options: [
-            { text: 'Almost all end-to-end, because they are closest to the user' },
             {
-              text: 'Almost all unit tests with every dependency mocked, because they are the fastest and show exactly which function broke',
+              text: 'Almost all end-to-end tests: they run the real app like a user does, so they catch the most real bugs',
             },
-            { text: 'The same number of each, for balance' },
+            {
+              text: 'Almost all unit tests with every dependency mocked: they are the fastest and show exactly which function broke',
+            },
+            {
+              text: 'The same number of each kind, so no layer of the app is tested more than another',
+            },
             {
               text: 'Unit for pure logic, most tests as integration with a fake network, end-to-end for a few critical flows',
               isCorrect: true,
@@ -1047,15 +1153,19 @@ export const react: TopicContent = {
           explanation:
             'Small steps that you can release and undo. The tests protect you, and the new build helps everyone at once. Class components still work in React 19, so converting them has low value by itself. A full rewrite is the riskiest choice.',
           options: [
-            { text: 'Freeze features for a few months and rewrite everything' },
+            {
+              text: 'Freeze features for a few months, rewrite everything with hooks and Vite, then release it all at once',
+            },
             {
               text: 'Add end-to-end tests, move the build to Vite or a framework, upgrade React in steps, and convert old files when you touch them',
               isCorrect: true,
             },
             {
-              text: 'Convert all class components to hooks first, because the new build tools and React 19 no longer support classes, then change the build',
+              text: 'Convert all class components to hooks first, then change the build; React 19 and Vite no longer support class components at all',
             },
-            { text: 'Start a new app next to it and switch all users on one day' },
+            {
+              text: 'Start a new app next to the old one, rebuild every screen there, and switch all users over on one day',
+            },
           ],
         },
         {
@@ -1066,10 +1176,10 @@ export const react: TopicContent = {
             'Batching turns 50 updates a second into a few renders. A store by id updates only the changed rows, and virtualization keeps the DOM small. A strong answer also covers failure: number the messages, reload the snapshot after a gap, and show when data is old.',
           options: [
             {
-              text: 'Poll the API every 20 ms, keep rows in local state, render the full table with `memo`',
+              text: 'Poll the API every 20 ms, keep the rows in local state, and render the full table with `memo` on each row',
             },
             {
-              text: 'WebSocket, `setState` on each message, filters in context, CSS to hide extra rows',
+              text: 'WebSocket, `setState` on each message, filters in context, and CSS that hides the rows below the fold',
             },
             {
               text: 'WebSocket with batched updates, a store keyed by order id, filters in the URL, a virtualized table',
@@ -1101,7 +1211,7 @@ export const react: TopicContent = {
               isCorrect: true,
             },
             { text: 'LCP, loading, 4 s; FID, first input, 300 ms; TBT, blocking, 200 ms' },
-            { text: 'TTFB, server, 200 ms; INP, response to actions, 500 ms; LCP, loading, 2.5 s' },
+            { text: 'TTFB, server, 200 ms; INP, response to actions, 500 ms; LCP, loading, 3 s' },
           ],
         },
         {
@@ -1130,7 +1240,7 @@ export const react: TopicContent = {
             '“Slow” can mean loading, typing or scrolling, and each has a different fix. Without a starting number you can’t prove that you improved anything. Development builds are slower, and your laptop is faster than your users’ phones, so both mislead you.',
           options: [
             {
-              text: 'Add `memo` to the biggest components first, because re-renders are nearly always the reason, and then ask the person to try again',
+              text: 'Add `memo` to the biggest components first; re-renders are nearly always the reason, so ask the person to try again after',
             },
             { text: 'Profile the development build on your own laptop' },
             {
@@ -1207,7 +1317,7 @@ export const react: TopicContent = {
             },
             { text: 'Count the lines in `src`; start with the longest components' },
             {
-              text: 'Check the Lighthouse score; start by removing comments, spaces and long variable names, because they take most of the space',
+              text: 'Check the Lighthouse score; start by removing comments, spaces and long variable names, which take most of the space',
             },
             { text: 'Read `package.json`; start by removing dev dependencies' },
           ],
@@ -1226,8 +1336,8 @@ export const react: TopicContent = {
               text: 'On routes and heavy widgets; they hurt on content the user sees first and when chunks are tiny',
               isCorrect: true,
             },
-            { text: 'On shared UI parts such as buttons; they hurt on routes' },
-            { text: 'On the first screen; they hurt in dialogs and editors' },
+            { text: 'On shared UI parts such as buttons and inputs; they hurt only on routes' },
+            { text: 'On the first screen, so it shows sooner; they hurt in dialogs and editors' },
           ],
         },
         {
@@ -1238,12 +1348,18 @@ export const react: TopicContent = {
             'Follow the image’s path from the server to the screen. Common finds: JavaScript adds the image late, or it has `loading="lazy"`, which makes LCP worse. Add `fetchPriority="high"`, and use AVIF or WebP with `srcset`.',
           options: [
             {
-              text: 'Server response; whether the image is in the HTML; its priority; its size; what blocks it from showing',
+              text: 'Server response; whether the image is in the HTML; its priority; its size; what blocks its paint',
               isCorrect: true,
             },
-            { text: 'The number of re-renders; `memo`; context; the size of the state' },
-            { text: 'The image’s colors; its alt text; its border; its shadow' },
-            { text: '`loading="lazy"` on the image; a spinner; a longer cache time' },
+            {
+              text: 'The number of re-renders; missing `memo`; context updates; the size of the state',
+            },
+            {
+              text: 'The image’s colors; its alt text; its border; its shadow; its position in the CSS file',
+            },
+            {
+              text: '`loading="lazy"` on the image; a spinner while it loads; a longer cache time; a smaller logo',
+            },
           ],
         },
         {
@@ -1255,13 +1371,15 @@ export const react: TopicContent = {
           options: [
             { text: 'Check the Network panel; compress the images' },
             {
-              text: 'Run Lighthouse and look at the total score; improve the server response time, then add a cache in front of the filter request',
+              text: 'Run Lighthouse and look at the total score; improve the server response time, then add a cache in front of the filter request and the API',
             },
             {
               text: 'Record the click in the Performance panel; find the slow part, then split or reduce work, or move the heavy update to a transition',
               isCorrect: true,
             },
-            { text: 'Read the bundle report; move the filter to a separate chunk' },
+            {
+              text: 'Read the bundle report; move the filter into a separate chunk that loads on demand',
+            },
           ],
         },
         {
@@ -1273,9 +1391,11 @@ export const react: TopicContent = {
           options: [
             { text: 'Slow JavaScript; load scripts with `defer`' },
             {
-              text: 'Too many re-renders while the page loads; memoize the components that show images and banners, and load the fonts in an effect',
+              text: 'Too many re-renders while the page loads; memoize the components that show images and banners, and load the fonts later in an effect',
             },
-            { text: 'CSS animations with `transform`; remove them' },
+            {
+              text: 'CSS animations that use `transform`; remove them or replace them with changes to `top` and `left`',
+            },
             {
               text: 'Content that appears or changes size without reserved space; set image sizes, use a similar fallback font, reserve space for banners',
               isCorrect: true,
@@ -1290,7 +1410,7 @@ export const react: TopicContent = {
             'Three nested components with 300 ms requests take 900 ms, although the requests may not depend on each other. Start them together with a route loader or `Promise.all`. If one really needs the other’s result, do both on the server, where the delay between them is small.',
           options: [
             {
-              text: 'Too many requests at the same time, so the browser puts them in a queue and each one gets slower; send them one by one, starting with the smallest',
+              text: 'Too many requests at the same time, so the browser puts them in a queue and each one gets slower; send them one by one, starting with the smallest one',
             },
             {
               text: 'Requests that wait for each other, often because a child fetches only after its parent has loaded; start them together in the route loader or on the server',
@@ -1308,14 +1428,16 @@ export const react: TopicContent = {
             'You pay for the comparison and then render anyway. The code is also harder to read, and a missing dependency gives you an old value. Measure first. With React Compiler you rarely write memoization by hand.',
           options: [
             {
-              text: 'When the component has more than three props, because comparing them is slower than rendering',
+              text: 'When the component has more than three props, and comparing them all costs more than rendering it again',
             },
-            { text: 'When the component uses hooks' },
+            { text: 'When the component uses hooks, whose values `memo` can’t compare' },
             {
               text: 'When a prop is new on every render, the component is cheap, or the props change almost every time',
               isCorrect: true,
             },
-            { text: 'When the app runs in production mode' },
+            {
+              text: 'When the app runs in production mode, where React already skips renders of unchanged components by itself',
+            },
           ],
         },
         {
@@ -1329,11 +1451,15 @@ export const react: TopicContent = {
               text: 'A memory leak from timers, listeners or growing caches; compare heap snapshots before and after repeating one action',
               isCorrect: true,
             },
-            { text: 'A large bundle; run the bundle analyzer again after an hour' },
             {
-              text: 'A slow server that gets more load during the day; check the time to first byte every few minutes',
+              text: 'A large bundle that keeps growing while the app runs; run the bundle analyzer again after an hour of use and compare the two reports',
             },
-            { text: 'Too many components; count them in React DevTools' },
+            {
+              text: 'A slow server that gets more load as the day goes on; check the time to first byte every few minutes and compare the numbers',
+            },
+            {
+              text: 'Too many components mounted at once; count them in React DevTools and unmount the ones that are not visible to the user',
+            },
           ],
         },
         {
@@ -1343,7 +1469,9 @@ export const react: TopicContent = {
           explanation:
             'Speed is usually lost in many small steps that nobody notices. Automatic checks stop a bad change before release. Real-user data catches what the lab can’t see. Anything that depends on people remembering will be forgotten.',
           options: [
-            { text: 'Write a comment in the code that explains the fix' },
+            {
+              text: 'Write a comment in the code that explains the fix and warns the next developer',
+            },
             {
               text: 'Ask every developer to test on a slow phone before each release and to write down the result',
             },

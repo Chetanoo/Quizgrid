@@ -70,7 +70,7 @@ export const agents: TopicContent = {
               text: 'The second message went to another server; your app must use one fixed server for the same conversation',
             },
             {
-              text: 'Each call starts from zero; your app must send the earlier messages again, or let the API store them',
+              text: 'Each call starts from zero; your app must send every earlier message again, or let the API store them',
               isCorrect: true,
             },
             {
@@ -152,7 +152,7 @@ export const agents: TopicContent = {
             '“Friendly but short” means something different to everybody. Two or three examples show it at once. This is called few-shot prompting. Choose different ones, also a difficult case, because the model copies everything: the length, the tone, and even a mistake. For a strict JSON format, a schema is better than examples.',
           options: [
             {
-              text: 'When the form is easier to show than to explain, such as a tone, a style or how to handle special cases',
+              text: 'When the form is easier to show than to explain, because examples show a tone, a style or special cases',
               isCorrect: true,
             },
             {
@@ -184,7 +184,7 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'A chatbot needs no model, a workflow needs one model, and an agent always consists of at least two models',
+              text: 'A chatbot needs no model at all, a workflow needs one model, and an agent always consists of at least two models',
             },
           ],
         },
@@ -249,7 +249,7 @@ export const agents: TopicContent = {
               text: 'A name, the source code and the tests; the source code, because the model reads it before it calls a tool',
             },
             {
-              text: 'A name, a description and an argument schema; the description: what it does, when to use it, when not',
+              text: 'A name, a description and an argument schema; the description, because the model reads when to use it and when not',
               isCorrect: true,
             },
           ],
@@ -268,7 +268,7 @@ export const agents: TopicContent = {
               text: 'The model needs more room for JSON; set a higher token limit, and then the format will always be correct',
             },
             {
-              text: 'The model can add text or leave out a field; use structured output, which forces the answer into your schema',
+              text: 'The model can add text or leave out a field; use structured output, which forces the JSON into your schema',
               isCorrect: true,
             },
             {
@@ -291,7 +291,7 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'You train the model with your documents every night; so it knows everything from them without any searching',
+              text: 'You train the model with your documents every night; so it knows everything in them without any searching at all',
             },
             {
               text: 'You save all answers and search them first; so the model is needed only for questions that are really new',
@@ -309,7 +309,7 @@ export const agents: TopicContent = {
               text: 'A link from one text to another; you can follow these links to find every document about the same topic',
             },
             {
-              text: 'A short summary of a text; you can show it to users who don’t have the time to read the whole document',
+              text: 'A short summary of a text; you can show it to users who don’t have the time to read the whole long document',
             },
             {
               text: 'An encrypted copy of a text; you can save it safely, and only the same model can turn it back into text',
@@ -331,7 +331,7 @@ export const agents: TopicContent = {
               text: 'Training works well, but the model can then answer only questions about these documents and nothing else',
             },
             {
-              text: 'Training needs at least a billion documents; with fewer documents, the model forgets its own language again',
+              text: 'Training needs at least a billion documents; with fewer of them, it forgets its own language again',
             },
             {
               text: 'Facts change, and training is slow, has no sources and no permissions; a search with permission filters solves it',
@@ -420,7 +420,7 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'It trains itself on your question, which costs a day; not worth it when you have fewer than a hundred users',
+              text: 'It trains itself on your question, which takes a day; not worth it when you have fewer than a hundred users',
             },
             {
               text: 'It asks other models for their opinion, which costs money; not worth it when only one language is needed',
@@ -448,7 +448,7 @@ export const agents: TopicContent = {
               text: 'It is the newer answer, so it looks better; ask the model which of the two prompts it would choose itself',
             },
             {
-              text: 'It is only better for you; each user has another model, so a prompt can never be better for all of them',
+              text: 'It is only better for you; each user gets a different version, so a prompt can never be better for all of them',
             },
           ],
         },
@@ -521,7 +521,7 @@ export const agents: TopicContent = {
               text: 'It asks the user which hit was the best one; for all documents, nobody would have the patience to answer',
             },
             {
-              text: 'It reads the question with each hit and sorts again; that is too slow for all, so it only gets the first hits',
+              text: 'It reads the question with each hit and sorts again; for all documents that would be too slow, so it gets the first hits',
               isCorrect: true,
             },
           ],
@@ -560,13 +560,13 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'Give it more documents, because an invention only happens when fewer than twenty passages are given',
+              text: 'Give it more documents: an invention only happens when fewer than twenty passages are given',
             },
             {
-              text: 'Set the temperature to 0, because a model then knows the limits of its knowledge and stops by itself',
+              text: 'Set the temperature to 0; at 0, a model knows the limits of its knowledge and stops by itself',
             },
             {
-              text: 'Forbid it to make mistakes, because a model that knows this rule checks each sentence before it answers',
+              text: 'Forbid it to make mistakes; a model that knows this rule checks each sentence before it answers',
             },
           ],
         },
@@ -585,7 +585,7 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'The source can be too old; check the date in code, and leave out each page that is older than one year',
+              text: 'The source can be too old; check the date in code, and leave out every source older than one year',
             },
             {
               text: 'The source can be correct only once; check that no page is cited twice in the same answer of the bot',
@@ -651,10 +651,10 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'The order: the more important tool must come last, because a model reads the list from the end',
+              text: 'The order: the more important tool must come last in the list, where it gets the most attention',
             },
             {
-              text: 'The model: a bigger one knows your tools better, because it has seen more tools in its training',
+              text: 'The model: a bigger one has seen more tools in training, so it knows yours better too',
             },
           ],
         },
@@ -666,17 +666,17 @@ export const agents: TopicContent = {
             'Three searches: yes, and you save two waiting times. “Create the order” and “pay the order”: no, one after the other. Be careful when two calls change the same file or row. Return all three results together, each with the id of its call. If one fails, send its error and still return the other two.',
           options: [
             {
-              text: 'When the user has agreed to it; not without a question, because parallel calls cost three times as much',
+              text: 'When the user has agreed to it; parallel calls cost three times as much, so ask first',
             },
             {
-              text: 'Always, because the model has checked it; a model never asks for calls that could disturb each other',
+              text: 'Always: the model has checked it, and it never asks for calls that could disturb each other',
             },
             {
               text: 'When they don’t depend on each other, such as reading; not when one changes what another one needs',
               isCorrect: true,
             },
             {
-              text: 'When all three are the same tool; not when they are different, because the model then needs an order',
+              text: 'When all three are the same tool; with different tools, the model needs a fixed order',
             },
           ],
         },
@@ -714,10 +714,10 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'Tools, resources and prompts are the same thing; the names only show how old a certain MCP server is',
+              text: 'Tools, resources and prompts are the same thing; the names only show how old a certain MCP version is',
             },
             {
-              text: 'Tools are for writing, resources are for reading, prompts are for errors; the server decides in each case',
+              text: 'Tools are for writing, resources are for reading, prompts are for errors; the server decides this in each case',
             },
             {
               text: 'Tools are programs for the user, resources are models for the app, prompts are the answers of the server',
@@ -732,17 +732,17 @@ export const agents: TopicContent = {
             'If only your own agent uses the tool, a function is simpler: no extra process, no login, no version of a protocol. A server is worth it when several apps or other teams should use the same system, or when your customers want to use your product from their AI app. Put the logic into normal functions, then both ways stay open.',
           options: [
             {
-              text: 'A server when a tool writes data; a function when it only reads, because MCP is needed for each change of data',
+              text: 'A server when a tool writes data; a function when it only reads: MCP is needed for each change of data',
             },
             {
               text: 'A server when several apps or other people should use the tools; a function when only your own agent needs them',
               isCorrect: true,
             },
             {
-              text: 'A server in every case; a model can’t call a normal function, because it only understands the MCP protocol',
+              text: 'A server in every case; a model can’t call a normal function, it only understands the MCP protocol',
             },
             {
-              text: 'A server when you use several models; a function when you use one, because models can’t share their functions',
+              text: 'A server when you use several models; a function when you use one: models can’t share their functions',
             },
           ],
         },
@@ -776,17 +776,17 @@ export const agents: TopicContent = {
             'Use code wherever it’s possible, because it’s cheap and always decides the same: does the JSON fit, do the tests pass, is the right id in there, is the row in the database? For “is this explanation correct and polite?” you need a person or a model. Give the judge a clear question with few possible answers, not “rate it from 1 to 10”.',
           options: [
             {
-              text: 'Code for the tests before a release; a model for all checks in production, because code is too slow for users',
+              text: 'Code for the tests before a release; a model for all checks in production, where code is too slow for users',
             },
             {
               text: 'Code for everything with a clear result, like ids, formats or tests; a model for meaning, tone and free text',
               isCorrect: true,
             },
             {
-              text: 'Code for short answers, and a model for long ones, because code can’t read more than a few thousand characters',
+              text: 'Code for short answers, and a model for long ones: code can’t read more than a few thousand characters',
             },
             {
-              text: 'Code for nothing, because an answer is never the same twice; only a model can judge what another model wrote',
+              text: 'Code for nothing: an answer is never the same twice, and only a model can judge what another model wrote',
             },
           ],
         },
@@ -807,7 +807,7 @@ export const agents: TopicContent = {
               text: 'Code in the prompt gets executed; the sentence works only if all special characters have been removed before',
             },
             {
-              text: 'Foreign text acts like an instruction; the model can’t reliably tell data from orders, so a rule is no wall',
+              text: 'Foreign text acts like an instruction; the model can’t reliably tell data from orders, so a sentence is no wall',
               isCorrect: true,
             },
           ],
@@ -874,7 +874,7 @@ export const agents: TopicContent = {
               text: 'A model only accepts prompts with a number; save this number, because you pay a different price for each one',
             },
             {
-              text: 'A prompt gets worse with time; save the date, and write each prompt again from the beginning after a month',
+              text: 'A prompt gets worse with time; save the date, and write each prompt again from the very beginning after a month',
             },
           ],
         },
@@ -960,17 +960,17 @@ export const agents: TopicContent = {
             '5 MB is more than a million tokens. Either it doesn’t fit at all, or it fills the context, and the model pays for it at each further step. Let the tool return less: only useful fields, filters, pages. Or save the result in a file, return a short preview with the path, and let the agent read or search the part it needs.',
           options: [
             {
-              text: 'It is cut by the model at the right place; pass it on, because a model always reads the important part first',
+              text: 'It is cut by the model at the right place; a model always reads the important part first, so pass it on',
             },
             {
-              text: 'It only makes the first step slower; pass it on, because the model forgets it again after it has read it',
+              text: 'It only makes the first step slower; the model forgets it again after reading it, so pass it on',
             },
             {
-              text: 'It doesn’t fit or drowns everything else; return only useful fields, or save it and give a preview with a path',
+              text: 'It doesn’t fit or drowns everything else; pass on only useful fields, or save it and give a preview with a path',
               isCorrect: true,
             },
             {
-              text: 'It is turned into a vector by the provider; pass it on, because a vector needs no space in the context at all',
+              text: 'It is turned into a vector by the provider; a vector needs no space in the context, so pass it on',
             },
           ],
         },
@@ -1180,13 +1180,13 @@ export const agents: TopicContent = {
             'With `grep`, the agent searches like a developer: it tries a name, reads, and follows the trail. It needs no index, is always up to date, and is good in code, where names are exact. It needs more steps. A vector search finds the meaning in one step, which is good for many texts in normal language. You can also give the agent both.',
           options: [
             {
-              text: '`grep` for texts in English, vectors for all other languages, because `grep` can only find English words',
+              text: '`grep` for texts in English, vectors for all other languages: `grep` can only find English words',
             },
             {
-              text: '`grep` for small models, vectors for big ones, because a small model can’t read the results of a vector search',
+              text: '`grep` for small models, vectors for big ones; a small model can’t read the results of a vector search',
             },
             {
-              text: '`grep` never, because it is an old tool; vectors are always better, also for the exact name of a function',
+              text: '`grep` never, it is an old tool; vectors are always better, also for the exact name of a function',
             },
             {
               text: '`grep` for exact names and code, always current; vectors for meaning in many texts, with an index for speed',
@@ -1224,7 +1224,7 @@ export const agents: TopicContent = {
             'Good: lasting facts such as preferences and decisions, which the user can see and delete. Memory does harm when it’s old (“works at company A”), when it’s private and shows up at the wrong moment, or when an attacker plants something in it: then one bad email has an effect in all later sessions. So save where a fact came from, and never save orders from foreign texts.',
           options: [
             {
-              text: 'Nothing at all; each memory makes the model itself worse, because it is trained again with each new entry',
+              text: 'Nothing at all; the model is trained again with each new entry and gets worse each time',
             },
             {
               text: 'Useful, lasting facts that the user can see; old, private or planted entries have an effect in every session',
@@ -1299,7 +1299,7 @@ export const agents: TopicContent = {
               text: 'The agent lies on purpose; tell it in the prompt that it will be replaced if this happens another time',
             },
             {
-              text: 'The report is just likely text; let your own code run the tests, and accept only their real result',
+              text: 'The report is just likely text from the agent; let your own code run the tests, and accept only their real result',
               isCorrect: true,
             },
           ],
@@ -1462,7 +1462,7 @@ export const agents: TopicContent = {
               text: 'Add only new documents each night; old versions do no harm, because the model sees by itself which is newer',
             },
             {
-              text: 'Change the text of a chunk and keep its vector; the vector depends only on the title and not on the content',
+              text: 'Change the text of a chunk and keep its old vector; the vector depends only on the title and not on the content',
             },
           ],
         },
@@ -1591,7 +1591,7 @@ export const agents: TopicContent = {
               text: 'With the account of the model provider; a token must stay there, because the provider has to pay for each call',
             },
             {
-              text: 'With the password in the first message to the model; a token is too long for the context window of many models',
+              text: 'With the password in the first message of the chat; a token is too long for many context windows',
             },
             {
               text: 'With a common key for all users in the settings; a token would show the other service which model you are using',
@@ -1697,7 +1697,7 @@ export const agents: TopicContent = {
               text: 'Only the tone of the answer: it must be checked by code, while the amounts are left to the model’s judgment',
             },
             {
-              text: 'None of them: a good model follows the rules in the prompt, and code would only repeat the same rules again',
+              text: 'None of them: a good model follows the rules in the prompt, and code would repeat the same rules again',
             },
             {
               text: 'Only the limit for the number of words: a refund with a long explanation costs more tokens than it is worth',
@@ -1716,7 +1716,7 @@ export const agents: TopicContent = {
             'First the evals. Then let it run silently next to the old one on real questions, without effects, and compare. Then 1% of the users, 10%, all, and look at errors, cost and complaints each time. The version is a setting, so you can go back in seconds without a deploy. And there is a switch that takes away all tools that change something.',
           options: [
             {
-              text: 'Evals, a silent run, then a growing share of users; a setting brings back the old version within seconds',
+              text: 'Evals, a silent run, then a growing share of users; if something goes wrong, a setting brings back the old version',
               isCorrect: true,
             },
             {
@@ -1747,7 +1747,7 @@ export const agents: TopicContent = {
               text: 'With a new form for the customer; the person gets a clean description, and the old conversation is deleted',
             },
             {
-              text: 'With a summary, the steps so far and the whole conversation; the customer is told, and the agent stops',
+              text: 'With a summary, the steps so far and the whole conversation for the person; the customer is told, the agent stops',
               isCorrect: true,
             },
           ],
@@ -1782,17 +1782,17 @@ export const agents: TopicContent = {
             '“10,000 conversations” says nothing. Count solved cases: how many without a person, how many came back later, and how satisfied were the customers? Then the full cost of a solved case: tokens, failed attempts, checking by people, maintenance. Compare it with the way before. And measure the damage by mistakes honestly, because one expensive mistake can eat up many savings.',
           options: [
             {
-              text: 'The number of tools and integrations, because each of them replaces one person in the company on average',
+              text: 'The number of tools and integrations: on average each of them replaces one person in the company',
             },
             {
-              text: 'The number of conversations and tokens, because an agent that is used a lot has always paid for itself',
+              text: 'The number of conversations and tokens; an agent that is used a lot has always paid for itself',
             },
             {
               text: 'Solved cases, the full cost of each one including mistakes and checks, and the comparison with the way before',
               isCorrect: true,
             },
             {
-              text: 'The place of the model in a public ranking, because the best model also has the best effect on a business',
+              text: 'The place of the model in a public ranking; the best model also has the best effect on a business',
             },
           ],
         },
@@ -1818,7 +1818,7 @@ export const agents: TopicContent = {
               text: 'Only the output, because reading is free; in an agent, mostly the last answer, because it is the longest one',
             },
             {
-              text: 'Input, cached input, and output with thinking; in an agent, mostly the input, which is sent again at each step',
+              text: 'Input, cached input, and output with thinking; in an agent, mostly the input, because it is sent again at each step',
               isCorrect: true,
             },
             {
@@ -1885,10 +1885,10 @@ export const agents: TopicContent = {
               text: 'The answers are too different; the cache only works if the model gives the same answer several times in a row',
             },
             {
-              text: 'The questions are too long; the cache only works for prompts that fit into a single line of the request',
+              text: 'The questions are too long; caching applies only to prompts that fit into a single line of the request',
             },
             {
-              text: 'The server is too far away; the cache only works if your app runs in the same country as the model does',
+              text: 'The server is too far away; the cache needs your app to run in the same country as the model',
             },
           ],
         },
@@ -2010,13 +2010,13 @@ export const agents: TopicContent = {
             'Measure, don’t guess. Run your evals with low, medium and high, and write down quality, cost and time for each one. Often the quality stops rising at some point, while the cost goes on. Take the lowest setting that is good enough. You can use different ones in the same product: little for sorting, much for planning.',
           options: [
             {
-              text: 'Always take the highest one, because more thinking has never made an answer worse and costs nothing extra',
+              text: 'Always take the highest one: more thinking has never made an answer worse, and it costs nothing extra',
             },
             {
-              text: 'Take the lowest one for English and the highest one for code, because this rule is the same for every model',
+              text: 'Take the lowest one for English and the highest one for code; this rule is the same for every model',
             },
             {
-              text: 'Ask the model itself before each question, because it knows best how difficult the question will be for it',
+              text: 'Ask the model itself before each question; it knows best how difficult the question will be for it',
             },
             {
               text: 'Run the evals with several settings, and take the lowest one that still gives you the quality you need',
@@ -2042,7 +2042,7 @@ export const agents: TopicContent = {
               text: 'You save nothing; but the answers get better over time, as the cache learns from all of the questions',
             },
             {
-              text: 'You save only the output; but the model notices the cache and gives shorter answers from then on',
+              text: 'You save only the output; but the model notices it and gives shorter answers from then on',
             },
           ],
         },
@@ -2054,17 +2054,17 @@ export const agents: TopicContent = {
             'More chunks raise the chance that the right one is there. But 20 chunks of 500 tokens are 10,000 tokens with each question instead of 2,500, and the wrong ones distract the model. At some point, the quality even falls. Try 3, 5, 10 and 20 with your evals. Often, a better order through reranking brings more than more chunks.',
           options: [
             {
-              text: 'The quality always goes up with the number, while cost and time stay the same, because chunks are cached',
+              text: 'Quality always rises with more chunks, and cost and time don’t change: chunks are cached',
             },
             {
-              text: 'The quality stays the same, because a model only reads the first chunk, while the cost goes up four times',
+              text: 'The answer stays the same: a model reads only the first chunk; only the cost goes up four times',
             },
             {
               text: 'The right one is there more often, but cost and time go up, and distraction can make the answer worse',
               isCorrect: true,
             },
             {
-              text: 'The quality goes down at once, because a model can combine five sources at most, while the time stays the same',
+              text: 'A model can combine five sources at most, so the answer gets worse at once, and time stays the same',
             },
           ],
         },
@@ -2098,17 +2098,17 @@ export const agents: TopicContent = {
             'Ten million vectors with 1,536 numbers of 4 bytes are 61 GB. With half the precision it’s 31 GB, with one bit per number 2 GB. The trick: search roughly with the small version, take 100 hits, and sort them again with the exact vectors. Keep the exact ones on disk: only the small copy has to fit into memory. Many embedding models also offer shorter vectors. And ask first if you need all of them: old or doubled texts can often go.',
           options: [
             {
-              text: 'Store them in the context window of the model, because the provider pays for the memory that this needs',
+              text: 'Store them in the context window of the model; the provider pays for the memory that this needs',
             },
             {
               text: 'Store them with less precision or fewer dimensions, and sort the best hits again with the exact vectors',
               isCorrect: true,
             },
             {
-              text: 'Store them as text in JSON files, because letters need less space than numbers, and search them with `grep`',
+              text: 'Store them as text in JSON files, which need less space than numbers, and search them with `grep`',
             },
             {
-              text: 'Store only the first million, because later documents are almost always copies of the ones that came before',
+              text: 'Store only the first million; later documents are almost always copies of the ones that came before',
             },
           ],
         },
@@ -2120,13 +2120,13 @@ export const agents: TopicContent = {
             'A GPU costs the same per hour, busy or not. So your own server only pays off if it’s busy most of the day, and if an open model is good enough for the task. Add the hidden costs: people who run it, updates, reserves for peaks and failures. Other reasons can weigh more than money: data must not leave the house, or you need a model of your own.',
           options: [
             {
-              text: 'In every case, because a graphics card has to be paid only once, and after that each request is free',
+              text: 'In every case: a graphics card has to be paid only once, and after that each request is free',
             },
             {
-              text: 'With the newest and biggest models, because their providers sell them for less to run on your own server',
+              text: 'With the newest and biggest models, which their providers sell for less to run on your own server',
             },
             {
-              text: 'With few requests per day, because then the server has enough time to think longer about each of them',
+              text: 'With few requests per day, so the server has enough time to think longer about each of them',
             },
             {
               text: 'With a high, steady load and an open model that is good enough; don’t forget the people who run it',
@@ -2142,16 +2142,16 @@ export const agents: TopicContent = {
             'Parameters times bytes: with 16 bits, 27 billion × 2 = 54 GB. With 8 bits it’s 27 GB, with 4 bits about 14 GB. On top comes memory for the context, and it grows with the length and the number of parallel requests. So in practice, a 4-bit version fits on a card with 24 GB. Fewer bits cost some quality. Measure with your own evals if it matters for you.',
           options: [
             {
-              text: 'About 27 MB, because only the active part is loaded; quantization removes parameters that nobody uses',
+              text: 'About 27 MB: only the active part is loaded, and quantization removes parameters nobody uses',
             },
             {
-              text: 'About 27 GB in each case, because a parameter is always one byte; quantization only makes it faster',
+              text: 'About 27 GB in each case, one byte per parameter; quantization only makes it faster',
             },
             {
-              text: 'About 270 GB, because each parameter needs ten bytes; quantization saves the model on the disk instead',
+              text: 'About 270 GB with ten bytes per parameter; quantization saves the model on the disk instead',
             },
             {
-              text: 'About 54 GB with 16 bits and 14 GB with 4 bits, plus the context; fewer bits cost a little quality',
+              text: 'About 54 GB with 16 bits and 14 GB with 4 bits, plus the context; quantization costs a little quality',
               isCorrect: true,
             },
           ],
@@ -2193,7 +2193,7 @@ export const agents: TopicContent = {
               text: 'A limit in the browser of the user, because the numbers are nearest to the user there and cost no extra time',
             },
             {
-              text: 'A sentence in the system prompt that asks the model to give shorter answers to users who write very often',
+              text: 'A sentence in the system prompt that asks the model to give shorter answers to those users who write to it very often',
             },
             {
               text: 'A limit at the provider only, because it can see in each request which of your users has sent this question',

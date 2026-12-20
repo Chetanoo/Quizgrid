@@ -4,6 +4,18 @@ import { topics } from './topics.ts';
 
 // Finds typing mistakes in the questions before they reach the database.
 
+// Short words and these common ones say nothing about the answer.
+const COMMON_WORDS = new Set(
+  'that this with from into than then them they their there when what which have been does each'.split(
+    ' ',
+  ),
+);
+
+function words(text: string): Set<string> {
+  const all = text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  return new Set(all.filter((word) => word.length >= 4 && !COMMON_WORDS.has(word)));
+}
+
 describe.each(topics)('$name', ({ slug, sections }) => {
   const questions = sections.flatMap((section) => section.questions);
 
@@ -20,6 +32,20 @@ describe.each(topics)('$name', ({ slug, sections }) => {
     for (const { name, questions } of sections) {
       expect(questions.length, name).toBeLessThanOrEqual(TEST_LENGTH.section);
     }
+  });
+
+  // A strong model picks the longest option when it doesn't know the answer. By chance the right
+  // one would be the longest in about a quarter of the questions; 40% leaves room for new ones.
+  test('the right answer is the longest option in at most 40% of the questions', () => {
+    const shown = (text: string) => text.replace(/`|\*\*/g, '').length;
+    const longest = questions.filter(({ options }) => {
+      const right = shown(options.find(({ isCorrect }) => isCorrect)?.text ?? '');
+      return options.every(({ isCorrect, text }) => isCorrect || shown(text) < right);
+    });
+    expect(
+      longest.length / questions.length,
+      `${longest.length} of ${questions.length}`,
+    ).toBeLessThanOrEqual(0.4);
   });
 
   test('every key is unique and starts with the topic', () => {
@@ -52,6 +78,17 @@ describe.each(topics)('$name', ({ slug, sections }) => {
   test.each(questions)('$key has four different options and one correct answer', (question) => {
     expect(new Set(question.options.map(({ text }) => text)).size).toBe(4);
     expect(question.options.filter(({ isCorrect }) => isCorrect)).toHaveLength(1);
+  });
+
+  // A word that all three wrong options share and the right one lacks points to the answer,
+  // for example “because” followed by an invented reason.
+  test.each(questions)('$key has no word that only the wrong options share', ({ options }) => {
+    const right = words(options.find(({ isCorrect }) => isCorrect)?.text ?? '');
+    const [first, ...others] = options
+      .filter(({ isCorrect }) => !isCorrect)
+      .map(({ text }) => words(text));
+    const shared = [...(first ?? [])].filter((word) => others.every((set) => set.has(word)));
+    expect(shared.filter((word) => !right.has(word))).toEqual([]);
   });
 
   test.each(questions)('$key closes all its Markdown', ({ text, explanation, options }) => {
