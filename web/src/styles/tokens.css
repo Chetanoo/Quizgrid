@@ -19,6 +19,9 @@
   --incorrect: #e8958d;
   --incorrect-background: #38282b;
   --incorrect-text: #f6e0dd;
+  --skipped: #a0aeb3;
+  --skipped-background: #2a343a;
+  --skipped-text: #dce3e5;
 }
 
 /* The API sends the name of a section color. <div data-color="teal"> sets its three shades. */

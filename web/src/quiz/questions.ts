@@ -3,14 +3,22 @@ import type { TestQuestion } from '@quizgrid/shared';
 // Small questions about questions. No React here, so they are easy to test.
 
 /** "answered" is for a running exam: nobody knows yet if the answer is correct. */
-export type QuestionStatus = 'open' | 'answered' | 'correct' | 'incorrect';
+export type QuestionStatus = 'open' | 'answered' | 'correct' | 'incorrect' | 'skipped';
 
-/** A skipped question is open while the test runs, and incorrect when it is finished. */
+export const statusIcons = {
+  open: null,
+  answered: null,
+  correct: 'check',
+  incorrect: 'cross',
+  skipped: 'dash',
+} as const;
+
+/** Without an answer, a question is open while the test runs, and skipped when it is finished. */
 export function getStatus(
   { chosenOptionId, solution }: Pick<TestQuestion, 'chosenOptionId' | 'solution'>,
   finished: boolean,
 ): QuestionStatus {
-  if (chosenOptionId === null) return finished ? 'incorrect' : 'open';
+  if (chosenOptionId === null) return finished ? 'skipped' : 'open';
   if (!solution) return 'answered';
   return chosenOptionId === solution.correctOptionId ? 'correct' : 'incorrect';
 }

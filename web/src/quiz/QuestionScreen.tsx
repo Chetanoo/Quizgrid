@@ -17,6 +17,8 @@ interface Props {
   selectedId?: number | null;
   /** Without it, the options can't be clicked. */
   onSelect?: ((optionId: number) => void) | undefined;
+  /** A short message above the options */
+  note?: string | undefined;
   /** Everything below the options */
   children: ReactNode;
 }
@@ -30,6 +32,7 @@ export function QuestionScreen({
   action,
   selectedId = null,
   onSelect,
+  note,
   children,
 }: Props) {
   const finished = test.result !== null;
@@ -57,6 +60,7 @@ export function QuestionScreen({
         </section>
 
         <div className={styles.answers}>
+          {note && <p className={styles.note}>{note}</p>}
           <OptionList
             question={question}
             revealed={finished || question.chosenOptionId !== null}

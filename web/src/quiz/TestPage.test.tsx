@@ -41,12 +41,24 @@ test('practice from the first answer to the review', async () => {
   expect(address()).toBe('/tests/test-1');
   expect(requests).toEqual(['answer 1: 12', 'answer 2: 21', 'finish']);
 
-  // Only the incorrect ones, then open one
-  await user.click(await button('Incorrect 2'));
-  expect(screen.queryByRole('link', { name: /What does useState return/ })).toBeNull();
+  // A skipped question is not called incorrect
+  expect(await link('Question 2, incorrect')).toBeInTheDocument();
+  expect(await link('Question 3, skipped')).toBeInTheDocument();
+  expect(await button('Retry 1 incorrect and 1 skipped')).toBeInTheDocument();
+  await user.click(await button('Incorrect 1'));
+  expect(screen.queryByRole('link', { name: /What is a ref/ })).toBeNull();
+
+  // Only the skipped one, then open it
+  await user.click(await button('Skipped 1'));
+  expect(screen.queryByRole('link', { name: /What is a key/ })).toBeNull();
   await user.click(await link(/What is a ref/));
   expect(await heading('Why B is correct')).toBeInTheDocument();
-  expect(screen.getByText('You did not answer this question.')).toBeInTheDocument();
+  expect(screen.getByText('You skipped this question.')).toBeInTheDocument();
+
+  // An answered one has no such message
+  await user.click(await link('Question 2, incorrect'));
+  expect(await heading('What is a key?')).toBeInTheDocument();
+  expect(screen.queryByText('You skipped this question.')).not.toBeInTheDocument();
 });
 
 test('selecting an option does not count until it is checked', async () => {
@@ -172,7 +184,20 @@ test('an answer that could not be saved opens the question again', async () => {
   expect(screen.queryByText(/was not saved/)).not.toBeInTheDocument();
 });
 
-test('retry starts a new test with the incorrect questions', async () => {
+test('without skipped questions, the results do not mention them', async () => {
+  const quiz = makeTest({ result: { correct: 1, total: 3, sections: [] } });
+  quiz.questions.forEach((question, index) => {
+    question.chosenOptionId = [12, 21, 31][index]!;
+  });
+  serveTest(quiz);
+  renderApp('/tests/test-1');
+
+  expect(await button('Retry 2 incorrect')).toBeInTheDocument();
+  expect(await button('Incorrect 2')).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: /Skipped/ })).not.toBeInTheDocument();
+});
+
+test('retry starts a new test with the incorrect and skipped questions', async () => {
   serveTest(makeTest({ result: { correct: 0, total: 3, sections: [] } }));
   server.use(
     http.post('/api/tests/test-1/retry', () =>
@@ -181,7 +206,7 @@ test('retry starts a new test with the incorrect questions', async () => {
   );
   const { user, address } = renderApp('/tests/test-1');
 
-  await user.click(await button('Retry 3 incorrect'));
+  await user.click(await button('Retry 3 skipped'));
 
   expect(await link('Skip for now')).toBeInTheDocument();
   expect(address()).toBe('/tests/test-2?q=1');
