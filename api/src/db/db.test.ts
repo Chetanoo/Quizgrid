@@ -93,6 +93,21 @@ test('a fixed typo changes the text but keeps the id', async () => {
   expect(after).toEqual({ ...before, text: 'First, fixed?' });
 });
 
+test('a guide can be added to a section and its questions later', async () => {
+  await seedTopic(db, sampleTopic());
+
+  const topic = sampleTopic();
+  topic.sections[0]!.guide = '### Start here';
+  topic.sections[0]!.questions[0]!.guideHeading = 'Start here';
+  await seedTopic(db, topic);
+
+  const rows = await db.query(`
+    select s.guide, q.guide_heading from sections s join questions q on q.section_id = s.id
+    where q.key = 'q1'
+  `);
+  expect(rows).toEqual([{ guide: '### Start here', guide_heading: 'Start here' }]);
+});
+
 test('the correct option can move to another position', async () => {
   const topic = sampleTopic();
   topic.sections[0]!.questions[0]!.options = [

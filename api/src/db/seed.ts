@@ -61,17 +61,25 @@ async function seedQuestion(tx: Queryable, sectionId: number, question: Question
 
   const questionId = await insertAndGetId(
     tx,
-    `insert into questions (section_id, key, text, code, explanation)
-     values ($1, $2, $3, $4, $5)
+    `insert into questions (section_id, key, text, code, explanation, guide_heading)
+     values ($1, $2, $3, $4, $5, $6)
      on conflict (key) do update
-       set section_id  = excluded.section_id,
-           text        = excluded.text,
-           code        = excluded.code,
-           explanation = excluded.explanation,
-           retired_at  = null,
-           updated_at  = now()
+       set section_id    = excluded.section_id,
+           text          = excluded.text,
+           code          = excluded.code,
+           explanation   = excluded.explanation,
+           guide_heading = excluded.guide_heading,
+           retired_at    = null,
+           updated_at    = now()
      returning id`,
-    [sectionId, question.key, question.text, question.code ?? null, question.explanation],
+    [
+      sectionId,
+      question.key,
+      question.text,
+      question.code ?? null,
+      question.explanation,
+      question.guideHeading ?? null,
+    ],
   );
 
   // Old answers point to these rows. An option can be reworded, but not removed.

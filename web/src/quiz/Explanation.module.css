@@ -20,6 +20,11 @@
   color: var(--incorrect);
 }
 
+.guide {
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
 .note {
   color: var(--muted);
   font-size: 16px;

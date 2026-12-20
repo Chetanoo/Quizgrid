@@ -199,6 +199,26 @@ describe('start', () => {
     }
   });
 
+  test('the solution knows where the guide explains it', async () => {
+    const junior = await getSection('Junior');
+    const { questions } = await startOk('Junior');
+
+    const question = questions.find(({ text }) => text.startsWith('What is JSX'))!;
+    expect(question.solution!.guide).toEqual({ sectionId: junior.id, heading: 'JSX' });
+  });
+
+  test('without a guide, the solution has no link', async () => {
+    const { body: node } = (await me.get('/api/topics/node').expect(200)) as {
+      body: TopicResponse;
+    };
+    const request = { topicId: node.id, sectionId: null, source: 'all', mode: 'practice' };
+    const { body: quiz } = (await me.post('/api/tests').send(request).expect(201)) as {
+      body: TestResponse;
+    };
+
+    expect(quiz.questions.every(({ solution }) => solution!.guide === null)).toBe(true);
+  });
+
   test('options are shuffled in each test, but keep their order after a page refresh', async () => {
     const first = await startOk('Junior');
     const second = await startOk('Junior');
@@ -355,7 +375,7 @@ describe('exam', () => {
       expect(questions).toHaveLength(15);
       expect(questions.every((question) => question.solution === null)).toBe(true);
     }
-    expect(JSON.stringify(exam)).not.toMatch(/correct|explanation/i);
+    expect(JSON.stringify(exam)).not.toMatch(/correct|explanation|guide/i);
   });
 
   test('finish saves all answers and shows the solutions', async () => {

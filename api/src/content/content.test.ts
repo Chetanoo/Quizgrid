@@ -26,6 +26,17 @@ describe.each(topics)('$name', ({ slug, sections }) => {
     }
   });
 
+  // Nothing else notices when a heading is renamed: the link would just open the top of the guide.
+  test('in a section with a guide, every question points to one of its headings', () => {
+    for (const { guide, questions } of sections) {
+      const headings = guide?.match(/^##+ .+$/gm)?.map((line) => line.replace(/^#+ /, '')) ?? [];
+      const broken = questions.filter(({ guideHeading }) =>
+        guide ? !headings.includes(guideHeading ?? '') : guideHeading !== undefined,
+      );
+      expect(broken.map(({ key, guideHeading }) => `${key}: ${guideHeading}`)).toEqual([]);
+    }
+  });
+
   test.each(questions)('$key has four different options and one correct answer', (question) => {
     expect(new Set(question.options.map(({ text }) => text)).size).toBe(4);
     expect(question.options.filter(({ isCorrect }) => isCorrect)).toHaveLength(1);
