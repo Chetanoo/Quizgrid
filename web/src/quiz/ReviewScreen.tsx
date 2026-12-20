@@ -1,7 +1,7 @@
 import type { TestQuestion, TestResponse } from '@quizgrid/shared';
 import { BackLink } from '../components/BackLink.tsx';
 import { Explanation } from './Explanation.tsx';
-import { correctLetter } from './questions.ts';
+import { correctLetter, getStatus } from './questions.ts';
 import { QuestionScreen } from './QuestionScreen.tsx';
 import { StepLinks } from './StepLinks.tsx';
 
@@ -12,18 +12,17 @@ interface Props {
 
 /** One question of a finished test. */
 export function ReviewScreen({ test, question }: Props) {
+  const skipped = getStatus(question, true) === 'skipped';
+
   return (
     <QuestionScreen
       test={test}
       question={question}
       title={`Review, ${test.topic.name} ${test.mode}`}
       back={<BackLink to={`/tests/${test.id}`}>Results</BackLink>}
+      note={skipped ? 'You skipped this question.' : undefined}
     >
-      <Explanation
-        title={`Why ${correctLetter(question)} is correct`}
-        question={question}
-        {...(question.chosenOptionId === null && { note: 'You did not answer this question.' })}
-      />
+      <Explanation title={`Why ${correctLetter(question)} is correct`} question={question} />
 
       <StepLinks position={question.position} total={test.questions.length} />
     </QuestionScreen>

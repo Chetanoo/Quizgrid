@@ -36,6 +36,12 @@
   color: var(--incorrect-text);
 }
 
+.square[data-status='skipped'] {
+  border-color: var(--skipped);
+  background: var(--skipped-background);
+  color: var(--skipped-text);
+}
+
 .square[aria-current] {
   border-color: #ffffff;
 }

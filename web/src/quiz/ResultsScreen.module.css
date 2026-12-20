@@ -9,8 +9,13 @@
   color: var(--muted);
 }
 
+.top .muted {
+  text-align: right;
+}
+
 .columns {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
 
@@ -56,8 +61,8 @@
 
 .squares {
   display: grid;
-  flex: none;
-  grid-template-columns: repeat(4, 44px);
+  flex: 0 1 194px;
+  grid-template-columns: repeat(4, minmax(0, 44px));
   gap: 6px;
 }
 
@@ -95,17 +100,19 @@
 
 .filters {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
 .filter {
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 9px;
   border-radius: 10px;
   background: var(--surface);
   color: var(--text);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .filter[aria-pressed='true'] {
@@ -140,6 +147,12 @@
   --status: var(--incorrect);
   background: var(--incorrect-background);
   color: var(--incorrect-text);
+}
+
+.row[data-status='skipped'] {
+  --status: var(--skipped);
+  background: var(--skipped-background);
+  color: var(--skipped-text);
 }
 
 @media (hover: hover) {
@@ -185,6 +198,11 @@
 
   .total {
     font-size: 52px;
+  }
+
+  .filter {
+    padding: 0 14px;
+    font-size: 16px;
   }
 
   .rowSection {

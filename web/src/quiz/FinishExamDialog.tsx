@@ -37,7 +37,7 @@ export function FinishExamDialog({ openCount, isSending, failed, onFinish, onClo
     >
       <p>
         {openCount > 0 &&
-          `${openCount} ${openCount === 1 ? 'question has' : 'questions have'} no answer and will count as incorrect. `}
+          `${openCount} ${openCount === 1 ? 'question has' : 'questions have'} no answer and will count as skipped, not as correct. `}
         You can’t change your answers after that.
       </p>
 

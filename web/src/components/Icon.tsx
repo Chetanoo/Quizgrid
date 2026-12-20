@@ -1,6 +1,7 @@
 const paths = {
   check: 'M3 8.5l3.4 3.5L13 4.5',
   cross: 'M4 4l8 8M12 4l-8 8',
+  dash: 'M3.5 8h9',
   back: 'M10 3L5 8l5 5',
 };
 

@@ -1,7 +1,7 @@
 import type { TestQuestion } from '@quizgrid/shared';
 import { Link } from 'react-router';
 import { Icon } from '../components/Icon.tsx';
-import { getStatus } from './questions.ts';
+import { getStatus, statusIcons } from './questions.ts';
 import styles from './QuestionSquare.module.css';
 
 interface Props {
@@ -18,15 +18,14 @@ const labels = {
   answered: 'answered',
   correct: 'correct',
   incorrect: 'incorrect',
+  skipped: 'skipped',
 };
-const icons = { open: null, answered: null, correct: 'check', incorrect: 'cross' } as const;
 
 /** A numbered square that opens a question. */
 export function QuestionSquare({ question, finished, isCurrent, replace, onClick }: Props) {
-  const { position, chosenOptionId } = question;
+  const { position } = question;
   const status = getStatus(question, finished);
-  const icon = icons[status];
-  const label = finished && chosenOptionId === null ? 'not answered' : labels[status];
+  const icon = statusIcons[status];
 
   return (
     <Link
@@ -35,7 +34,7 @@ export function QuestionSquare({ question, finished, isCurrent, replace, onClick
       onClick={onClick}
       className={styles.square}
       data-status={status}
-      aria-label={`Question ${position}, ${label}`}
+      aria-label={`Question ${position}, ${labels[status]}`}
       aria-current={isCurrent ? 'true' : undefined}
     >
       {position}
