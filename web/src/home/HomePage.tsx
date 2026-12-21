@@ -6,9 +6,6 @@ import styles from './HomePage.module.css';
 import { TopicCard } from './TopicCard.tsx';
 import { UserBar } from './UserBar.tsx';
 
-// Not in the database yet, only a promise.
-const laterTopics = ['Products and architecture'];
-
 export function HomePage() {
   const { data: topics, error, refetch } = useTopics();
   const { data: session } = useSession();
@@ -25,15 +22,6 @@ export function HomePage() {
         {topics.map((topic) => (
           <TopicCard key={topic.id} topic={topic} />
         ))}
-
-        <ul className={styles.later}>
-          {laterTopics.map((topic) => (
-            <li key={topic}>
-              <span>{topic}</span>
-              <span className={styles.hint}>Later</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </Page>
   );
