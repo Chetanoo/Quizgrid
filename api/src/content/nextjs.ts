@@ -20,7 +20,7 @@ export const nextjs: TopicContent = {
             '`app/blog/page.tsx` becomes `/blog`. A folder alone gives no URL. That’s why you can keep components, tests and styles in the same folders without creating pages by accident. Other special files sit next to `page.tsx`: `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx` and `route.ts`.',
           options: [
             {
-              text: 'Each folder is a part of the path, and only a folder with a `page.tsx` file can be opened as a URL',
+              text: 'Each folder is a part of the path; only a folder with a `page.tsx` file can be opened as a URL',
               isCorrect: true,
             },
             {
@@ -73,7 +73,7 @@ export const nextjs: TopicContent = {
               text: 'They run first on the server and then again in the browser; you add it to skip the second run',
             },
             {
-              text: 'They run only on the server and ship no code; add it for state, effects, events and browser APIs',
+              text: 'They run only on the server and ship no code; add it for state, effects, events, browser APIs',
               isCorrect: true,
             },
           ],
@@ -111,11 +111,11 @@ export const nextjs: TopicContent = {
               text: 'From `process.env.ID`, which Next.js sets for each request and fills in asynchronously',
             },
             {
-              text: 'From the `params` prop, which is a promise, so the parts that don’t need the id can render first',
+              text: 'From the `params` prop, a promise, so the parts that don’t need the id can render first',
               isCorrect: true,
             },
             {
-              text: 'From the `params` prop, which is a promise, because the id is checked against the database first',
+              text: 'From the `params` prop, which is a promise that resolves after the id is checked in the database',
             },
             {
               text: 'From `useRouter().query` on the server, which loads the id from the browser and takes some time',
@@ -159,7 +159,7 @@ export const nextjs: TopicContent = {
               text: 'Return `null` from the page, and Next.js turns every empty page into a 404 by itself',
             },
             {
-              text: 'Redirect to `/404` with `redirect()`, because a 404 page must have a URL of its own',
+              text: 'Redirect to `/404` with `redirect()`, so that the 404 page has a URL of its own',
             },
             {
               text: 'Throw an `Error` with the message “404”, and `error.tsx` shows the not found page for it',
@@ -224,7 +224,7 @@ export const nextjs: TopicContent = {
               text: 'Only those in `.env.local`, the file meant for values that the client may read',
             },
             {
-              text: 'Only those with the `NEXT_PUBLIC_` prefix, and their value is fixed into the code at build time',
+              text: 'Only those with the `NEXT_PUBLIC_` prefix, fixed into the code at build time',
               isCorrect: true,
             },
             {
@@ -240,7 +240,7 @@ export const nextjs: TopicContent = {
             'A folder name in brackets is left out of the URL. `app/(marketing)/about/page.tsx` is still `/about`. You use it to give parts of the site different layouts, for example a marketing layout and a dashboard layout, or just to sort files. Two groups must not contain the same URL.',
           options: [
             {
-              text: 'A folder whose pages are hidden; the brackets make all of its URLs return a 404 in production',
+              text: 'A folder whose pages are hidden; the brackets make its URLs return a 404 in production',
             },
             {
               text: 'A folder for pages in several languages; the brackets add the language code to the URL',
@@ -287,7 +287,7 @@ export const nextjs: TopicContent = {
               text: 'The same server three times; the names only set different colors for the output in the terminal',
             },
             {
-              text: 'A build for tests, a build for production, and a command that opens the production site in a browser',
+              text: 'A build for tests, a build for production, and a command that opens the production site',
             },
             {
               text: 'A server for working with live updates, the production build, and the server that serves this build',
@@ -306,7 +306,7 @@ export const nextjs: TopicContent = {
             'Files in `public` are served from the root: `public/logo.png` is `/logo.png`. Don’t write `/public/` in the path. For `robots.txt`, `sitemap.xml` and icons, you can also create files with these names in `app`, even as code that generates them. An image that you import gets a hashed name and can be cached forever.',
           options: [
             {
-              text: 'In `assets`, and every file must be imported in a component before the server can serve it',
+              text: 'In `assets`, and every file must be imported in a component before it can be served',
             },
             {
               text: 'In `public`, and the path in the link must start with `/public/`, as in `/public/logo.png`',
@@ -328,7 +328,7 @@ export const nextjs: TopicContent = {
             "In a Server Action, call `redirect('/orders')` after saving: the server answers with the new page in the same response. In a Client Component, call `router.push('/orders')` from `useRouter` of `next/navigation`. `window.location` works too, but it reloads everything.",
           options: [
             {
-              text: 'With `window.location.href` only, because a router can’t change the page after a form',
+              text: 'With `window.location.href` only; a router can’t change the page after a form was sent',
             },
             {
               text: 'With a `302` status in the form, which the browser follows to the page that it names',
@@ -338,7 +338,7 @@ export const nextjs: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'With a `<Link>` that the code clicks, because only links can trigger a navigation',
+              text: 'With a `<Link>` that the code clicks; only links can trigger a navigation',
             },
           ],
         },
@@ -353,7 +353,7 @@ export const nextjs: TopicContent = {
               text: 'Next.js creates an API route for each component in the background, and the browser calls it',
             },
             {
-              text: 'The component can be `async` and read the data directly on the server, before the HTML is sent',
+              text: 'The component can be `async` and read the data on the server before the HTML is sent',
               isCorrect: true,
             },
             {
@@ -426,7 +426,7 @@ export const nextjs: TopicContent = {
               text: 'Code that runs after each page, for logging and for cleaning up the connections used',
             },
             {
-              text: 'A server that forwards requests to other APIs, so the browser doesn’t meet CORS errors',
+              text: 'A server that forwards requests to other APIs, so the browser avoids CORS errors',
             },
           ],
         },
@@ -438,7 +438,7 @@ export const nextjs: TopicContent = {
             'A route can be prerendered if everything it renders is known at build time. Reading the request, such as `cookies()`, `headers()` or `searchParams`, or loading data that isn’t cached, needs a real request. With Cache Components, most routes get both: a static shell from the build, and dynamic parts that stream in.',
           options: [
             {
-              text: 'Whether the route needs the request or uncached data, or can be rendered completely at build time',
+              text: 'Whether the route needs request or uncached data, or can render at build time',
               isCorrect: true,
             },
             {
@@ -468,7 +468,7 @@ export const nextjs: TopicContent = {
             "A function with `'use server'` runs on the server. Pass it to `<form action={save}>`, and Next.js turns it into a POST request with an encrypted id. The form even works before JavaScript has loaded. The response brings the return value and, if needed, the updated page, in one round trip.",
           options: [
             {
-              text: 'A function that runs at build time and prepares the form, so the browser can send it without a server',
+              text: 'A function that runs at build time and prepares the form, so it can be sent without a server',
             },
             {
               text: 'A server function that runs on a timer, which collects the forms of all users once every minute',
@@ -512,7 +512,7 @@ export const nextjs: TopicContent = {
             '`useActionState(action, initialState)` gives you the last result of the action, a new action for the form, and `pending`. The action returns errors as data, and the form shows them. `useFormStatus` works in a component inside the form, such as a reusable submit button that disables itself while the form is sent.',
           options: [
             {
-              text: '`useActionState` shows the errors; `useFormStatus` sends the form a second time when the first one fails',
+              text: '`useActionState` shows the errors; `useFormStatus` sends the form again when it fails',
             },
             {
               text: '`useActionState` saves the form in the browser; `useFormStatus` checks each field before it is sent',
@@ -534,16 +534,16 @@ export const nextjs: TopicContent = {
             'Expected problems, such as an invalid email or a full warehouse, are part of normal use: return them as values, and the form shows them next to the field. Unexpected ones, such as a crashed database, are thrown and reach the nearest error boundary. In production, the message of a server error is hidden from the browser.',
           options: [
             {
-              text: 'Return every error, because a thrown error in a Server Action stops the whole server process',
+              text: 'Return every error: a thrown error in a Server Action stops the whole server process',
             },
             {
               text: 'Throw expected errors and return unexpected ones, so the user never sees a broken page at all',
             },
             {
-              text: 'Throw every error, because Next.js shows the message of each one next to the field that caused it',
+              text: 'Throw every error; Next.js shows the message of each one next to the field that caused it',
             },
             {
-              text: 'Return expected errors for the form to show; throw unexpected ones, which reach an error boundary',
+              text: 'Return expected errors for the form; throw unexpected ones, which reach an error boundary',
               isCorrect: true,
             },
           ],
@@ -559,7 +559,7 @@ export const nextjs: TopicContent = {
               text: 'Only once per user and day: the session caches all queries that belong to the same user',
             },
             {
-              text: 'A database call runs twice unless it is wrapped in React’s `cache`, which shares it per request',
+              text: 'A database call runs twice unless React’s `cache` wraps it and shares it per request',
               isCorrect: true,
             },
             {
@@ -672,7 +672,7 @@ export const nextjs: TopicContent = {
               text: 'It creates the slug from the title of a post; a post without a title can’t be opened by anybody',
             },
             {
-              text: 'It lists the pages to build in advance; any other slug renders on the first visit unless you forbid it',
+              text: 'It lists pages to build ahead; any other slug renders on its first visit unless you forbid it',
               isCorrect: true,
             },
             {
@@ -719,7 +719,7 @@ export const nextjs: TopicContent = {
               text: 'The module is encrypted in the bundle, so the browser can run it but nobody can read its code',
             },
             {
-              text: 'The build fails if browser code imports the module, so secrets and server code can’t leak into the bundle',
+              text: 'The build fails if browser code imports the module, so server code and secrets can’t leak',
               isCorrect: true,
             },
           ],
@@ -735,7 +735,7 @@ export const nextjs: TopicContent = {
               text: 'It waits until the block is finished, and the `finally` block cancels the redirect at its end',
             },
             {
-              text: 'It throws a special error to stop rendering, and the `catch` swallows it before Next.js sees it',
+              text: 'It throws a special error to stop rendering, and the `catch` swallows it first',
               isCorrect: true,
             },
             {
@@ -779,7 +779,7 @@ export const nextjs: TopicContent = {
               text: 'The browser opens the photo in a pop-up window, and the server renders the gallery behind it again',
             },
             {
-              text: 'A click in the gallery shows the route in a modal; a direct visit or reload shows the normal full page',
+              text: 'A click in the gallery shows the route in a modal; a reload shows the normal full page',
               isCorrect: true,
             },
             {
@@ -823,7 +823,7 @@ export const nextjs: TopicContent = {
               text: 'They are the same value; the hook is only the newer name of the prop, kept for older code',
             },
             {
-              text: 'The prop is read on the server at request time; the hook reads the URL in the browser',
+              text: 'The prop is read on the server per request; the hook reads the URL in the browser',
               isCorrect: true,
             },
             {
@@ -852,7 +852,7 @@ export const nextjs: TopicContent = {
               text: 'All three keep the client state; they differ only in how many requests they send to the server',
             },
             {
-              text: '`push` reloads the whole document; `refresh` keeps the server data and resets every Client Component',
+              text: '`push` reloads the whole document; `refresh` keeps server data and resets Client Components',
             },
           ],
         },
@@ -867,10 +867,10 @@ export const nextjs: TopicContent = {
               text: 'An action for small payloads; a Route Handler for every request that is larger than one kilobyte',
             },
             {
-              text: 'An action in development; a Route Handler in production, because actions are removed in the build',
+              text: 'An action in development; a Route Handler in production, where actions are removed by the build',
             },
             {
-              text: 'An action for reading data; a Route Handler for changes, because actions may only use GET requests',
+              text: 'An action for reading data; a Route Handler for changes: actions may only use GET requests',
             },
             {
               text: 'An action for your own forms and buttons; a Route Handler for webhooks, other apps and services',
@@ -926,7 +926,7 @@ export const nextjs: TopicContent = {
               text: 'Login and rights for each call; only the validation of the input and the rate limiting are yours',
             },
             {
-              text: 'Nothing at all; an action is a normal POST route, and Next.js leaves every single protection to your code',
+              text: 'Nothing at all; an action is a normal POST route, and Next.js leaves all protection to you',
             },
           ],
         },
@@ -941,7 +941,7 @@ export const nextjs: TopicContent = {
               text: 'The header was the only problem; once it is blocked, the proxy is a safe place for every single check',
             },
             {
-              text: 'A check only in front of the app can be skipped; check rights again where the data is read and changed',
+              text: 'A check in front of the app can be skipped; check rights again where data is read and changed',
               isCorrect: true,
             },
             {
@@ -989,7 +989,7 @@ export const nextjs: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'Nothing, because props of Client Components are encrypted before they leave the server',
+              text: 'Nothing: props of Client Components are encrypted before they leave the server',
             },
             {
               text: 'Only the fields that the component shows; the others are removed by React before the page is sent',
@@ -1048,7 +1048,7 @@ export const nextjs: TopicContent = {
             'Arguments and captured values are part of the key, so `Orders({ userId })` is safe. It goes wrong when the user comes from somewhere that isn’t in the key, such as a module variable that was set for the current request. Then all users share one entry. Pass the user id as a prop, check rights before the cached part, and never cache a page with private data in a shared CDN.',
           options: [
             {
-              text: 'If the user isn’t an argument but a module variable, all users share one entry; pass the id in',
+              text: 'If the user is a module variable, not an argument, all users share one entry; pass the id in',
               isCorrect: true,
             },
             {
@@ -1073,7 +1073,7 @@ export const nextjs: TopicContent = {
               text: 'Only the root layout; every boundary below it makes the whole page wait for its data to load',
             },
             {
-              text: 'All that renders without request data, including fallbacks; a boundary marks where waiting may start',
+              text: 'Everything rendered without request data, fallbacks too; boundaries mark where waiting starts',
               isCorrect: true,
             },
             {
@@ -1098,7 +1098,7 @@ export const nextjs: TopicContent = {
               text: 'Read the value from `window.location` in the layout, which is known before the server renders',
             },
             {
-              text: 'Pass the promise down and await it in a small component inside `<Suspense>`, not in the layout',
+              text: 'Pass the promise down and await it in a small component in `<Suspense>`, not the layout',
               isCorrect: true,
             },
             {
@@ -1114,7 +1114,7 @@ export const nextjs: TopicContent = {
             "At build time, the value would be frozen into the shell, and everybody would see the same “random” number or old time forever. Next.js makes you decide. For a new value per request: `await connection()` or `await io()` before it, inside `<Suspense>`. For one shared value: put it inside `'use cache'`, so it is cached on purpose.",
           options: [
             {
-              text: 'The value would be frozen at build time; per request, wait for the request first, or cache it on purpose',
+              text: 'The value would be frozen at build time; per request, wait for the request, or cache on purpose',
               isCorrect: true,
             },
             {
@@ -1202,13 +1202,13 @@ export const nextjs: TopicContent = {
             'It wraps the page and nested segments, but not the `layout.tsx` of its own segment: that needs the boundary one level up, or `global-error.tsx` for the root layout. It also doesn’t catch errors in event handlers or async code after rendering. In production, a server error message could contain secrets, so the browser gets a generic message and a `digest` that matches the server log.',
           options: [
             {
-              text: 'Errors in Client Components only; the digest is the error message translated for users in other countries',
+              text: 'Errors in Client Components only; the digest is the message translated for other countries',
             },
             {
               text: 'Errors in the page below it, and in Server Actions; the digest compresses long messages to save space',
             },
             {
-              text: 'Nothing, it catches everything; the digest is shown because production builds remove all error messages',
+              text: 'Nothing, it catches everything; the digest is shown when production builds remove error messages',
             },
             {
               text: 'Errors in the layout of its own segment, and in event handlers; the digest hides messages that may leak',
@@ -1246,14 +1246,14 @@ export const nextjs: TopicContent = {
             'The optimizer fetches and decodes images on your server, so it’s an attack surface. Keep `remotePatterns` narrow, only your storage bucket. Since Next.js 16, local IP addresses are blocked by default, which helps against server-side request forgery, and at most 3 redirects are followed. SVG can contain scripts: serve it `unoptimized`, or keep the default download header and CSP if you enable it.',
           options: [
             {
-              text: '`unoptimized` for all images, because the optimizer can’t read the formats that phones upload',
+              text: '`unoptimized` for all images; the optimizer can’t read the formats that phones upload',
             },
             {
-              text: 'Narrow `remotePatterns`, local IPs blocked, few redirects, and SVG only with no optimizer or a CSP',
+              text: 'Narrow `remotePatterns`, local IPs blocked, few redirects, SVG only with a CSP',
               isCorrect: true,
             },
             {
-              text: 'A size limit in the browser, because an image that is small enough can’t ever contain any harmful code',
+              text: 'A size limit in the browser; an image that is small enough can’t contain any harmful code',
             },
             {
               text: 'A long `minimumCacheTTL`, so that each image is checked only once in its whole life on the server',
@@ -1278,7 +1278,7 @@ export const nextjs: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'It is too slow for a single page; call it once per minute in a timer instead of after each change',
+              text: 'It is too slow for a single page; call it once per minute in a timer instead',
             },
           ],
         },
@@ -1321,7 +1321,7 @@ export const nextjs: TopicContent = {
               text: 'Node.js starts much faster than the Edge runtime, so the proxy adds less time to every request',
             },
             {
-              text: 'The Edge runtime lacked Node.js APIs, so packages broke; now the proxy runs like the rest of the app',
+              text: 'The Edge runtime lacked Node.js APIs, so packages broke; now the proxy runs like the app',
               isCorrect: true,
             },
           ],
@@ -1341,7 +1341,7 @@ export const nextjs: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'Every component with snapshots in dev mode, because the production build can’t be started in tests',
+              text: 'Every component with snapshots in dev mode, because a production build can’t run in tests',
             },
             {
               text: 'Only the Client Components, because Server Components and actions are tested by Next.js itself',
@@ -1367,7 +1367,7 @@ export const nextjs: TopicContent = {
               text: 'Vite is always better: Next.js can’t talk to a separate API and needs its own database inside of it',
             },
             {
-              text: 'Public pages, SEO and fast first loads favor Next.js; an app behind a login with its own API often suits Vite',
+              text: 'SEO and fast first loads favor Next.js; an app behind a login with its own API often suits Vite',
               isCorrect: true,
             },
             {
@@ -1386,7 +1386,7 @@ export const nextjs: TopicContent = {
             "Description: `'use cache'` with a long `cacheLife` and a tag, updated when somebody edits it. Price: `'use cache'` with `cacheLife('hours')`. Both are part of the prerendered shell. The cart reads cookies, so it sits in its own `<Suspense>` boundary and streams in per request. One page, three lifetimes, and none of them slows down the others.",
           options: [
             {
-              text: 'Render the whole page per request, because one part with cookies makes all of the others dynamic as well',
+              text: 'Render the whole page per request: one part with cookies makes all of the others dynamic as well',
             },
             {
               text: 'Build the description at build time, and load the price and the cart in the browser from an API route',
@@ -1395,7 +1395,7 @@ export const nextjs: TopicContent = {
               text: 'Cache the whole page for one hour, and load the cart with `useEffect` after the page has been shown',
             },
             {
-              text: 'Cache the description long and the price for an hour; the cart reads cookies and streams in `<Suspense>`',
+              text: 'Cache the description long, the price for an hour; the cart reads cookies in `<Suspense>`',
               isCorrect: true,
             },
           ],
@@ -1414,7 +1414,7 @@ export const nextjs: TopicContent = {
               text: 'In Client Components, so the rules also work when the network is down for a while',
             },
             {
-              text: 'In server-only functions that pages, actions and handlers call; components and actions stay thin',
+              text: 'In server-only functions that pages, actions and handlers all call',
               isCorrect: true,
             },
             {
@@ -1436,7 +1436,7 @@ export const nextjs: TopicContent = {
               text: 'Server Actions for both; the mobile app can call them with the action id from the web build',
             },
             {
-              text: 'A stable API for mobile as Route Handlers or a service; both call one layer, the web keeps actions',
+              text: 'A stable API for mobile as Route Handlers or a service; both call one shared layer',
               isCorrect: true,
             },
             {
@@ -1484,7 +1484,7 @@ export const nextjs: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'Vercel: for tests only; Docker: for small apps only; static: the one way to run Next.js in production',
+              text: 'Vercel: for tests only; Docker: small apps only; static: the one way to run Next.js live',
             },
           ],
         },
@@ -1566,10 +1566,10 @@ export const nextjs: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'By starting a new app, because code from the Pages Router can’t be reused in the App Router',
+              text: 'By starting a new app: code from the Pages Router can’t be reused in the App Router at all',
             },
             {
-              text: 'All at once on a separate branch, because both routers can never run in the same app together',
+              text: 'All at once on a separate branch; the two routers can never run in the same app together at once',
             },
             {
               text: 'By renaming the `pages` folder to `app`, which converts all data functions automatically',
@@ -1587,14 +1587,14 @@ export const nextjs: TopicContent = {
               text: 'Wait until the next major comes out, then jump two versions at once, which saves one round of work',
             },
             {
-              text: 'Follow the guide, run the codemods, one major at a time on a branch, with tests and a production build',
+              text: 'Follow the guide, run the codemods, one major at a time on a branch, with tests and a build',
               isCorrect: true,
             },
             {
-              text: 'Copy the code into a new project created with the new version, because codemods can’t change code',
+              text: 'Copy the code into a new project made with the new version; codemods can’t change your code',
             },
             {
-              text: 'Change the version number and deploy, because new versions of Next.js never contain breaking changes',
+              text: 'Change the version number and deploy; new versions of Next.js never contain breaking changes',
             },
           ],
         },
@@ -1612,7 +1612,7 @@ export const nextjs: TopicContent = {
               text: 'Always your own code: libraries for login can’t be used together with Server Components',
             },
             {
-              text: 'A library or service for login is fine; the rules on who may see and change what stay in your code',
+              text: 'A library or service for login is fine; the rules on who may do what stay in your code',
               isCorrect: true,
             },
             {
@@ -1628,7 +1628,7 @@ export const nextjs: TopicContent = {
             'Use workspaces with npm, pnpm or yarn, often with Turborepo for builds and caching. The UI library is a package that both apps import by name. Next.js can compile such a package from source with `transpilePackages`, or you build it first. Shared code must not import from an app, only the other way round.',
           options: [
             {
-              text: 'By publishing the shared code to npm after every change, because local packages aren’t supported',
+              text: 'By publishing the shared code to npm after every change; local packages aren’t supported',
             },
             {
               text: 'As workspace packages that both apps import, compiled with `transpilePackages` or built before',
@@ -1650,7 +1650,7 @@ export const nextjs: TopicContent = {
             'Put all pages under `app/[lang]/`. The proxy reads `Accept-Language` or a cookie and redirects `/` to `/es`. `generateStaticParams` returns the languages, so each version can be prerendered. Dictionaries are loaded on the server, and only the needed texts reach the browser. Don’t forget `lang` on `<html>` and alternate links for search engines.',
           options: [
             {
-              text: 'A `[lang]` segment, a proxy that picks the language, and dictionaries that are loaded on the server',
+              text: 'A `[lang]` segment, a proxy that picks the language, and dictionaries loaded on the server',
               isCorrect: true,
             },
             {
@@ -1681,7 +1681,7 @@ export const nextjs: TopicContent = {
               text: 'One deploy per customer, each with its own copy of the code and a domain set in its configuration',
             },
             {
-              text: 'The proxy reads the domain from the host header and rewrites to a path per customer; every query checks the tenant',
+              text: 'The proxy maps the domain to a path per customer; every query checks the tenant',
               isCorrect: true,
             },
           ],
@@ -1782,14 +1782,14 @@ export const nextjs: TopicContent = {
             'A Server Action that runs ten minutes hits time limits and blocks the user’s other actions. `after()` is best-effort: a restart or a timeout loses the rest. Put a job into a queue and let a worker do it, with retries and progress. The action returns at once with a job id, and the page shows the status.',
           options: [
             {
-              text: 'A Server Action, because the browser waits as long as needed and the user can watch the progress',
+              text: 'A Server Action: the browser waits as long as needed, and the user can watch the progress',
             },
             {
-              text: 'A queue with a worker; the action only adds the job and returns, and the page shows the progress',
+              text: 'A queue with a worker; the action only adds the job, and the page shows the progress',
               isCorrect: true,
             },
             {
-              text: '`after()`, because it keeps running until the work is done, even if the server is restarted',
+              text: '`after()`: it keeps running until the work is done, even if the server is restarted',
             },
             {
               text: 'A `useEffect` in the browser, which sends one email per second while the user keeps the tab open',
@@ -1816,13 +1816,13 @@ export const nextjs: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'The whole app becomes client-side, so Server Components below the layout stop working at all',
+              text: 'The whole app becomes client-side, so the Server Components below the layout stop working at all',
             },
             {
               text: 'The layout is sent twice, once as HTML and once as JSON, but none of its imports reach the browser',
             },
             {
-              text: 'Nothing changes, because the directive only matters for components that use `useState` or effects',
+              text: 'Nothing changes: the directive only matters for components that use `useState` or effects',
             },
           ],
         },
@@ -1834,10 +1834,10 @@ export const nextjs: TopicContent = {
             "Run the bundle analyzer: `next build --analyze` since 16.5, or `next analyze`. It shows each route’s JavaScript and can trace why a module is included, through its chain of imports. Typical findings: a big library in a `'use client'` file, a whole icon set, or a date library with all its languages.",
           options: [
             {
-              text: 'With the size of `node_modules`, because each package there is sent to the browser in full',
+              text: 'With the size of `node_modules`: each package there is sent to the browser in full',
             },
             {
-              text: 'With the Network tab only, because the names of the files show which packages they contain',
+              text: 'With the Network tab only: the names of the files show which packages they contain',
             },
             {
               text: 'With `npm ls`, which lists every package that is installed and sent to the browser by the app',
@@ -1860,7 +1860,7 @@ export const nextjs: TopicContent = {
               isCorrect: true,
             },
             {
-              text: "Mark the widget with `'use server'`, so the library runs on the server and never reaches the browser",
+              text: "Mark the widget with `'use server'`, so the library runs on the server only",
             },
             {
               text: 'Put the library into `public` and load it with a `<script>` tag in the root layout of the app',
@@ -1969,7 +1969,7 @@ export const nextjs: TopicContent = {
               text: 'Nothing: the first byte always waits until the slowest query of the page has finished',
             },
             {
-              text: 'The shell comes from a CDN at once, so the first byte doesn’t wait for any data or server work',
+              text: 'The shell comes from a CDN at once; the first byte waits for no data or server work',
               isCorrect: true,
             },
             {
@@ -2013,7 +2013,7 @@ export const nextjs: TopicContent = {
               text: 'Yes, unless you pass `{ dedupe: true }` as the third argument to every single call of `fetch`',
             },
             {
-              text: 'Yes, always twice, because the layout and the page are rendered on two different servers',
+              text: 'Yes, always twice: the layout and the page are rendered on two different servers',
             },
             {
               text: 'No, and it is also never sent again for any later request, until the next deploy of the app',
@@ -2054,13 +2054,13 @@ export const nextjs: TopicContent = {
             'Builds and Fast Refresh get much faster, and 16.5 cut cold compile times again. What can break: a custom `webpack` function in the config, webpack loaders and plugins, because Turbopack doesn’t run them. Port them to Turbopack’s options, or keep webpack with `next build --webpack` until you can.',
           options: [
             {
-              text: 'Pages load faster in the browser; CSS modules stop working because Turbopack can’t read them',
+              text: 'Pages load faster in the browser; CSS modules stop working, Turbopack can’t read them',
             },
             {
               text: 'Nothing changes in speed; only the name of the output folder changes from `.next` to `.turbo`',
             },
             {
-              text: 'Builds and updates in development get faster; custom webpack config and plugins don’t apply any more',
+              text: 'Builds and dev updates get faster; custom webpack config and plugins don’t apply any more',
               isCorrect: true,
             },
             {
@@ -2076,7 +2076,7 @@ export const nextjs: TopicContent = {
             'Don’t prerender everything. Return only the most visited products from `generateStaticParams`, for example the top 1,000. The rest are rendered on the first visit and kept for the next visitors. Also check that each page doesn’t query the database many times, and that the build machine has enough cores and memory.',
           options: [
             {
-              text: 'Prerender only the most visited pages at build time; render the rest on the first visit and keep them',
+              text: 'Prerender only the most visited pages at build time; render the rest on first visit',
               isCorrect: true,
             },
             {
@@ -2098,7 +2098,7 @@ export const nextjs: TopicContent = {
             'You pay for compute time, invocations and data transfer. Expensive: full server renders per request, slow data calls that keep the function waiting, cold starts, and large payloads. Cheap: a static shell from the CDN that never wakes a function, cache hits, and small streamed parts. More caching is usually the biggest lever.',
           options: [
             {
-              text: 'Static pages cost the most, because the CDN charges more for files than functions do for renders',
+              text: 'Static pages cost the most: the CDN charges more for files than functions do for renders',
             },
             {
               text: 'Server renders, waiting on slow calls and big payloads cost; CDN shells and cache hits are cheap',
@@ -2108,7 +2108,7 @@ export const nextjs: TopicContent = {
               text: 'Every request costs the same, so only the number of pages in the app decides the size of the bill',
             },
             {
-              text: 'Only the database decides the cost, because serverless functions are free for any amount of traffic',
+              text: 'Only the database decides the cost; serverless functions are free for any amount of traffic you get',
             },
           ],
         },
@@ -2120,13 +2120,13 @@ export const nextjs: TopicContent = {
             'LCP is measured for the first load of a document. A client navigation doesn’t create a new document, so tools that follow the standard don’t record a new LCP for it. INP covers interactions across the whole visit, including the click that starts a navigation, so a slow transition hurts it. So a fast first page with slow navigations can still have poor INP.',
           options: [
             {
-              text: 'Both are measured only for navigations, because the first load is counted as a separate metric',
+              text: 'Both are measured only for navigations; the first load counts as a separate metric',
             },
             {
               text: 'LCP is measured on every navigation; INP covers just the first click of a visit',
             },
             {
-              text: 'LCP is measured for the first load; INP covers all interactions, including clicks that navigate',
+              text: 'LCP is measured for the first load; INP covers all interactions, also navigating clicks',
               isCorrect: true,
             },
             {
@@ -2152,7 +2152,7 @@ export const nextjs: TopicContent = {
               text: 'For images from your own domain; 16 started optimizing only remote images and skips local ones',
             },
             {
-              text: 'Never, because 16 made optimization free; it also added `qualities` up to 100 for every image',
+              text: 'Never: 16 made optimization free and added `qualities` up to 100 for every image',
             },
           ],
         },
@@ -2164,16 +2164,16 @@ export const nextjs: TopicContent = {
             'All rows are serialized into the RSC payload, which is sent with the HTML, so the data travels at least once more than the markup. Then the browser parses and hydrates all of it. Paginate or filter on the server, send only the needed fields, and keep rendering in Server Components where no interaction is needed. Make only the interactive parts Client Components.',
           options: [
             {
-              text: 'The build fails, because a Client Component may receive at most 1,000 items in one single prop',
+              text: 'The build fails: a Client Component may receive at most 1,000 items in one single prop',
             },
             {
-              text: 'Nothing, because React sends only the rows that are visible and loads the others when you scroll',
+              text: 'Nothing: React sends only the rows that are visible and loads the others when you scroll',
             },
             {
               text: 'The rows are cached in the browser for a day, so the next visit doesn’t need to download them',
             },
             {
-              text: 'All rows go into the page data and must be parsed; paginate, and send fewer fields and less markup',
+              text: 'All rows go into the page data and must be parsed; paginate and send fewer fields',
               isCorrect: true,
             },
           ],
@@ -2193,10 +2193,10 @@ export const nextjs: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'Rename it to `page.tsx`, because only pages can be cached, and Route Handlers always run fresh',
+              text: 'Rename it to `page.tsx`: only pages can be cached, and Route Handlers always run fresh',
             },
             {
-              text: 'Call it from a Client Component with `useEffect`, which stores the answer in the browser for all users',
+              text: 'Call it from a Client Component with `useEffect`, which keeps the answer in the browser',
             },
           ],
         },
@@ -2208,17 +2208,17 @@ export const nextjs: TopicContent = {
             'Collect LCP, INP and CLS from real browsers, plus TTFB, split by page and device. In Next.js, `useReportWebVitals` sends them to your analytics, or a monitoring service does it for you. Lab tests on your fast laptop miss slow phones and networks. On the server, add traces and error rates, so you can link a slow page to its cause.',
           options: [
             {
-              text: 'The number of page views only, because a page that is visited often must also be a fast one',
+              text: 'The number of page views only: a page that is visited very often must also be a fast one',
             },
             {
               text: 'LCP, INP, CLS and TTFB from real browsers by page and device, sent with `useReportWebVitals`',
               isCorrect: true,
             },
             {
-              text: 'Only the Lighthouse score from the build, because real users produce numbers that vary too much',
+              text: 'Only the Lighthouse score from the build; real users produce numbers that vary too much',
             },
             {
-              text: 'The size of the bundle per user, measured in the browser with the `Performance` tab of DevTools',
+              text: 'The size of the bundle per user, measured with the `Performance` tab of DevTools',
             },
           ],
         },
@@ -2230,7 +2230,7 @@ export const nextjs: TopicContent = {
             'If it reads `cookies()`, `headers()` or uncached data without its own `<Suspense>` boundary, it hands its waiting to the nearest boundary above it, perhaps a `loading.tsx` around the whole page. Then the page shows a skeleton until the component is done, and less is in the shell. Give it its own boundary, cache its data, or move the request read lower.',
           options: [
             {
-              text: 'Each new component adds one request to the server; components are loaded one by one',
+              text: 'Each new component adds one more request to the server; components are loaded one by one',
             },
             {
               text: 'A new component changes the hash of the page, which clears the cache of the route',
@@ -2239,7 +2239,7 @@ export const nextjs: TopicContent = {
               text: 'A component with more than 100 lines turns off prerendering; the compiler stops at that size',
             },
             {
-              text: 'A component that reads request data without its own boundary makes a higher one wait; give it its own',
+              text: 'A component that reads request data without its own boundary makes a higher one wait',
               isCorrect: true,
             },
           ],

@@ -130,11 +130,11 @@ export const agents: TopicContent = {
             'The system prompt holds what is the same for every user: the role, the rules, the tone, the format. The user message holds the question and its data. Models are trained to give the system prompt more weight, but it’s no lock. Don’t put secrets into it, because users can often get it out.',
           options: [
             {
-              text: 'The system prompt: lasting rules, the role and the format; the user message: the current question and its data',
+              text: 'The system prompt: lasting rules, role and format; the user message: the current question and data',
               isCorrect: true,
             },
             {
-              text: 'The system prompt: the question; the user message: the rules, because the model always follows the last text',
+              text: 'The system prompt: the question; the user message: the rules, which the model follows as the last text',
             },
             {
               text: 'The system prompt: passwords and keys, as nobody can read it; the user message: everything that may be public',
@@ -174,13 +174,13 @@ export const agents: TopicContent = {
             'Ask who decides about the next step. In a workflow, it’s your code: first classify, then search, then write. In an agent, it’s the model: it picks a tool, looks at the result and goes on until the goal is reached. A chatbot alone only answers with text. More freedom means more possible tasks, but also more cost and more ways to fail.',
           options: [
             {
-              text: 'A chatbot is slow, a workflow is faster, and an agent is the fastest, because it leaves out all the steps',
+              text: 'A chatbot is slow, a workflow is faster, and an agent is the fastest: it leaves out all the steps',
             },
             {
               text: 'A chatbot is for text, a workflow is for images, and an agent is a chatbot with a voice and its own name',
             },
             {
-              text: 'A chatbot answers, a workflow follows steps fixed in code, and in an agent the model chooses the next step',
+              text: 'A chatbot answers, a workflow follows steps fixed in code, an agent’s model picks the next step',
               isCorrect: true,
             },
             {
@@ -249,7 +249,7 @@ export const agents: TopicContent = {
               text: 'A name, the source code and the tests; the source code, because the model reads it before it calls a tool',
             },
             {
-              text: 'A name, a description and an argument schema; the description, because the model reads when to use it and when not',
+              text: 'A name, a description and an argument schema; the description, because the model reads when to use it',
               isCorrect: true,
             },
           ],
@@ -334,7 +334,7 @@ export const agents: TopicContent = {
               text: 'Training needs at least a billion documents; with fewer of them, it forgets its own language again',
             },
             {
-              text: 'Facts change, and training is slow, has no sources and no permissions; a search with permission filters solves it',
+              text: 'Facts change, and training is slow, has no sources and no permissions; search with filters solves it',
               isCorrect: true,
             },
             {
@@ -359,7 +359,7 @@ export const agents: TopicContent = {
               text: 'The browser is too slow for a model; your server makes the answer shorter before it sends it to the user',
             },
             {
-              text: 'The browser would show your API key to everybody; your server also checks the login, the limits and the prompt',
+              text: 'The browser would show your API key to all; your server also checks the login, limits and prompt',
               isCorrect: true,
             },
           ],
@@ -416,7 +416,7 @@ export const agents: TopicContent = {
             'It first writes thinking tokens, in which it tries ways and corrects itself. You often see only a summary, but you pay for these tokens, and they take time. That’s worth it for math, code, planning and difficult decisions. For sorting an email or changing a format, it’s mostly waste. Many models let you set how much they think.',
           options: [
             {
-              text: 'It writes hidden steps, which cost time and tokens; not worth it for simple tasks like sorting or reformatting',
+              text: 'It writes hidden steps, which cost time and tokens; not worth it for simple tasks like sorting',
               isCorrect: true,
             },
             {
@@ -691,10 +691,10 @@ export const agents: TopicContent = {
               text: 'A pause of one second between two calls; the repetition costs less then, and at some point it ends by itself',
             },
             {
-              text: 'A bigger context window; the agent only repeats a call because it can’t see the results of the last one',
+              text: 'A bigger context window; the agent only repeats a call when it can’t see the results of the last one',
             },
             {
-              text: 'A maximum for steps, time and cost, and a check for repeated calls; at the end, report what is still missing',
+              text: 'A maximum for steps, time and cost, a check for repeated calls, and a report of what is missing',
               isCorrect: true,
             },
             {
@@ -735,7 +735,7 @@ export const agents: TopicContent = {
               text: 'A server when a tool writes data; a function when it only reads: MCP is needed for each change of data',
             },
             {
-              text: 'A server when several apps or other people should use the tools; a function when only your own agent needs them',
+              text: 'A server when other apps or people should use the tools; a function when only your agent does',
               isCorrect: true,
             },
             {
@@ -764,7 +764,7 @@ export const agents: TopicContent = {
               text: 'From the documentation of the provider; these cases fit each product, so you don’t need any cases of your own',
             },
             {
-              text: 'From the model itself; it writes ten thousand cases at once, because a smaller set says nothing at all',
+              text: 'From the model itself; it writes ten thousand cases at once, and a smaller set says nothing at all',
             },
           ],
         },
@@ -801,13 +801,13 @@ export const agents: TopicContent = {
               text: 'A user writes too much text; the sentence falls out of the context window, so it must stand at the end',
             },
             {
-              text: 'Somebody changes the prompt on your server; a sentence in the prompt can’t help, as it will be deleted too',
+              text: 'Somebody changes the prompt on your server; a sentence in the prompt can’t help: it is deleted too',
             },
             {
               text: 'Code in the prompt gets executed; the sentence works only if all special characters have been removed before',
             },
             {
-              text: 'Foreign text acts like an instruction; the model can’t reliably tell data from orders, so a sentence is no wall',
+              text: 'Foreign text acts as an instruction; the model can’t tell data from orders, so a sentence is no wall',
               isCorrect: true,
             },
           ],
@@ -823,14 +823,14 @@ export const agents: TopicContent = {
               text: 'Send the same request to the API three times in parallel, and take the answer that arrives as the first one',
             },
             {
-              text: 'Create a new API key for each attempt, because the limit of a provider always counts for one single key',
+              text: 'Create a new API key for each attempt; the limit of a provider counts for one single key',
             },
             {
               text: 'Wait longer after each attempt, with some randomness, respect `Retry-After`, and stop after a few attempts',
               isCorrect: true,
             },
             {
-              text: 'Try again at once and without a limit, because the place in the waiting line is lost after a pause',
+              text: 'Try again at once and without a limit; after a pause, the place in the waiting line is lost',
             },
           ],
         },
@@ -864,14 +864,14 @@ export const agents: TopicContent = {
             'A small change in the prompt can change every answer. If somebody complains on Friday, you must know which prompt was running. So keep prompts in Git or in a tool with versions, review changes, and run your evals on them. With each answer, save the version of the prompt, the exact model, the settings and the tools.',
           options: [
             {
-              text: 'A change can break answers; save the version of the prompt, the model and the settings to explain each answer',
+              text: 'A change can break answers; save the prompt version, model and settings to explain each answer',
               isCorrect: true,
             },
             {
               text: 'A prompt belongs to its author by law; save the name of the author together with the answer for each user',
             },
             {
-              text: 'A model only accepts prompts with a number; save this number, because you pay a different price for each one',
+              text: 'A model only accepts prompts with a number; save it, and you pay a different price for each one',
             },
             {
               text: 'A prompt gets worse with time; save the date, and write each prompt again from the very beginning after a month',
@@ -886,7 +886,7 @@ export const agents: TopicContent = {
             'The loop itself is about fifty lines. Writing it once teaches you what really happens. An SDK saves the work with streaming, types and several providers. A framework also brings memory, saved states and tracing, but it hides the prompt that is really sent. Whatever you choose: you must be able to see the exact request.',
           options: [
             {
-              text: 'Your own loop is slow, an SDK is faster, a framework is the fastest, because it leaves out the model',
+              text: 'Your own loop is slow, an SDK is faster, a framework is the fastest: it leaves out the model',
             },
             {
               text: 'Your own loop is clear but more work, an SDK does the routine, a framework gives more and hides more',
@@ -1026,14 +1026,14 @@ export const agents: TopicContent = {
             'The real rate could be anything from about 49% to 94%: ten runs are few. So 8 against 9 says nothing. Run each case several times with both versions, use the same cases, and look at the difference over the whole set. Also ask what your users need: with 80% per run, three good runs in a row happen only in 51% of the cases.',
           options: [
             {
-              text: 'A passed case, because 8 is more than half; run each version once, and take the one that passes more of them',
+              text: 'A passed case: 8 is more than half; run each version once, and take the one that passes more',
             },
             {
-              text: 'A rate with a lot of uncertainty; run both versions several times on the same cases and compare the whole set',
+              text: 'A rate with a lot of uncertainty; run both versions several times on the same cases, then compare',
               isCorrect: true,
             },
             {
-              text: 'A broken test, because a good test always gives the same result; delete the case and take a simpler one',
+              text: 'A broken test: a good test always gives the same result; delete the case and take a simpler one',
             },
             {
               text: 'A rate of exactly 80%; a version that passes 9 of 10 is better, and you can release it without more runs',
@@ -1095,7 +1095,7 @@ export const agents: TopicContent = {
               text: 'A newer model: the attacks on the internet were written for the older ones, so they no longer have an effect',
             },
             {
-              text: 'A second model that reads each page first: it finds every attack, because it has no other task than this',
+              text: 'A second model that reads each page first: it finds every attack, having no other task',
             },
             {
               text: 'Limits in the prompt: a clear rule at the beginning, the same rule at the end, and both in capital letters',
@@ -1121,7 +1121,7 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'With the rights of the model provider; an admin key is against the rules, because only the provider may use it',
+              text: 'With the rights of the model provider; an admin key is against the rules: only the provider may use it',
             },
             {
               text: 'With the rights of its developer; an admin key is fine as long as it is not mentioned in the system prompt',
@@ -1142,10 +1142,10 @@ export const agents: TopicContent = {
               text: 'Those that take longer than a minute; ask for all, and the context fills up with the answers of the person',
             },
             {
-              text: 'Those that read data; ask for all, and the agent gets faster, because it can prepare the next step meanwhile',
+              text: 'Those that read data; ask for all, and the agent gets faster: it can prepare the next step meanwhile',
             },
             {
-              text: 'Those that are hard to undo, cost money or go to others; ask for all, and people soon agree without reading',
+              text: 'Those that are hard to undo, cost money or reach others; ask for all, and people agree unread',
               isCorrect: true,
             },
           ],
@@ -1202,7 +1202,7 @@ export const agents: TopicContent = {
             'A subagent has its own empty context. It can read fifty files and return half a page, and the main agent stays clean. It knows nothing about the conversation, so give it the goal, the limits, what is known already, and the form of the answer. It’s a bad idea for work in which each step depends on decisions of the others.',
           options: [
             {
-              text: 'For every step of the work; it gets nothing, as it can read the thoughts of the main agent by itself',
+              text: 'For every step of the work; it gets nothing and reads the thoughts of the main agent by itself',
             },
             {
               text: 'For the most difficult decision; it gets the whole conversation and gives back each text that it has read',
@@ -1299,7 +1299,7 @@ export const agents: TopicContent = {
               text: 'The agent lies on purpose; tell it in the prompt that it will be replaced if this happens another time',
             },
             {
-              text: 'The report is just likely text from the agent; let your own code run the tests, and accept only their real result',
+              text: 'The report is just likely text from the agent; your own code runs the tests, and only that counts',
               isCorrect: true,
             },
           ],
@@ -1318,11 +1318,11 @@ export const agents: TopicContent = {
               text: 'It can use another programming language; the model understands only servers that are written in the same one',
             },
             {
-              text: 'It runs with your rights, and its descriptions and results can give orders to the model, also after an update',
+              text: 'It runs with your rights, and its descriptions and results can give the model orders, even later',
               isCorrect: true,
             },
             {
-              text: 'It can be slower than your own server; its descriptions and results are safe, because the protocol checks them',
+              text: 'It can be slower than your own server; its descriptions and results are safe: the protocol checks them',
             },
           ],
         },
@@ -1344,7 +1344,7 @@ export const agents: TopicContent = {
               text: 'On the computer of a developer; it must not reach production before this developer has read the first lines',
             },
             {
-              text: 'In the process of your app with `try/catch`; it must not reach the console, because users could read it there',
+              text: 'In the process of your app with `try/catch`; it must not reach the console, where users read it',
             },
           ],
         },
@@ -1408,17 +1408,17 @@ export const agents: TopicContent = {
             'Agents don’t share their context, so each handover loses something, and two of them can decide against each other. You pay for more tokens, and errors are harder to find. Several agents are good for independent parts, such as ten research questions at once, or for separate rights. For one connected piece of work, such as writing a feature, start with one.',
           options: [
             {
-              text: 'Start with several; a second one costs nothing, because two agents always share one context window',
+              text: 'Start with several; a second one costs nothing: two agents always share one context window',
             },
             {
-              text: 'Start with one; a second one costs tokens, and knowledge gets lost at each handover between the two',
+              text: 'Start with one; a second costs tokens, and knowledge gets lost at each handover',
               isCorrect: true,
             },
             {
               text: 'Start with one; a second one is only allowed if it uses a model from another provider than the first one',
             },
             {
-              text: 'Start with several; a second one halves the costs, because each of them has to read only half of the prompt',
+              text: 'Start with several; a second one halves the costs: each has to read only half of the prompt',
             },
           ],
         },
@@ -1459,7 +1459,7 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'Add only new documents each night; old versions do no harm, because the model sees by itself which is newer',
+              text: 'Add only new documents each night; old versions do no harm: the model sees which one is newer',
             },
             {
               text: 'Change the text of a chunk and keep its old vector; the vector depends only on the title and not on the content',
@@ -1477,13 +1477,13 @@ export const agents: TopicContent = {
               text: 'Tell the model in the prompt who is asking; it then leaves out everything that this person isn’t allowed to read',
             },
             {
-              text: 'Let a second model read the answer and black out the secrets, because it knows all the rights in the company',
+              text: 'Let a second model read the answer and black out the secrets; it knows all the rights in the company',
             },
             {
               text: 'Remove the names of the documents from the answer; without a name, nobody can know where the text came from',
             },
             {
-              text: 'Filter by the rights of the user in the search itself, so that the model never gets to see a forbidden text',
+              text: 'Filter by the user’s rights in the search itself, so the model never sees a forbidden text',
               isCorrect: true,
             },
           ],
@@ -1500,7 +1500,7 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'Neither of them: vectors belong in the memory of the app, because a database changes their last digits',
+              text: 'Neither of them: vectors belong in the memory of the app, where no database changes their digits',
             },
             {
               text: 'Both at the same time: the vectors in Postgres are for reading, and those in the special one are for writing',
@@ -1584,11 +1584,11 @@ export const agents: TopicContent = {
             'The server checks tokens but doesn’t hand them out. A login service does this, with OAuth 2.1. Each token names the server that it’s made for, and your server must refuse all others. If it needs another API, it gets a token of its own for it. If it passed on the user’s token, the other side couldn’t tell who is really calling, and a stolen token would open many doors.',
           options: [
             {
-              text: 'With OAuth at a login service; a token is made for one server only, and passing it on breaks this protection',
+              text: 'With OAuth at a login service; a token is made for one server, and passing it on breaks that',
               isCorrect: true,
             },
             {
-              text: 'With the account of the model provider; a token must stay there, because the provider has to pay for each call',
+              text: 'With the account of the model provider; a token must stay there: the provider pays for each call',
             },
             {
               text: 'With the password in the first message of the chat; a token is too long for many context windows',
@@ -1631,13 +1631,13 @@ export const agents: TopicContent = {
               text: 'A thick layer that makes all models the same; a swap is then only another name in the settings of the app',
             },
             {
-              text: 'A layer that asks all providers at once; a swap isn’t needed any more, because the fastest one always wins',
+              text: 'A layer that asks all providers at once; a swap isn’t needed any more: the fastest one always wins',
             },
             {
               text: 'No layer at all; a swap is forbidden by most providers, so it makes no sense to prepare the code for it',
             },
             {
-              text: 'A thin layer for calls, logs and limits; a swap also means new prompts and evals, not only another address',
+              text: 'A thin layer for calls, logs and limits; a swap also means new prompts and evals',
               isCorrect: true,
             },
           ],
@@ -1672,13 +1672,13 @@ export const agents: TopicContent = {
             'Send only what the task needs: often “the customer” is enough, without a name. Before that, clear up with somebody who knows the law: is there a contract on data processing, in which region is it stored, for how long, and is it used for training? Think of your own traces too, because the same data ends up there. And tell your users what happens.',
           options: [
             {
-              text: 'Everything that the user types in, because they agreed by typing; first clear up only the price per token',
+              text: 'Everything that the user types in: they agreed by typing; first clear up only the price per token',
             },
             {
               text: 'Nothing that contains a word in capital letters; first let the model itself remove all of the names',
             },
             {
-              text: 'Only what the task needs; first clear up the contract, the region, how long it is stored, and training',
+              text: 'Only what the task needs; first clear up the contract, region, storage time and training',
               isCorrect: true,
             },
             {
@@ -1747,7 +1747,7 @@ export const agents: TopicContent = {
               text: 'With a new form for the customer; the person gets a clean description, and the old conversation is deleted',
             },
             {
-              text: 'With a summary, the steps so far and the whole conversation for the person; the customer is told, the agent stops',
+              text: 'With a summary, the steps so far and the full conversation for the person; the agent stops',
               isCorrect: true,
             },
           ],
@@ -1818,7 +1818,7 @@ export const agents: TopicContent = {
               text: 'Only the output, because reading is free; in an agent, mostly the last answer, because it is the longest one',
             },
             {
-              text: 'Input, cached input, and output with thinking; in an agent, mostly the input, because it is sent again at each step',
+              text: 'Input, cached input, output with thinking; in an agent mostly input, because it is sent at each step',
               isCorrect: true,
             },
             {
@@ -1834,7 +1834,7 @@ export const agents: TopicContent = {
             'Each step sends everything that happened before. Without caching, with 3,000 tokens at the start and 1,000 more per step, 10 steps read 75,000 tokens in total, and 30 steps read 525,000: seven times as much. Fewer steps, smaller tool results and a summary in between help. With prompt caching, the same 30 steps can cost about 80% less for the input.',
           options: [
             {
-              text: 'Every step needs a longer answer than the last one, because the model must repeat all its old answers',
+              text: 'Every step needs a longer answer than the last one: the model must repeat all its old answers',
             },
             {
               text: 'Every step starts a new model, and after ten of them, the models have to exchange their knowledge first',
@@ -1844,7 +1844,7 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'Every step after the tenth one has a higher price, because providers want to keep the runs of agents short',
+              text: 'Every step after the tenth one has a higher price; providers want to keep the runs of agents short',
             },
           ],
         },
@@ -1904,7 +1904,7 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'The first and the last: only the size of the model, because the lengths of input and output have no effect',
+              text: 'The first and the last: only the size of the model; the lengths of input and output have no effect',
             },
             {
               text: 'The first: only the distance to the server; the last: the number of the languages that the model has learned',
@@ -1925,14 +1925,14 @@ export const agents: TopicContent = {
               text: 'When the big model is overloaded; the small model can learn from it and become just as big after a while',
             },
             {
-              text: 'When the question is short; nothing can go wrong, because a short question is always easy for each model',
+              text: 'When the question is short; nothing can go wrong: a short question is always easy for each model',
             },
             {
-              text: 'When many requests are easy; the router can judge wrongly, so test it and let failed cases go to the big model',
+              text: 'When many requests are easy; the router can be wrong, so test it and send failures to the big model',
               isCorrect: true,
             },
             {
-              text: 'When a user pays less; nothing can go wrong, because both models are from the same provider and think alike',
+              text: 'When a user pays less; nothing can go wrong: both models are from the same provider and think alike',
             },
           ],
         },
@@ -1947,14 +1947,14 @@ export const agents: TopicContent = {
               text: 'It writes in a language with more tokens; compare the languages, and translate all of the prompts before',
             },
             {
-              text: 'It needs more steps and attempts, and each one reads the whole history; compare the cost per solved task',
+              text: 'It needs more steps and tries, each reading the whole history; compare the cost per solved task',
               isCorrect: true,
             },
             {
               text: 'It needs a separate license for each tool; compare the number of tools before you choose the cheaper model',
             },
             {
-              text: 'It is cheaper only in the first month; compare the contracts, because the price goes up with the number of users',
+              text: 'It is cheaper only in the first month; compare the contracts: the price goes up with the users',
             },
           ],
         },
@@ -1969,11 +1969,11 @@ export const agents: TopicContent = {
               text: 'In the prompt: the sentence “answer quickly” at the beginning and at the end makes each model twice as fast',
             },
             {
-              text: 'In the trace: fewer steps, parallel calls, faster tools, less thinking for simple steps, and a cached prompt',
+              text: 'In the trace: fewer steps, parallel calls, faster tools, less thinking, and a cached prompt',
               isCorrect: true,
             },
             {
-              text: 'In the language: an agent in Rust or Go needs only a tenth of the time, because the loop itself is so slow',
+              text: 'In the language: an agent in Rust or Go needs only a tenth of the time for its slow loop',
             },
             {
               text: 'In the hardware: a faster processor in your own server makes the model of the provider answer more quickly',
@@ -2035,11 +2035,11 @@ export const agents: TopicContent = {
               text: 'You save half of the input; but the cache works only if two users ask at exactly the same moment',
             },
             {
-              text: 'You save the whole call; but similar isn’t the same, and an answer can be old or belong to another user',
+              text: 'You save the whole call; but similar isn’t equal, and answers can be old or another user’s',
               isCorrect: true,
             },
             {
-              text: 'You save nothing; but the answers get better over time, as the cache learns from all of the questions',
+              text: 'You save nothing; but the answers get better over time while the cache learns from all questions',
             },
             {
               text: 'You save only the output; but the model notices it and gives shorter answers from then on',
@@ -2168,7 +2168,7 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'Ask the users to come at another time, because the limit of a provider can never be changed for a customer',
+              text: 'Ask the users to come at another time; the limit of a provider can never be changed for a customer',
             },
             {
               text: 'Send all the requests at once and retry the failed ones at once, until everybody has got an answer somehow',
@@ -2190,13 +2190,13 @@ export const agents: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'A limit in the browser of the user, because the numbers are nearest to the user there and cost no extra time',
+              text: 'A limit in the browser of the user, where the numbers are nearest and cost no extra time',
             },
             {
               text: 'A sentence in the system prompt that asks the model to give shorter answers to those users who write to it very often',
             },
             {
-              text: 'A limit at the provider only, because it can see in each request which of your users has sent this question',
+              text: 'A limit at the provider only, which can see in each request which of your users sent it',
             },
           ],
         },
