@@ -27,7 +27,7 @@ export const node: TopicContent = {
             },
             { text: 'It puts requests in a line and fully finishes one before it starts the next' },
             {
-              text: 'While one request waits for the database or a file, the thread works on other requests',
+              text: 'While one request waits for the database or a file, the thread serves others',
               isCorrect: true,
             },
           ],
@@ -40,13 +40,13 @@ export const node: TopicContent = {
             'Both give you the same content. But `readFileSync` holds the only JavaScript thread until the file is read, so no other request moves. `await` pauses only this handler. The sync version is fine while the app starts, before requests arrive.',
           options: [
             {
-              text: 'There is no difference, because `await` also stops the thread until the file is read',
+              text: 'There is no difference: `await` also stops the thread until the file is read',
             },
             {
               text: 'The sync version reads the whole file at once, and the other reads it line by line',
             },
             {
-              text: 'The sync version stops all requests until the file is read; with `await`, others continue',
+              text: 'The sync one stops all requests until the file is read; with `await`, others go on',
               isCorrect: true,
             },
             {
@@ -83,7 +83,7 @@ export const node: TopicContent = {
               text: '`import` is TypeScript syntax, `require` is plain JavaScript; the settings in your `tsconfig.json` file decide',
             },
             {
-              text: '`import` is for ES modules, `require` for CommonJS; the extension, `"type"` in `package.json`, or the syntax decides',
+              text: '`import` is ES modules, `require` CommonJS; the extension, `"type"` or syntax decides',
               isCorrect: true,
             },
             {
@@ -102,7 +102,7 @@ export const node: TopicContent = {
             'On a server you often install without dev packages, for example with `npm ci --omit=dev`. If `express` is listed as a dev package, the app crashes there with “Cannot find module”, although it works on your computer. The other mistake only makes the install bigger and slower.',
           options: [
             {
-              text: 'Libraries with a fixed version, and libraries that update; a wrong entry breaks the lock file for everybody',
+              text: 'Libraries with a fixed version, and libraries that update; a wrong entry breaks the lock file',
             },
             {
               text: 'What the running app needs, and what only development needs; a wrong entry can crash production',
@@ -133,7 +133,7 @@ export const node: TopicContent = {
               text: 'It stores the licenses of all dependencies; `npm ci` checks each of them, so use it before a release',
             },
             {
-              text: 'It stores the exact versions; `npm ci` installs exactly them, so use it in CI and for deploys',
+              text: 'It stores the exact versions; `npm ci` installs exactly them, for CI and deploys',
               isCorrect: true,
             },
           ],
@@ -168,7 +168,7 @@ export const node: TopicContent = {
             'Middleware gets `req`, `res` and `next`. It can change the request, end it with a response, or pass it on with `next()`. If it does neither, nobody ever answers, and the client sees a request that loads until a timeout. A missing `next()` is a classic cause of such hanging requests.',
           options: [
             {
-              text: 'A function that runs after the response is sent; nothing happens, because the client has it already',
+              text: 'A function that runs after the response is sent; nothing happens, the client has it already',
             },
             {
               text: 'A function that runs on the way to the handler; the request hangs until it times out',
@@ -196,7 +196,7 @@ export const node: TopicContent = {
             { text: 'The line `const data = JSON.parse(req)` at the start of the handler' },
             { text: 'The option `{ body: true }` in the call of `app.post`, next to the path' },
             {
-              text: 'The keyword `await` in front of `req.body`, to wait until the data has arrived',
+              text: 'The keyword `await` in front of `req.body`, to wait for the data',
             },
           ],
         },
@@ -274,7 +274,7 @@ export const node: TopicContent = {
               text: 'Express 5 repeats the query up to three times; Express 4 sent the error to the client at once',
             },
             {
-              text: 'Express 5 passes the error to the error handler; Express 4 did not, and the request got no answer',
+              text: 'Express 5 passes the error to the error handler; Express 4 didn’t, and the request hung',
               isCorrect: true,
             },
           ],
@@ -315,7 +315,7 @@ export const node: TopicContent = {
               text: 'The API; it refuses unknown ports until you add the port of the page to `app.listen`',
             },
             {
-              text: 'The browser; the API allows this origin with a header, or a dev proxy makes both the same origin',
+              text: 'The browser; the API allows the origin with a header, or a dev proxy makes it one',
               isCorrect: true,
             },
             {
@@ -339,7 +339,7 @@ export const node: TopicContent = {
             'Node empties the queues of `nextTick` and promises before it goes on with the event loop. In a CommonJS file `nextTick` comes first. In an ES module the first promise callback can come before it. From the main script, a timer of 0 ms and `setImmediate` can swap, depending on how fast the process started. Inside a file callback, `setImmediate` is always first.',
           options: [
             {
-              text: '`setTimeout` runs before all others, because 0 ms are over at once; the rest has no fixed order',
+              text: '`setTimeout` runs before all others: 0 ms are over at once; the rest has no fixed order',
             },
             {
               text: '`setImmediate` runs before all others, as its name says; the order of `nextTick` and promises can change',
@@ -348,7 +348,7 @@ export const node: TopicContent = {
               text: 'They run in the order in which you wrote them; only several promises can change their order',
             },
             {
-              text: '`nextTick` and promises run before both others; the order of `setTimeout` and `setImmediate` can change',
+              text: '`nextTick` and promises run first; the order of `setTimeout` and `setImmediate` can change',
               isCorrect: true,
             },
           ],
@@ -383,7 +383,7 @@ export const node: TopicContent = {
             '`Promise.all` rejects at the first error. The other calls are not cancelled: they go on, but you don’t see their results. `allSettled` never rejects. It waits for all and gives `{ status, value }` or `{ status, reason }` for each. Use `all` if you need everything, and `allSettled` if a part is still useful.',
           options: [
             {
-              text: '`all` rejects with the first error; `allSettled` waits and reports success or failure for each call',
+              text: '`all` rejects at the first error; `allSettled` waits and reports each call',
               isCorrect: true,
             },
             {
@@ -412,7 +412,7 @@ export const node: TopicContent = {
               text: 'By its four parameters; after all routes and other middleware',
               isCorrect: true,
             },
-            { text: 'By its name `errorHandler`; anywhere, because Express finds it by itself' },
+            { text: 'By its name `errorHandler`; anywhere, and Express finds it by itself' },
           ],
         },
         {
@@ -448,7 +448,7 @@ export const node: TopicContent = {
               text: 'The check runs after the route and takes the response back if the user is not logged in',
             },
             {
-              text: 'The routes answer without any check, because Express runs everything in the order of registration',
+              text: 'The routes answer without any check, because Express runs everything in order',
               isCorrect: true,
             },
             {
@@ -474,7 +474,7 @@ export const node: TopicContent = {
               text: 'Validation is only needed for public APIs; for your own frontend the type is enough, so nothing is sent',
             },
             {
-              text: 'Validation makes the code faster, because V8 knows the shape; the client gets a 200 with a warning',
+              text: 'Validation makes the code faster: V8 knows the shape; the client gets a 200 with a warning',
             },
             {
               text: 'Types are checked at runtime, but only for strings; the client gets a 500 from the TypeScript check',
@@ -577,7 +577,7 @@ export const node: TopicContent = {
               text: 'With Base64 over HTTPS; SHA-256 gives a different result each time, so a login could not be checked',
             },
             {
-              text: 'With argon2, scrypt or bcrypt and a salt; SHA-256 is so fast that an attacker can try billions of guesses',
+              text: 'With argon2, scrypt or bcrypt and a salt; SHA-256 is so fast that guessing billions is easy',
               isCorrect: true,
             },
             {
@@ -593,7 +593,7 @@ export const node: TopicContent = {
             "With a text like `... where name = '${name}'`, a user can send `' or true --` and change the query. With `$1`, the database gets the query and the value separately, so the value can never become a command. By hand, one forgotten place or one unusual character is enough. Table and column names can’t be placeholders: choose them from a fixed list.",
           options: [
             {
-              text: 'Input becomes part of the command; `$1` removes quotes and other dangerous characters from the value',
+              text: 'Input becomes part of the command; `$1` removes quotes and dangerous characters',
             },
             {
               text: 'A script in the input runs in the browser of other users; `$1` stores it as text instead of HTML',
@@ -637,7 +637,7 @@ export const node: TopicContent = {
             'If `createApp()` only builds the app and another file calls `listen`, Supertest takes the app and opens a free port for each test by itself. A mocked database only repeats what you believe about your SQL, so a broken query still passes. A real Postgres in the test, for example PGlite or a container, finds those mistakes.',
           options: [
             {
-              text: 'Call the handler with your own `req` and `res` objects; mock the database, because SQL needs no tests',
+              text: 'Call the handler with your own `req` and `res` objects; mock the database: SQL needs no tests',
             },
             {
               text: 'Build the app in one function, start it elsewhere and use Supertest; use a real test database for SQL',
@@ -673,7 +673,7 @@ export const node: TopicContent = {
               text: 'Finished I/O first, then everything else by age; promise callbacks run when the loop has no other work',
             },
             {
-              text: 'Timers, finished I/O, `setImmediate`, close events; promise callbacks run whenever a callback returns to Node',
+              text: 'Timers, finished I/O, `setImmediate`, close events; promise callbacks run between callbacks',
               isCorrect: true,
             },
             {
@@ -695,10 +695,10 @@ export const node: TopicContent = {
               text: 'All network requests and database queries; ten hashes run at once, and new connections wait',
             },
             {
-              text: 'Every `async` function of your code; ten hashes run at once, because the pool grows when needed',
+              text: 'Every `async` function of your code; ten hashes run at once, the pool grows when needed',
             },
             {
-              text: 'Files, `dns.lookup`, zlib and slow crypto; four hashes run, the others wait, and so do file reads',
+              text: 'Files, `dns.lookup`, zlib and slow crypto; four hashes run, the rest and file reads wait',
               isCorrect: true,
             },
           ],
@@ -761,7 +761,7 @@ export const node: TopicContent = {
               text: 'The connection is broken in the middle; the stream can’t be used again, so create a new one',
             },
             {
-              text: 'The target is slower than the source; the buffer is full, so wait for `drain` before you write more',
+              text: 'The target is slower than the source; the buffer is full, so wait for `drain`',
               isCorrect: true,
             },
             {
@@ -821,7 +821,7 @@ export const node: TopicContent = {
             '`server.close()` stops new connections and lets running requests finish. After that, close the database pool, so that nothing is cut off in the middle. Add a limit, for example 10 seconds, because the host sends `SIGKILL` sooner or later, and nothing can catch that one.',
           options: [
             {
-              text: 'Exit at once, because the host has started a new copy and repeats the lost requests over there',
+              text: 'Exit at once: the host has started a new copy and repeats the lost requests over there',
             },
             {
               text: 'Accept no new requests, finish the running ones, close the database, then exit; all with a time limit',
@@ -831,7 +831,7 @@ export const node: TopicContent = {
               text: 'Save all running requests to a file, exit at once, and continue each of them after the next start of the app',
             },
             {
-              text: 'Ignore the signal and go on, because the host only asks if the app still works, and stops it later',
+              text: 'Ignore the signal and go on; the host only asks if the app still works and stops it later',
             },
           ],
         },
@@ -887,7 +887,7 @@ export const node: TopicContent = {
             'After a timeout, the client can’t know if the first request arrived. So it sends the same **idempotency key** with every attempt. The server stores the key with a unique rule, in the same transaction as the payment. If the key is known, it returns the first result. Pass the key on to the card provider too: if you crash after the charge but before you saved it, the provider recognizes the repeat. Disabling the button doesn’t help against a retry of the network.',
           options: [
             {
-              text: 'The client sends the same unique key with each attempt; the server stores it and returns the first result',
+              text: 'The client sends one unique key with each attempt; the server stores it and returns the first result',
               isCorrect: true,
             },
             {
@@ -978,13 +978,13 @@ export const node: TopicContent = {
               text: 'It can only change the frontend, where users see it; use a strict CSP, and test the page after updates',
             },
             {
-              text: 'It can only hurt new projects, since yours is installed; use `npm install` daily to get the repaired version',
+              text: 'It can only hurt new projects, not yours; use `npm install` daily to get the repaired version',
             },
             {
               text: 'Its code runs in a sandbox, but it can be slow; use a lock file, and let `npm audit` repair it each night',
             },
             {
-              text: 'Its code runs with your rights, even at install time; use few packages, a lock file, and block install scripts',
+              text: 'Its code runs with your rights, even at install; use few packages, a lock file, no install scripts',
               isCorrect: true,
             },
           ],
@@ -1096,14 +1096,14 @@ export const node: TopicContent = {
               text: 'REST for your own app, where types don’t matter; tRPC for others, so that they get your types',
             },
             {
-              text: 'tRPC or REST for your own app, where you own both sides; REST with an OpenAPI description for others',
+              text: 'tRPC or REST for your own app, where you own both sides; REST with OpenAPI for others',
               isCorrect: true,
             },
             {
-              text: 'GraphQL for both, because one address for everything makes caching and rate limits much simpler',
+              text: 'GraphQL for both: one address for everything makes caching and rate limits much simpler',
             },
             {
-              text: 'GraphQL for your own app, since React needs it; tRPC for others, since it works in every language',
+              text: 'GraphQL for your own app, which React needs; tRPC for others, which works in every language',
             },
           ],
         },
@@ -1137,16 +1137,16 @@ export const node: TopicContent = {
             'With `offset 20`, new items push everything down, so page 2 repeats items from page 1. A high offset is also slow, because the database reads and drops all rows before it. A cursor says “20 items older than this one”: stable, and fast with an index. The price: you can’t jump to page 57.',
           options: [
             {
-              text: 'Offset is right for feeds, since users jump to pages; a cursor is right for tables that never change',
+              text: 'Offset is right for feeds, where users jump to pages; a cursor is right for tables that never change',
             },
             {
-              text: 'Offset stays correct when new items arrive; a cursor repeats items, because it counts from the top each time',
+              text: 'Offset stays correct when new items arrive; a cursor repeats items: it counts from the top each time',
             },
             {
               text: 'Offset and cursor give the same pages; a cursor only makes the address shorter and hides the page number',
             },
             {
-              text: 'Offset repeats items when new ones arrive and gets slow; a cursor stays correct but can’t jump to a page',
+              text: 'Offset repeats items when new ones arrive and gets slow; a cursor stays right but can’t jump',
               isCorrect: true,
             },
           ],
@@ -1203,10 +1203,10 @@ export const node: TopicContent = {
             'In a chat, both sides send all the time, so WebSockets fit. A price board only receives. SSE is plain HTTP and reconnects by itself. For the report, start a job, return its id and let the client ask every few seconds. Polling is simple and works everywhere, so it’s a good first choice when a few seconds don’t matter.',
           options: [
             {
-              text: 'Polling for the chat, WebSockets for the report, Server-Sent Events for nothing',
+              text: 'Polling for the chat, WebSockets for the report, and Server-Sent Events for nothing at all',
             },
             {
-              text: 'WebSockets for all three, because the other two are old and browsers will remove them',
+              text: 'WebSockets for all three; the other two are old, and browsers will soon remove both of them',
             },
             {
               text: 'WebSockets for the chat, Server-Sent Events for the prices, polling for the report',
@@ -1459,7 +1459,7 @@ export const node: TopicContent = {
               text: 'All responses of all endpoints, in a file on the server, until somebody restarts the app after a complaint',
             },
             {
-              text: 'Data that changes all the time, in memory or Redis, without a time limit, because it gets replaced anyway',
+              text: 'Data that changes all the time, in memory or Redis, without a time limit: it gets replaced anyway',
             },
             {
               text: 'Data that is read often and changes rarely, in memory or Redis, with a time limit and a delete on change',
@@ -1588,11 +1588,11 @@ export const node: TopicContent = {
               text: 'Both, one after the other; it costs a little more time, but the response gets smaller each time',
             },
             {
-              text: 'The proxy, if there is one; it costs processor time, and it is useless for images and tiny responses',
+              text: 'The proxy, if there is one; it costs CPU and is useless for images and tiny responses',
               isCorrect: true,
             },
             {
-              text: 'Node, because only the app knows the content; it costs nothing, since zlib runs outside of JavaScript',
+              text: 'Node, which alone knows the content; it costs nothing: zlib runs outside of JavaScript',
             },
             {
               text: 'The proxy, if there is one; it costs memory in the browser, and it is useless for JSON and HTML',
@@ -1610,14 +1610,14 @@ export const node: TopicContent = {
               text: 'It blocks only the database, not Node; run the query on a copy of the database and keep `res.json(rows)`',
             },
             {
-              text: 'It holds all rows in memory and blocks the thread; stream them in pieces, or make a file in the background',
+              text: 'It holds all rows in memory and blocks the thread; stream them, or build a file in the background',
               isCorrect: true,
             },
             {
-              text: 'It breaks, since HTTP responses have a limit of 100 MB; raise that limit in Express and in the browser',
+              text: 'It breaks: HTTP responses have a limit of 100 MB; raise it in Express and in the browser',
             },
             {
-              text: 'It is slow only because JSON is long; send the rows in a binary format, still in one single response',
+              text: 'It is slow only from the length of the JSON; send the rows in a binary format, in one response',
             },
           ],
         },
@@ -1635,7 +1635,7 @@ export const node: TopicContent = {
               text: 'One thread for each connection; raise `UV_THREADPOOL_SIZE` to 200, so that all calls can run together',
             },
             {
-              text: 'Almost nothing, since connections are free inside a data center; look for the slow part somewhere else',
+              text: 'Almost nothing: connections are free inside a data center; look for the slow part elsewhere',
             },
             {
               text: 'Round trips for TCP and TLS on each call; keep connections open and share one agent for all calls',

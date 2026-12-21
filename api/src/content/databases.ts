@@ -26,7 +26,7 @@ export const databases: TopicContent = {
               text: 'It protects the row from other users; an email is public, so anybody could use it to read the row',
             },
             {
-              text: 'It identifies one row and should never change; an email can change, and other tables point to the key',
+              text: 'It identifies one row and should never change; an email can change, and other tables use it',
               isCorrect: true,
             },
             {
@@ -130,14 +130,14 @@ export const databases: TopicContent = {
             '`not null` refuses a missing value, `unique` a second equal one, and `check` everything that breaks your condition, such as `price >= 0`. The API gives friendly messages. But a script or a second service writes past it. And two parallel requests can both see that an email is free: only `unique` stops the second one.',
           options: [
             {
-              text: 'They refuse missing, repeated and wrong values; scripts, bugs and parallel requests get past the API check',
+              text: 'They refuse missing, repeated and wrong values; scripts, bugs and parallel requests skip the API check',
               isCorrect: true,
             },
             {
               text: 'They replace the check in the API; if you keep both, each error is reported twice and confuses the client',
             },
             {
-              text: 'They make reading faster, because the values are sorted; the API check only helps the user with the form',
+              text: 'They make reading faster: the values are sorted; the API check only helps the user with the form',
             },
             {
               text: 'They repair bad values before they are saved; the API check can only refuse them and show a message',
@@ -152,14 +152,14 @@ export const databases: TopicContent = {
             'In `double precision`, `0.1 + 0.2` gives `0.30000000000000004`, because a binary number can’t hold 0.1 exactly. One wrong digit is nothing, but a sum over thousands of rows no longer fits the invoices. `numeric(10, 2)` calculates exactly. Whole cents in a `bigint` work too, and many payment services do it this way.',
           options: [
             {
-              text: '`text`, because nothing is ever rounded there; the other two lose the currency sign when you save it',
+              text: '`text`: nothing is ever rounded there; the other two lose the currency sign when you save it',
             },
             {
-              text: '`numeric`, or whole cents in an integer; the other two store many decimal numbers only approximately',
+              text: '`numeric`, or whole cents in an integer; the other two store decimals only approximately',
               isCorrect: true,
             },
             {
-              text: '`real`, because it needs the least space; `double precision` only adds digits that no customer sees',
+              text: '`real`, which needs the least space; `double precision` only adds digits that no customer sees',
             },
             {
               text: '`double precision`; `real` has too few digits, but with twice the space, all cents are stored exactly',
@@ -177,7 +177,7 @@ export const databases: TopicContent = {
               text: 'A rule that keeps the values in a column unique; with one everywhere, no value could repeat',
             },
             {
-              text: 'A helper structure, usually a sorted tree, that finds rows fast; each needs space and slows writing',
+              text: 'A helper structure, usually a sorted tree, that finds rows fast; each costs space and writes',
               isCorrect: true,
             },
             {
@@ -272,7 +272,7 @@ export const databases: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'It sorts the orders by customer; allowed are all columns, because none of the rows disappears',
+              text: 'It sorts the orders by customer; allowed are all columns, and none of the rows disappears',
             },
           ],
         },
@@ -512,7 +512,7 @@ export const databases: TopicContent = {
             '`id not in (1, null)` means `id <> 1 and id <> null`. The second part is never true, so no row passes. One single order without a user is enough. `not exists` asks if there is a matching row, and a `null` can’t confuse it.',
           options: [
             {
-              text: '`not in` only looks at the first value of the list; `not any` is safer, because it looks at all',
+              text: '`not in` only looks at the first value of the list; `not any` is safer: it looks at all of them',
             },
             {
               text: 'The list is too long, so Postgres leaves it empty; a `limit` in the subquery keeps it short enough',
@@ -522,7 +522,7 @@ export const databases: TopicContent = {
               isCorrect: true,
             },
             {
-              text: '`not in` only works with values you type in; a `join` is safer, because it may contain a subquery',
+              text: '`not in` only works with values you type in; a `join` is safer: it may contain a subquery',
             },
           ],
         },
@@ -537,7 +537,7 @@ export const databases: TopicContent = {
               text: 'A `select` can return an old value from the cache; a short pause before the insert is better',
             },
             {
-              text: 'Two requests can both find nothing and both insert; `insert … on conflict … do update` is better',
+              text: 'Two requests can both find nothing and insert; `insert … on conflict … do update` is better',
               isCorrect: true,
             },
             {
@@ -581,10 +581,10 @@ export const databases: TopicContent = {
               text: 'Yes, but only for integers; with a `uuid` column, all joins between the two tables get slow',
             },
             {
-              text: 'No; every insert gets slow, because Postgres must search the other table without an index for it',
+              text: 'No; every insert gets slow: Postgres must search the other table without an index for it',
             },
             {
-              text: 'No; deleting a row in the other table gets slow, and so does finding all the rows that point to it',
+              text: 'No; deleting a row in the other table gets slow, and so does finding its rows',
               isCorrect: true,
             },
             {
@@ -600,7 +600,7 @@ export const databases: TopicContent = {
             'The lines of an order make no sense without it, so they go too. Invoices must stay, so the database should refuse to delete the customer. A comment can stay without its author, shown as “deleted user”. `cascade` works silently and can run through many tables, so use it only for real parts of a thing.',
           options: [
             {
-              text: '`cascade` for all of them, because a row that points to something deleted is always useless',
+              text: '`cascade` for all of them: a row that points to something deleted is always useless',
             },
             {
               text: '`restrict` for the lines, `set null` for the customer, `cascade` for the author of the comment',
@@ -688,14 +688,14 @@ export const databases: TopicContent = {
             "JavaScript numbers are exact only up to 2^53, and `bigint` goes much further. So the driver `pg` gives you text and lets you decide. `count(*)::int` is fine as long as the number stays below about two billion. `sum` and `numeric` also arrive as text. The classic bug is `'42' + 1`, which gives `'421'`.",
           options: [
             {
-              text: '`count` returns a `bigint`, which can be too big for a JavaScript number; cast it, or convert it on purpose',
+              text: '`count` returns a `bigint`, which can be too big for a JavaScript number; cast it on purpose',
               isCorrect: true,
             },
             {
               text: '`count` returns a text, so that it can also contain an estimate; use `length(count(*))` to get the number',
             },
             {
-              text: 'The driver sends every value as text, because that is quicker; call `JSON.parse` for each row of the result',
+              text: 'The driver sends every value as text, which is quicker; call `JSON.parse` for each row of the result',
             },
             {
               text: 'The result has no column name, so its type is unknown; write `count(*) as total`, and you get a number',
@@ -717,10 +717,10 @@ export const databases: TopicContent = {
               text: 'Postgres keeps some numbers as a reserve; yes, if you switch off the reserve for this table',
             },
             {
-              text: 'Two inserts shared one number, and one moved on; yes, because both of them are still saved',
+              text: 'Two inserts shared one number, and one moved on; yes, both of them are still saved',
             },
             {
-              text: 'The missing row is hidden until the next `vacuum`; yes, because it will appear in the end',
+              text: 'The missing row is hidden until the next `vacuum`; yes, it will appear in the end',
             },
           ],
         },
@@ -785,7 +785,7 @@ export const databases: TopicContent = {
             'With a version column, the save says `where id = $1 and version = $2`. If no row changes, somebody was faster, and you show a conflict (**optimistic**). `for update` makes the others wait until your transaction ends (**pessimistic**). Never hold such a lock while a person thinks: they go for lunch, and the row stays locked.',
           options: [
             {
-              text: 'A version column for long texts, because they can be compared; `for update` for numbers, as they can be added',
+              text: 'A version column for long texts, which can be compared; `for update` for numbers, which add up',
             },
             {
               text: '`for update` when people take minutes between reading and saving; a version column within one short transaction',
@@ -898,7 +898,7 @@ export const databases: TopicContent = {
               text: 'They take a job with `for update`; all of them get the same row, and the fastest one sets it to `running`',
             },
             {
-              text: 'They pick a job with `for update skip locked` and mark it `running` in one transaction; locked rows are skipped',
+              text: 'They pick a job with `for update skip locked` and mark it `running` in one transaction',
               isCorrect: true,
             },
             {
@@ -939,17 +939,17 @@ export const databases: TopicContent = {
             '`unique` compares with “equal”. A booking from 10:00 to 11:00 and one from 10:30 to 11:30 are not equal, but they collide. An exclusion constraint takes other operators too, here `&&` for “overlaps”. Leave out the end of the range, `[10:00, 11:00)`, so that the next booking may start at 11:00. Since version 18, there is also a shorter form, `without overlaps`.',
           options: [
             {
-              text: 'With an `exclude` constraint on the room and the time range, which refuses each row that overlaps another',
+              text: 'With an `exclude` constraint on the room and the time range, which refuses overlapping rows',
               isCorrect: true,
             },
             {
-              text: 'With an index on the room, the start and the end, because Postgres then finds the overlap before it saves',
+              text: 'With an index on the room, the start and the end, so Postgres finds the overlap before saving',
             },
             {
               text: 'With a `check` constraint that reads all the other bookings of the room and compares them with the new row',
             },
             {
-              text: 'With a `unique` constraint on the room and the start time, because two bookings can’t start at the same moment',
+              text: 'With a `unique` constraint on the room and the start time; two bookings can’t start at the same moment',
             },
           ],
         },
@@ -1107,7 +1107,7 @@ export const databases: TopicContent = {
               text: 'It prevents queries that need too many joins; copy when two tables are used together in more than one query',
             },
             {
-              text: 'It prevents copies that contradict each other; copy to keep an old value, or to speed up a read that is too slow',
+              text: 'It prevents copies that contradict each other; copy to keep an old value, or for a slow read',
               isCorrect: true,
             },
             {
@@ -1189,13 +1189,13 @@ export const databases: TopicContent = {
             "Good examples: the raw answer of another API, settings, attributes that differ for each kind of product. But nothing stops a typo, and `attrs->>'colour'` simply gives `null`. A GIN index helps with `@>`, but not with `attrs->>'size' = '7'`. A field that every row has and that you filter by wants to be a normal column. Both kinds fit into one table.",
           options: [
             {
-              text: 'For values that must be exact, like prices; you give up speed, as the text is parsed on each read',
+              text: 'For values that must be exact, like prices; you give up speed: the text is parsed on each read',
             },
             {
               text: 'For tables with more than ten fields; you give up searching for a value inside of the column',
             },
             {
-              text: 'For fields that differ from row to row; you give up foreign keys, fixed types and good statistics',
+              text: 'For fields that differ from row to row; you give up foreign keys, fixed types and statistics',
               isCorrect: true,
             },
             {
@@ -1277,10 +1277,10 @@ export const databases: TopicContent = {
             'With one table, one migration serves everybody, but one forgotten condition shows foreign data. So add row-level security. With separate databases, you can restore or move one customer alone, and a loud one doesn’t disturb the others. Schemas lie in between and get heavy with hundreds of companies. Common in practice: one table for all, and an own database for a few big ones.',
           options: [
             {
-              text: 'A database each is the simplest to run; one table separates best, because all rows follow the same rules',
+              text: 'A database each is the simplest to run; one table separates best: all rows follow the same rules',
             },
             {
-              text: 'One table is the simplest to run; a database each separates best, but every change must run 200 times',
+              text: 'One table is simplest to run; a database each separates best, but each change runs 200 times',
               isCorrect: true,
             },
             {
@@ -1325,13 +1325,13 @@ export const databases: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'You follow the law on personal data; but each backup gets bigger, as deleted rows are saved twice',
+              text: 'You follow the law on personal data; but each backup gets bigger with deleted rows saved twice',
             },
             {
               text: 'You save space and time; but nobody can find the rows any more, not even with a query in the database',
             },
             {
-              text: 'You make queries faster, because fewer rows are left; but an index no longer works on this table',
+              text: 'You make queries faster with fewer rows left; but an index no longer works on this table',
             },
           ],
         },
@@ -1369,10 +1369,10 @@ export const databases: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'Each query gets slower, because all rights are checked; the app only needs a role that has no password at all',
+              text: 'Each query gets slower: all rights are checked; the app only needs a role that has no password',
             },
             {
-              text: 'Nothing, as long as the password stays secret; the app needs all rights, because it must open its connections',
+              text: 'Nothing, as long as the password stays secret; the app needs all rights to open its connections',
             },
             {
               text: 'Only one owner can be connected at a time; the app only needs a second owner, so that you can log in as well',
@@ -1397,7 +1397,7 @@ export const databases: TopicContent = {
               text: 'A faster language, a new framework, more memory; then a key with few values, such as the country or status',
             },
             {
-              text: 'Nothing, because sharding is the cheapest step; then the primary key of each table, so that all are equal',
+              text: 'Nothing: sharding is the cheapest step; then the primary key of each table, so that all are equal',
             },
           ],
         },
@@ -1413,13 +1413,13 @@ export const databases: TopicContent = {
               isCorrect: true,
             },
             {
-              text: 'ORM for speed, because its queries are optimized; a builder for older databases, SQL for other languages',
+              text: 'ORM for speed: its queries are optimized; a builder for older databases, SQL for other languages',
             },
             {
               text: 'ORM for complex reports, a builder for simple reads and writes, SQL only for scripts that you use once',
             },
             {
-              text: 'ORM for safety, because only it stops SQL injection; a builder and SQL only for tools inside the company',
+              text: 'ORM for safety: only it stops SQL injection; a builder and SQL only for tools inside the company',
             },
           ],
         },
@@ -1493,7 +1493,7 @@ export const databases: TopicContent = {
               text: 'Somebody else is using the index, or it is locked; then Postgres reads the table, so that nobody waits',
             },
             {
-              text: 'The query has a `limit`, or it sorts the rows; then Postgres can’t use an index, as its order is fixed',
+              text: 'The query has a `limit`, or it sorts the rows; then Postgres can’t use an index with a fixed order',
             },
           ],
         },
@@ -1549,7 +1549,7 @@ export const databases: TopicContent = {
             'It’s like looking for all words with “ana” in a printed dictionary. A trigram index cuts each text into pieces of three letters and finds the rows that contain all the pieces. It’s big and makes writing slower, and for fewer than three letters it hardly helps. To find words in long texts, use full-text search.',
           options: [
             {
-              text: 'A normal index can’t contain the sign `%`; a hash index helps, as it can contain each of the signs',
+              text: 'A normal index can’t contain the sign `%`; a hash index helps: it can contain each of the signs',
             },
             {
               text: 'A normal index is sorted from the first letter, and that is unknown here; a trigram index helps',
@@ -1559,7 +1559,7 @@ export const databases: TopicContent = {
               text: 'A normal index contains only the first word; an index with a second column for the next word helps',
             },
             {
-              text: 'A normal index is locked while it is searched; a second one on the same column helps, as they take turns',
+              text: 'A normal index is locked while it is searched; a second one on the same column helps, taking turns',
             },
           ],
         },
@@ -1682,7 +1682,7 @@ export const databases: TopicContent = {
             'With one partition per month, a query for December reads only December. A search by `id` must look into the index of every partition. And a primary key must contain the partition key, so `id` alone can’t be unique across all parts. For most tables, a good index is enough. The best reason for partitions is usually deleting old data.',
           options: [
             {
-              text: 'When the disk is almost full; the others don’t notice it, as Postgres joins all the parts in memory first',
+              text: 'When the disk is almost full; the others don’t notice it: Postgres joins all parts in memory',
             },
             {
               text: 'When many users write at the same time; the others must wait until all of the partitions are free again',
@@ -1726,16 +1726,16 @@ export const databases: TopicContent = {
             'Because of row versions, two transactions can see different numbers, so there isn’t one stored total. `count(1)` does exactly the same. A free estimate is in `pg_class.reltuples`. For “more than 1,000”, count a subquery with `limit 1001`. And ask first who needs the exact number: often nobody does.',
           options: [
             {
-              text: 'It must wait for all open transactions; show the number of the last backup, as it can’t change any more',
+              text: 'It must wait for all open transactions; show the number of the last backup, which can’t change',
             },
             {
-              text: 'It must sort all of the rows first; show the highest id instead, because that is always the same number',
+              text: 'It must sort all of the rows first; show the highest id instead, which is always the same number',
             },
             {
               text: 'It must load each row with all its columns; use `count(1)`, which only reads the first column of a row',
             },
             {
-              text: 'It must check for each row if you may see it; show an estimate, “more than 1,000”, or your own counter',
+              text: 'It must check for each row if you may see it; show an estimate or your own counter',
               isCorrect: true,
             },
           ],
